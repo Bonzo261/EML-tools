@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="huisstijl/favicon-16.png">
 <link rel="apple-touch-icon" href="huisstijl/apple-touch-icon.png">
 <title>EML-tools voor verkiezingen – hobbyproject</title>
-<meta name="description" content="Zeven hulpmiddelen rond EML_NL-bestanden voor verkiezingen: verkiezingsdefinitie (110a), kandidatenlijsten (230b), stembureaus (110b), test-uitslagen (510), processen-verbaal, het controleprotocol en de controle van de zetelverdeling. Een hobbyproject, niet verbonden aan de Kiesraad.">
+<meta name="description" content="Acht hulpmiddelen rond EML_NL-bestanden voor verkiezingen: verkiezingsdefinitie (110a), kandidatenlijsten (230b), stembureaus (110b), test-uitslagen (510), processen-verbaal, het controleprotocol, de data-analyse van het centraal stembureau en de controle van de zetelverdeling. Een hobbyproject, niet verbonden aan de Kiesraad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@ footer p{margin:0;max-width:110ch}
     <img src="huisstijl/logo-512.png" alt="" width="56" height="56">
     <div>
     <h1>EML-tools <span class="tag">EML_NL</span></h1>
-    <p>Zeven kleine webapps om verkiezingsbestanden in het EML_NL-formaat te maken, te testen en te controleren.</p>
+    <p>Acht kleine webapps om verkiezingsbestanden in het EML_NL-formaat te maken, te testen en te controleren.</p>
     </div>
   </div>
   <span class="hobby">hobbyproject · geen officiële software</span>
@@ -108,7 +108,7 @@ footer p{margin:0;max-width:110ch}
 
   <section class="intro">
     <h2>Gemaakt door een enthousiasteling, voor wie met verkiezingsbestanden speelt</h2>
-    <p>Wie uitslagsoftware wil uitproberen, een training geeft of gewoon wil snappen hoe de bestanden in elkaar zitten, heeft testbestanden nodig. Met de eerste drie apps maak je de basisbestanden. De andere vier bouwen daarop voort: ze verzinnen een uitslag, maken er processen-verbaal van, helpen je de optellingen te controleren en rekenen de zetelverdeling na.</p>
+    <p>Wie uitslagsoftware wil uitproberen, een training geeft of gewoon wil snappen hoe de bestanden in elkaar zitten, heeft testbestanden nodig. Met de eerste drie apps maak je de basisbestanden. De andere vijf bouwen daarop voort: ze verzinnen een uitslag, maken er processen-verbaal van, helpen je de optellingen te controleren, zoeken naar opvallende uitkomsten per stembureau en rekenen de zetelverdeling na.</p>
   </section>
 
   <section class="notice" role="note" aria-label="Disclaimer">
@@ -164,7 +164,7 @@ footer p{margin:0;max-width:110ch}
   </section>
 
   <section class="group" aria-labelledby="g3">
-    <h2 id="g3">Uitslag controleren <small>controleprotocol · zetelverdeling</small></h2>
+    <h2 id="g3">Uitslag controleren <small>controleprotocol · data-analyse · zetelverdeling</small></h2>
     <div class="apps">
       <div class="app">
         <div class="head"><span class="n">6</span><span class="tag">GSB · HSB · CSB</span></div>
@@ -173,7 +173,13 @@ footer p{margin:0;max-width:110ch}
         <div class="go"><a class="man" href="handleidingen.html#controleprotocol">Handleiding</a><span>Open de app <span class="arrow" aria-hidden="true">→</span></span></div>
       </div>
       <div class="app">
-        <div class="head"><span class="n">7</span><span class="tag">CSB · P 5–P 10</span></div>
+        <div class="head"><span class="n">7</span><span class="tag">CSB · onderdeel A</span></div>
+        <h3><a class="main" href="hcp.html">Data-analyse CSB (HCP)</a></h3>
+        <p>Het Hulpmiddel ControleProtocol van de Kiesraad, nu in de browser. Lees het zip-bestand van OSV2020-U of Abacus of de 510 in en krijg de controlebestanden A, B en C: niet onderzochte telverschillen, veel blanco of ongeldige stemmen, lege stembureaus, grote afwijkingen per lijst en mogelijk verwisselde kandidaten. De uitkomst is gelijk aan die van het origineel.</p>
+        <div class="go"><a class="man" href="handleidingen.html#data-analyse">Handleiding</a><span>Open de app <span class="arrow" aria-hidden="true">→</span></span></div>
+      </div>
+      <div class="app">
+        <div class="head"><span class="n">8</span><span class="tag">CSB · P 5–P 10</span></div>
         <h3><a class="main" href="zetelverdeling.html">Controle zetelverdeling</a></h3>
         <p>Reken de zetelverdeling zelf na, rechtstreeks volgens de tekst van de Kieswet (P 5 tot en met P 10): volle zetels, restzetels, loting, absolute meerderheid en uitgeputte lijsten, stap voor stap uitgelegd. De app toetst de uitkomst ook aan de werkwijze van Abacus. Vergelijk met de programmatuur (520 of overgetikt PV) en maak het verslag voor onderdeel B van het controleprotocol CSB.</p>
         <div class="go"><a class="man" href="handleidingen.html#zetelverdeling-controle">Handleiding</a><span>Open de app <span class="arrow" aria-hidden="true">→</span></span></div>
@@ -187,7 +193,7 @@ footer p{margin:0;max-width:110ch}
   <div class="in">
     <p>EML-tools is een hobbyproject en geen product van de Kiesraad of een andere overheidsinstantie. Namen en gegevens van kandidaten die de apps maken zijn verzonnen; elke overeenkomst met bestaande personen berust op toeval.</p>
     <p>Voor officiële informatie en software over verkiezingen: <a href="https://www.kiesraad.nl" rel="noopener">kiesraad.nl</a>.</p>
-    <p>Broncode op <a href="https://github.com/Bonzo261/EML-tools" rel="noopener">GitHub</a> · Licentie EUPL-1.2 · Opbouw en opmaak van de processen-verbaal komen uit <a href="https://github.com/kiesraad/abacus" rel="noopener">kiesraad/abacus</a>, de indeling van Nederland uit <a href="https://github.com/kiesraad/e-ks" rel="noopener">kiesraad/e-ks</a> (beide EUPL-1.2).</p>
+    <p>Broncode op <a href="https://github.com/Bonzo261/EML-tools" rel="noopener">GitHub</a> · Licentie EUPL-1.2 · Opbouw en opmaak van de processen-verbaal komen uit <a href="https://github.com/kiesraad/abacus" rel="noopener">kiesraad/abacus</a>, de indeling van Nederland uit <a href="https://github.com/kiesraad/e-ks" rel="noopener">kiesraad/e-ks</a> en de data-analyse is een bewerking van <a href="https://github.com/kiesraad/HCP" rel="noopener">kiesraad/HCP</a> (alle drie EUPL-1.2).</p>
   </div>
 </footer>
 

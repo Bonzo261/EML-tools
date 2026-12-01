@@ -4,14 +4,15 @@ Statische website: alle apps zijn losse HTML-bestanden in de hoofdmap. Huisstijl
 
 | Bestand | Inhoud |
 |---|---|
-| `index.html` | Startpagina met logo, uitleg, disclaimer, link naar de handleidingen en zeven app-kaarten in drie groepen (basisbestanden maken, uitslagen testen, uitslag controleren) |
-| `handleidingen.html` | Handleidingen per app (tabbladen via de hash, bijv. `#controleprotocol`, `#cp-excel` of `#zetelverdeling-controle`; prefixen vd, sb, kl, pv, ug, cp, zv) |
+| `index.html` | Startpagina met logo, uitleg, disclaimer, link naar de handleidingen en acht app-kaarten in drie groepen (basisbestanden maken, uitslagen testen, uitslag controleren) |
+| `handleidingen.html` | Handleidingen per app (tabbladen via de hash, bijv. `#controleprotocol`, `#cp-excel` of `#zetelverdeling-controle` of `#data-analyse`; prefixen vd, sb, kl, pv, ug, cp, zv, ha) |
 | `verkiezingsdefinitie.html` | Verkiezingsdefinitie-maker (110a) |
 | `kandidatenlijsten.html` | Kandidatenlijsten-maker (230b, 230c, 210) |
 | `stembureaus.html` | Stembureaus-maker (110b) |
 | `uitslagen-generator.html` | Uitslagen-generator (510b/c/d) |
 | `pv-generator.html` | PV-generator (lettertypen in `huisstijl/pv-fonts.js`) |
 | `controleprotocol.html` | Controleprotocol (GR26) |
+| `hcp.html` | Data-analyse CSB (HCP, onderdeel A); kern en wijkdata zitten in het bestand |
 | `zetelverdeling.html` | Controle zetelverdeling (CSB, P 5–P 10) |
 | `huisstijl/` | Logo (`logo-512.png`), iconen (`favicon.ico`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`) en de PDF-lettertypen van de PV-generator (`pv-fonts.js`) |
 

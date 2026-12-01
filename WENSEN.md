@@ -1,6 +1,6 @@
 # Wensen en to-do
 
-Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 26-11-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
+Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 01-12-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
 
 Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo261/EML-tools/issues) aan.
 
@@ -20,7 +20,8 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 
 **Controle van de uitslag**
 - Controleprotocol: de Excel van de Kiesraad direct inlezen (nu kan alleen plakken).
-- Controleprotocol CSB: ook onderdeel A (data-analyse) en de controle of het protocol bij de gemeenten is uitgevoerd.
+- Controleprotocol CSB: de controle of het protocol bij de gemeenten is uitgevoerd.
+- Data-analyse CSB: bijwerken als de Kiesraad een nieuwe versie van HCP uitbrengt (de app volgt commit `45cb5e5` van 11-02-2026), en de wijkdata vervangen als er nieuwe CBS-gegevens komen.
 
 **Overig**
 - Controle tegen de XSD van EML_NL in de apps zelf.
@@ -41,6 +42,8 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - Uitslagen-generator: de 520 bij meerdere kieskringen (TK, PS) per kieskring volgens P 17–P 19 uitrekenen, en overleden kandidaten ondersteunen.
 - **Ondertekening** van de Uitslagen-generator testen in een draaiende Abacus, en het certificaat voor HSB en CSB nalopen zodra Abacus dat vastlegt.
 - Het Excel-bestand van het Controleprotocol testen in Microsoft Excel.
+- **Data-analyse CSB** testen met een echt zip-bestand uit OSV2020-U en uit Abacus, en de uitkomst naast die van Teluitslagen of van het originele HCP leggen.
+- De Kiesraad vragen of de naam HCP zo gebruikt mag worden.
 - Bevestigen dat de PV-generator op de website goed laadt.
 - **Controle zetelverdeling:**
   - de berekening volgens de wettekst laten nakijken door iemand die de Kieswet kent;

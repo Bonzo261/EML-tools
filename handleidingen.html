@@ -119,6 +119,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
   <a href="#pv-generator" data-view="pv-generator">PV-generator</a>
   <a href="#uitslagen-generator" data-view="uitslagen-generator">Uitslagen-generator</a>
   <a href="#controleprotocol" data-view="controleprotocol">Controleprotocol</a>
+  <a href="#data-analyse" data-view="data-analyse">Data-analyse</a>
   <a href="#zetelverdeling-controle" data-view="zetelverdeling-controle">Zetelverdeling</a>
 </nav>
 
@@ -171,6 +172,15 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       </div>
     </div>
     <div class="card">
+      <span class="lvl">CSB · onderdeel A</span>
+      <h2>Data-analyse CSB (HCP)</h2>
+      <p>Het Hulpmiddel ControleProtocol van de Kiesraad in de browser. Lees het zip-bestand of de 510 in en krijg de controlebestanden A, B en C: telverschillen, blanco en ongeldige stemmen, afwijkingen per lijst en mogelijk verwisselde kandidaten.</p>
+      <div class="btns">
+        <a class="btn primary" href="#data-analyse">Handleiding lezen</a>
+        <a class="btn" href="hcp.html">App openen ↗</a>
+      </div>
+    </div>
+    <div class="card">
       <span class="lvl">CSB · P 5–P 10</span>
       <h2>Controle zetelverdeling</h2>
       <p>Bereken de zetelverdeling zelf, rechtstreeks volgens de tekst van de Kieswet (P 5–P 10), met loting, P 9 en P 10. De app toetst de uitkomst aan de werkwijze van Abacus en vergelijkt met de programmatuur. Voor het Verslag controleprotocol CSB, onderdeel B.</p>
@@ -203,7 +213,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       <span>110a</span><span>110b</span><span>230b</span><i>→</i>
       <span class="app">Uitslagen-generator</span><i>→</i>
       <span>510b · 510c · 510d</span><i>→</i>
-      <span class="app">Controleprotocol</span> <i>,</i> <span class="app">Controle zetelverdeling</span> <i>,</i> <span class="app">PV-generator</span> <i>en</i> <span>Abacus</span>
+      <span class="app">Controleprotocol</span> <i>,</i> <span class="app">Data-analyse CSB</span> <i>,</i> <span class="app">Controle zetelverdeling</span> <i>,</i> <span class="app">PV-generator</span> <i>en</i> <span>Abacus</span>
     </div>
   </div>
 </section>
@@ -834,7 +844,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     <p>De app volgt de controleprotocollen <b>GR26</b> van de Kiesraad (november 2025). Die vervangen de versie van 2023/2024.</p>
     <ul>
       <li><b>GSB:</b> loting van 3 lijsten. Invoeren mag zodra het betreffende stembureau in de uitslagprogrammatuur staat. Vergelijken pas als alles in de programmatuur én in de app staat. De uitkomst verantwoord je in rubriek 2.5 van het proces-verbaal (Na 31-1 of Na 31-2); er is geen apart verslag.</li>
-      <li><b>CSB:</b> deze app doet de controle van de lijsttotalen uit onderdeel B van het protocol. De controle van de zetelverdeling doe je met de app <a href="#zetelverdeling-controle">Controle zetelverdeling</a>. Onderdeel A (data-analyse) zit niet in deze app.</li>
+      <li><b>CSB:</b> deze app doet de controle van de lijsttotalen uit onderdeel B van het protocol. De controle van de zetelverdeling doe je met de app <a href="#zetelverdeling-controle">Controle zetelverdeling</a>. Onderdeel A (data-analyse) doe je met de app <a href="#data-analyse">Data-analyse CSB (HCP)</a>.</li>
       <li><b>HSB:</b> voor het hoofdstembureau is er geen GR26-versie (bij een gemeenteraadsverkiezing is er geen HSB). De app gebruikt neutrale teksten: de Na 31 van de gemeentelijk stembureaus tegen de O 7.</li>
     </ul>
 
@@ -997,7 +1007,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     <h3 id="cp-beperk">15. Bekende beperkingen</h3>
     <ul>
       <li>Het Excel is getest met LibreOffice, maar nog niet in Microsoft Excel.</li>
-      <li>Onderdeel A van het CSB-protocol (data-analyse) en de controle of het GSB-protocol is uitgevoerd, zitten niet in deze app.</li>
+      <li>De controle of het GSB-protocol is uitgevoerd, zit niet in deze app. Onderdeel A van het CSB-protocol (data-analyse) staat in de app <a href="#data-analyse">Data-analyse CSB (HCP)</a>.</li>
       <li>Bij de Eerste Kamer zijn de ‘gemeenten’ in de 110a mogelijk andere regio's; dat is nog niet nagekeken.</li>
       <li>Een 510d met meerdere contests, en een 510d bij één kieskring of zonder kieskringen, zijn nog niet getest met een echt bestand.</li>
     </ul>
@@ -1193,6 +1203,119 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
 </div>
 </section>
 
+<!-- ============================ DATA-ANALYSE (HCP) ============================ -->
+<section data-pane="data-analyse" class="wrap" hidden>
+<div class="doc">
+  <aside class="toc">
+    <b>Inhoud</b>
+    <ol>
+      <li><a href="#ha-doel">Waarvoor is de app?</a></li>
+      <li><a href="#ha-nodig">Wat heb je nodig?</a></li>
+      <li><a href="#ha-s1">Stap 1 · Telbestand inlezen</a></li>
+      <li><a href="#ha-wijk">Wijkdata</a></li>
+      <li><a href="#ha-s2">Stap 2 · Uitkomst</a></li>
+      <li><a href="#ha-controles">De controles</a></li>
+      <li><a href="#ha-csv">De bestanden A, B en C</a></li>
+      <li><a href="#ha-origineel">Verschil met het origineel</a></li>
+      <li><a href="#ha-faq">Vragen en problemen</a></li>
+      <li><a href="#ha-beperk">Bekende beperkingen</a></li>
+    </ol>
+    <div class="open"><a class="btn primary" href="hcp.html">App openen ↗</a></div>
+  </aside>
+  <article>
+    <h2>Data-analyse CSB (HCP)</h2>
+    <p class="lead">Handleiding voor het centraal stembureau: onderdeel A van het controleprotocol, de data-analyse van de telresultaten per stembureau.</p>
+
+    <h3 id="ha-doel">1. Waarvoor is de app?</h3>
+    <p>Het controleprotocol CSB (GR26) begint met onderdeel A: een analyse van de uitslag per stembureau, om opvallende uitkomsten te vinden. De Kiesraad heeft daarvoor het <a href="https://github.com/kiesraad/HCP">Hulpmiddel ControleProtocol (HCP)</a> gemaakt. Dat is een Python-programma; op het platform Teluitslagen draait het automatisch.</p>
+    <p>Deze app is een vertaling van dat hulpmiddel naar JavaScript, zodat het zonder installatie in de browser draait. De controles, de drempels en de tekst van de bestanden zijn gelijk aan het origineel. Het bestand wordt niet verstuurd: alles gebeurt op je eigen computer.</p>
+    <div class="note"><b>Geen officieel hulpmiddel</b>Dit is een onofficiële bewerking, niet van de Kiesraad. Bij twijfel geldt de uitkomst van het origineel (of van Teluitslagen).</div>
+
+    <h3 id="ha-nodig">2. Wat heb je nodig?</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Bestand</th><th>Waarvoor</th></tr></thead>
+      <tbody>
+        <tr><td>Zip-bestand van OSV2020-U of Abacus</td><td>Het bestand met de definitieve documenten van een gemeente, precies zoals het programma het maakt. De app haalt het telbestand eruit.</td></tr>
+        <tr><td>of: <code>510a/b/c/d/q/r/s</code> (<code>.eml.xml</code>)</td><td>Het telbestand zelf. Bij een gemeente is dat de 510b met de uitslag per stembureau.</td></tr>
+        <tr><td>Eigen wijkdata (<code>.csv</code>, optioneel)</td><td>Alleen als je andere wijkdata wilt gebruiken dan de meegeleverde.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Om te oefenen kun je een 510b maken met de <a href="#uitslagen-generator">Uitslagen-generator</a>.</p>
+
+    <h3 id="ha-s1">3. Stap 1 · Telbestand inlezen</h3>
+    <ol class="steps">
+      <li>Sleep het zip-bestand of de <code>.eml.xml</code> naar het vak, of klik op <b>Bestand kiezen</b>.</li>
+      <li>Je kunt meerdere bestanden tegelijk kiezen, bijvoorbeeld van alle gemeenten in de kieskring. Elk bestand wordt apart gecontroleerd en krijgt een eigen knop bij stap 2.</li>
+      <li>Pak het zip-bestand niet uit en pas het niet aan. Het origineel zoekt in het zip-bestand een tweede zip-bestand en daarin het telbestand.</li>
+    </ol>
+
+    <h3 id="ha-wijk">4. Wijkdata</h3>
+    <p>De controle op verwisselde kandidaten vergelijkt een stembureau met de gemeente, en waar het kan ook met de stembureaus in dezelfde wijk. De wijk volgt uit de postcode in de naam van het stembureau, bijvoorbeeld <code>(postcode: 1234 AB)</code>.</p>
+    <ul>
+      <li><b>Meegeleverd (CBS 2024):</b> de koppeling van postcode naar wijk die bij het origineel hoort. Dit is de standaard.</li>
+      <li><b>Geen:</b> de controle gebeurt alleen op het niveau van de gemeente.</li>
+      <li><b>Eigen CSV:</b> een bestand met precies de kolommen <code>zip_code,neighbourhood_code,ambiguous</code>. Heeft het andere kolommen, dan wordt het niet gebruikt (net als in het origineel).</li>
+    </ul>
+    <p>Kies je een andere wijkdata, dan worden alle ingelezen bestanden direct opnieuw gecontroleerd. In bestand B staat of de wijkdata is gebruikt.</p>
+
+    <h3 id="ha-s2">5. Stap 2 · Uitkomst</h3>
+    <p>Per bestand zie je:</p>
+    <ul>
+      <li>de kenmerken: verkiezing, gemeente, kieskring, het soort bestand, het aantal stembureaus en de datum en tijd van het telbestand;</li>
+      <li>de <b>SHA-256</b> van het telbestand, en bij een zip-bestand ook die van het zip-bestand. Zo kun je in het verslag vastleggen welk bestand je hebt gecontroleerd;</li>
+      <li>drie tellers: het aantal stembureaus in bestand A, in bestand B en in bestand C;</li>
+      <li>drie tabbladen met de inhoud van de bestanden. In tabblad C zijn afwijkingen van 60 procentpunt of meer vet gemaakt.</li>
+    </ul>
+    <p>Met <b>Download A, B en C (zip)</b> krijg je de drie bestanden samen. Met de knoppen <b>a.csv</b>, <b>b.csv</b> en <b>c.csv</b> download je ze los.</p>
+    <div class="tip"><b>Tip</b>De knoppen bovenaan stap 2 tonen per bestand het aantal regels in A en B. Oranje betekent: er is iets te onderzoeken.</div>
+
+    <h3 id="ha-controles">6. De controles</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Controle</th><th>Wanneer gemeld</th><th>Bestand</th></tr></thead>
+      <tbody>
+        <tr><td>Niet onderzocht telverschil</td><td>Het aantal uitgebrachte stemmen verschilt van het aantal toegelaten kiezers, en het stembureau heeft niet aangegeven dat het verschil is onderzocht (DSO) of dat de toegelaten kiezers opnieuw zijn vastgesteld (CSO).</td><td>A</td></tr>
+        <tr><td>Nul stemmen</td><td>Het stembureau heeft geen enkele stem (geldig, blanco of ongeldig).</td><td>B</td></tr>
+        <tr><td>Ongeldige stemmen</td><td>3,0% of meer van de uitgebrachte stemmen is ongeldig.</td><td>B</td></tr>
+        <tr><td>Blanco stemmen</td><td>3,0% of meer van de uitgebrachte stemmen is blanco.</td><td>B</td></tr>
+        <tr><td>Verschil toegelaten / uitgebracht</td><td>Het verschil is 15 of meer, of 2,0% of meer.</td><td>B</td></tr>
+        <tr><td>Afwijking per lijst</td><td>Het percentage van een lijst verschilt 60 procentpunt of meer van de rest van de gemeente (zonder dit stembureau).</td><td>B (en C voor alle lijsten)</td></tr>
+        <tr><td>Mogelijk verwisselde kandidaten</td><td>Op dezelfde lijst heeft een kandidaat minstens 5 keer zoveel stemmen als verwacht en een andere hoogstens een vijfde, met minstens 15 stemmen. Alleen bij een gemeente met minstens 2 stembureaus, of een wijk met minstens 5, en als de rest van de uitslag goed te voorspellen is (RMSE hoogstens 4,0).</td><td>B</td></tr>
+      </tbody>
+    </table></div>
+    <p>De verwachting voor een kandidaat is zijn aandeel binnen de lijst in de rest van de gemeente (of wijk), maal het aantal stemmen op de lijst in het stembureau. Staat de verwisseling op het niveau van de wijk, dan komt hij alleen in B als hij ook in de wijk opvalt.</p>
+
+    <h3 id="ha-csv">7. De bestanden A, B en C</h3>
+    <p>De bestanden zijn gelijk aan die van het origineel: puntkomma als scheidingsteken, UTF-8 zonder BOM. Bovenaan staan de protocolversie, een beschrijving en de kenmerken van het telbestand. Daarna volgt per stembureau een regel met verkiezing, type (A, B of C), kieskring, gemeente, stembureaunummer en -naam en de uitkomsten, met een samenvatting in gewone zinnen.</p>
+    <div class="note"><b>Openen in Excel</b>Excel verwacht bij CSV vaak een andere tekenset. Gebruik <em>Gegevens → Uit tekst/CSV</em> en kies UTF-8 als letters als ë of é verkeerd worden getoond.</div>
+
+    <h3 id="ha-origineel">8. Verschil met het origineel</h3>
+    <ul>
+      <li>De rekenregels zijn een-op-een vertaald, ook de afronding van Python. Getest op 140 testbestanden, met en zonder wijkdata: A, B en C waren steeds byte voor byte gelijk aan die van het origineel.</li>
+      <li>Een zip-bestand met direct een <code>.eml.xml</code> erin (zonder tweede zip-bestand) wordt ook geaccepteerd. Het origineel weigert dat.</li>
+      <li>De app gebruikt de versie van het origineel van 11 februari 2026 (commit <code>45cb5e5</code>). Verandert de Kiesraad het hulpmiddel, dan moet de app worden bijgewerkt.</li>
+      <li>De bewerking valt net als het origineel onder de EUPL-1.2. Bron en licentie staan onderaan de app.</li>
+    </ul>
+
+    <h3 id="ha-faq">9. Vragen en problemen</h3>
+    <details><summary>De app zegt dat het zip-bestand niet de verwachte bestanden bevat.</summary><p>Gebruik het zip-bestand zoals OSV2020-U of Abacus het maakt. Heb je het uitgepakt en opnieuw ingepakt, kies dan het telbestand (<code>.eml.xml</code>) zelf.</p></details>
+    <details><summary>Dit is geen telbestand (EML 510).</summary><p>De app leest alleen een 510. Een 110a, 230b of 520 wordt geweigerd.</p></details>
+    <details><summary>Er staat bijna elk stembureau in bestand A.</summary><p>In het telbestand ontbreekt dan vaak het aantal toegelaten kiezers, of het telbestand vermeldt niet dat de verschillen zijn onderzocht. Kijk in de processen-verbaal van de stembureaus.</p></details>
+    <details><summary>Er worden geen verwisselde kandidaten gemeld bij een kleine gemeente.</summary><p>Bij één stembureau is er niets om mee te vergelijken. Ook als de uitslag per kandidaat veel schommelt (RMSE boven 4,0) slaat het hulpmiddel de controle over.</p></details>
+    <details><summary>Waarom staan er stembureaus zonder wijk?</summary><p>Een stembureau zonder postcode in de naam, of met een woord als brief, station, mobiel, metro, cabin, tent of tijdelijk in de naam, wordt alleen met de gemeente vergeleken.</p></details>
+    <details><summary>Downloaden lukt niet.</summary><p>In een voorbeeldweergave mag de pagina soms niet downloaden. Open de app in een gewone browser.</p></details>
+    <details><summary>Waar doe ik onderdeel B?</summary><p>De lijsttotalen controleer je in het <a href="#controleprotocol">Controleprotocol</a> (niveau CSB), de zetelverdeling in de <a href="#zetelverdeling-controle">Controle zetelverdeling</a>.</p></details>
+
+    <h3 id="ha-beperk">10. Bekende beperkingen</h3>
+    <ul>
+      <li>Nog niet getest met een echt zip-bestand uit OSV2020-U of Abacus, alleen met een nagebouwd zip-bestand in hetzelfde formaat.</li>
+      <li>De drempels staan vast, zoals in het origineel. Je kunt ze niet aanpassen.</li>
+      <li>De meegeleverde wijkdata is van 2024 (CBS). Nieuwe wijken of postcodes ontbreken.</li>
+      <li>Het gebruik van de naam HCP is niet afgestemd met de Kiesraad.</li>
+    </ul>
+  </article>
+</div>
+</section>
+
 <!-- ============================ UITSLAGEN-GENERATOR ============================ -->
 <section data-pane="uitslagen-generator" class="wrap" hidden>
 <div class="doc">
@@ -1347,8 +1470,8 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
 
 <script>
 "use strict";
-const views = ["overzicht", "verkiezingsdefinitie-maker", "stembureaus-maker", "kandidatenlijsten-maker", "pv-generator", "controleprotocol", "uitslagen-generator", "zetelverdeling-controle"];
-const prefix = { vd: "verkiezingsdefinitie-maker", sb: "stembureaus-maker", kl: "kandidatenlijsten-maker", pv: "pv-generator", cp: "controleprotocol", ug: "uitslagen-generator", zv: "zetelverdeling-controle" };
+const views = ["overzicht", "verkiezingsdefinitie-maker", "stembureaus-maker", "kandidatenlijsten-maker", "pv-generator", "controleprotocol", "uitslagen-generator", "zetelverdeling-controle", "data-analyse"];
+const prefix = { vd: "verkiezingsdefinitie-maker", sb: "stembureaus-maker", kl: "kandidatenlijsten-maker", pv: "pv-generator", cp: "controleprotocol", ug: "uitslagen-generator", zv: "zetelverdeling-controle", ha: "data-analyse" };
 let current = null;
 function show(hash) {
   let h = (hash || "").replace(/^#/, "");

@@ -94,6 +94,6 @@ Vier stappen als tabbladen.
 ## Open punten
 - Testen in Microsoft Excel.
 - Bij de Eerste Kamer zijn de "gemeenten" in de 110a mogelijk andere regio's. Nakijken met een echte 110a/510 voor EK.
-- Bij GR26 heeft het CSB ook onderdeel A (data-analyse via kiesraad/HCP) en de controle of het GSB-protocol is uitgevoerd. Die zitten niet in deze app.
+- Bij GR26 heeft het CSB ook de controle of het GSB-protocol is uitgevoerd. Die zit niet in deze app. Onderdeel A (data-analyse via kiesraad/HCP) staat in de app Data-analyse CSB (`hcp.html`, zie `docs/hcp.md`).
 - De ReportingUnit-ID's in een 510d bij één kieskring of zonder kieskringen (eenheden = gemeenten) zijn nog niet tegen een echt bestand gecontroleerd.
 - 510d met meerdere contests is nog niet getest met een echt TK-bestand.

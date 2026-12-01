@@ -2,6 +2,23 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 01-12-2026: Data-analyse CSB (HCP)
+
+### Nieuwe app: Data-analyse CSB (`hcp.html`)
+- Onderdeel A van het controleprotocol CSB: het **Hulpmiddel ControleProtocol (HCP)** van de Kiesraad, vertaald naar JavaScript zodat het in de browser draait. Installeren van Python of `uv` is niet nodig.
+- Lees het zip-bestand van OSV2020-U of Abacus in, of het telbestand (510) zelf. Je krijgt de controlebestanden A (niet onderzochte telverschillen), B (opvallende uitkomsten) en C (afwijking per stembureau per lijst). Je ziet ze in de app en kunt ze downloaden als CSV of als zip.
+- Met de wijkdata van het CBS die bij het origineel hoort. Je kunt ook kiezen voor geen wijkdata of een eigen CSV.
+- De uitvoer is getest tegen het origineel: op 140 testbestanden, met en zonder wijkdata, waren A, B en C byte voor byte gelijk.
+- Een onofficiële bewerking onder de EUPL-1.2; bron en licentie staan onderaan de app.
+
+### Handleidingen
+- Nieuwe handleiding **Data-analyse** (`handleidingen.html#data-analyse`).
+- De handleiding van het Controleprotocol verwijst voor onderdeel A naar de nieuwe app.
+
+### Website
+- Startpagina: een kaart voor de nieuwe app in de groep "Uitslag controleren". De Controle zetelverdeling is nu nummer 8.
+- README, `docs/hcp.md`, `docs/controleprotocol.md`, `docs/onderhoud.md` en `WENSEN.md` bijgewerkt.
+
 ## 26-11-2026 (middag, 2): nieuw webadres
 
 - De repository heet nu **EML-tools**: <https://github.com/Bonzo261/EML-tools>. Oude links naar de repository stuurt GitHub door.
