@@ -69,6 +69,7 @@ Bij elke push naar `main` die iets in `eml-validator/` verandert, bouwt dezelfde
   - Alle andere bestanden waren goed, ook in de strikte stand.
 - Op een smal scherm (390 px) loopt de pagina niet buiten beeld.
 
+- De eerste run van de workflow (02-12-2026, rustc 1.100.1) gaf 72 van de 72 gelijk, in beide standen. Die wasm staat nu in de pagina en gaf in headless Chrome dezelfde uitkomst op alle bestanden hierboven.
+
 ## Open punten
-- De workflow moet nog voor het eerst draaien op GitHub. Dan wordt de wasm vervangen door de build van GitHub; die is niet byte voor byte gelijk aan de lokale build, maar wel getest.
 - Nagaan of het artifact WebAssembly mag starten. De site doet dat wel.
