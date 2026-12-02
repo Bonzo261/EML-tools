@@ -121,6 +121,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
   <a href="#controleprotocol" data-view="controleprotocol">Controleprotocol</a>
   <a href="#data-analyse" data-view="data-analyse">Data-analyse</a>
   <a href="#zetelverdeling-controle" data-view="zetelverdeling-controle">Zetelverdeling</a>
+  <a href="#eml-validator" data-view="eml-validator">EML-validator</a>
 </nav>
 
 <!-- ============================ OVERZICHT ============================ -->
@@ -198,6 +199,15 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
         <a class="btn" href="uitslagen-generator.html">App openen</a>
       </div>
     </div>
+    <div class="card">
+      <span class="lvl">110a · 110b · 210 · 230 · 510 · 520</span>
+      <h2>EML-validator</h2>
+      <p>De validator van de Kiesraad (rust-eml-nl) in de browser. Kijk na of de bestanden uit de andere apps aan EML_NL voldoen, met de fouten en waarschuwingen in het Nederlands.</p>
+      <div class="btns">
+        <a class="btn primary" href="#eml-validator">Handleiding lezen</a>
+        <a class="btn" href="eml-validator.html">App openen ↗</a>
+      </div>
+    </div>
   </div>
 
   <div class="flow">
@@ -214,6 +224,9 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       <span class="app">Uitslagen-generator</span><i>→</i>
       <span>510b · 510c · 510d</span><i>→</i>
       <span class="app">Controleprotocol</span> <i>,</i> <span class="app">Data-analyse CSB</span> <i>,</i> <span class="app">Controle zetelverdeling</span> <i>,</i> <span class="app">PV-generator</span> <i>en</i> <span>Abacus</span>
+    </div>
+    <div class="chain" style="margin-top:8px">
+      <span>alle bestanden</span><i>→</i><span class="app">EML-validator</span><i>→</i><span>goed, waarschuwingen of afgekeurd</span>
     </div>
   </div>
 </section>
@@ -1316,6 +1329,108 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
 </div>
 </section>
 
+<!-- ============================ EML-VALIDATOR ============================ -->
+<section data-pane="eml-validator" class="wrap" hidden>
+<div class="doc">
+  <aside class="toc">
+    <b>Inhoud</b>
+    <ol>
+      <li><a href="#ev-doel">Waarvoor is de app?</a></li>
+      <li><a href="#ev-s1">Stap 1 · Bestanden inlezen</a></li>
+      <li><a href="#ev-stand">Standaard of strikt</a></li>
+      <li><a href="#ev-s2">Stap 2 · Uitkomst</a></li>
+      <li><a href="#ev-meldingen">Veelvoorkomende meldingen</a></li>
+      <li><a href="#ev-wat">Wat wordt niet gecontroleerd?</a></li>
+      <li><a href="#ev-origineel">Verschil met het origineel</a></li>
+      <li><a href="#ev-faq">Vragen en problemen</a></li>
+    </ol>
+    <div class="open"><a class="btn primary" href="eml-validator.html">App openen ↗</a></div>
+  </aside>
+  <article>
+    <h2>EML-validator</h2>
+    <p class="lead">Kijk na of EML-bestanden aan de standaard EML_NL voldoen, met de validator die de Kiesraad zelf gebruikt.</p>
+
+    <h3 id="ev-doel">1. Waarvoor is de app?</h3>
+    <p>De Kiesraad heeft een programmabibliotheek om EML_NL-bestanden te lezen en te schrijven: <a href="https://github.com/kiesraad/rust-eml-nl">rust-eml-nl</a>. Daar hoort een validator bij die meldt wat er niet klopt aan een bestand. Die validator is een programma voor de commandoregel.</p>
+    <p>Deze app is dezelfde validator, gecompileerd naar WebAssembly, zodat hij zonder installatie in de browser draait. De controles zelf zijn niet veranderd. De app is vooral bedoeld om de bestanden uit de andere EML-tools te testen, maar je kunt er elk EML_NL-bestand mee nakijken. De bestanden worden niet verstuurd: alles gebeurt op je eigen computer.</p>
+    <div class="note"><b>Geen officieel hulpmiddel</b>Dit is een onofficiële bewerking, niet van de Kiesraad. Een bestand dat hier goed is, kan in een ander programma toch worden geweigerd.</div>
+
+    <h3 id="ev-s1">2. Stap 1 · Bestanden inlezen</h3>
+    <ol class="steps">
+      <li>Wacht tot het groene vak <b>Validator geladen</b> verschijnt. Dat duurt meestal minder dan een seconde.</li>
+      <li>Sleep de bestanden naar het vak, of klik op <b>Bestanden kiezen</b>. Je kunt <code>.eml.xml</code>-bestanden en zip-bestanden kiezen, meerdere tegelijk.</li>
+      <li>In een zip-bestand worden alle <code>.xml</code>-bestanden gecontroleerd, ook die in een zip-bestand binnen het zip-bestand (zoals de Abacus-importzips van de <a href="#uitslagen-generator">Uitslagen-generator</a>). Hashcode-bestanden (<code>.txt</code>) worden overgeslagen.</li>
+    </ol>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Document</th><th>Uit welke app</th></tr></thead>
+      <tbody>
+        <tr><td><code>110a</code></td><td><a href="#verkiezingsdefinitie-maker">Verkiezingsdefinitie-maker</a></td></tr>
+        <tr><td><code>110b</code></td><td><a href="#stembureaus-maker">Stembureaus-maker</a></td></tr>
+        <tr><td><code>210</code>, <code>230b</code>, <code>230c</code></td><td><a href="#kandidatenlijsten-maker">Kandidatenlijsten-maker</a></td></tr>
+        <tr><td><code>510a</code> t/m <code>510d</code>, <code>520</code></td><td><a href="#uitslagen-generator">Uitslagen-generator</a></td></tr>
+      </tbody>
+    </table></div>
+    <p>Andere documenten, zoals een 230a of 510q, kent de validator niet; die worden afgekeurd als onbekend documenttype. Ondersteunde versies van EML_NL: 1.2.2 (zonder <code>kr:Schema</code>), 1.3 en 1.3.1.</p>
+
+    <h3 id="ev-stand">3. Standaard of strikt</h3>
+    <ul>
+      <li><b>Standaard</b> is wat de validator doet zonder opties. Een ongeldige waarde, zoals een leeg getal of een verkeerde postcode, wordt als <em>waarschuwing</em> gemeld en het inlezen gaat door. Een fout in de opbouw van het bestand keurt het af.</li>
+      <li><b>Strikt</b> is de optie <code>--strict</code>. Bij de eerste ongeldige waarde stopt het inlezen en wordt het bestand afgekeurd.</li>
+    </ul>
+    <p>Kies je een andere stand, dan worden alle ingelezen bestanden direct opnieuw gecontroleerd.</p>
+
+    <h3 id="ev-s2">4. Stap 2 · Uitkomst</h3>
+    <p>Bovenaan staan drie tellers: <b>goed</b>, <b>met waarschuwingen</b> en <b>afgekeurd</b>. Links staat de lijst met bestanden, met de afgekeurde bovenaan. Klik op een bestand voor de details:</p>
+    <ul>
+      <li>het documenttype, de grootte en de <b>SHA-256</b> van het bestand, in groepjes van vier tekens zoals de validator die geeft;</li>
+      <li>per melding een korte uitleg in het Nederlands, het regel- en kolomnummer en de regel uit het bestand, met de plek gemarkeerd;</li>
+      <li>onder <b>Melding van de validator</b> de Engelse tekst precies zoals het origineel die geeft. Die heb je nodig als je een fout aan de Kiesraad of een leverancier meldt.</li>
+    </ul>
+    <p>Met <b>Rapport downloaden (.txt)</b> krijg je alle bestanden en meldingen in één tekstbestand. <b>Wissen</b> maakt de lijst leeg.</p>
+
+    <h3 id="ev-meldingen">5. Veelvoorkomende meldingen</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Melding</th><th>Wat betekent het</th></tr></thead>
+      <tbody>
+        <tr><td>Verplicht element … ontbreekt</td><td>Een element dat de standaard voorschrijft, staat er niet in.</td></tr>
+        <tr><td>Element … hoort niet binnen …</td><td>Een element staat op een plek waar het niet mag: verkeerde volgorde, verkeerde namespace, of het bestaat niet in deze versie.</td></tr>
+        <tr><td>Ongeldige waarde in …</td><td>De waarde heeft niet de juiste vorm, bijvoorbeeld een leeg getal, een verkeerde datum of een onbekende code.</td></tr>
+        <tr><td>Ongeldige code van de verkiezing</td><td>Het attribuut <code>Id</code> van <code>ElectionIdentifier</code> moet beginnen met de soort (bijvoorbeeld <code>GR</code> of <code>KC</code>), dan het jaar, en eventueel een <code>_</code> met een naam.</td></tr>
+        <tr><td>De voorkeurdrempel past niet bij de verkiezing</td><td>Verwacht: 50 bij GR1 en bij de kiescolleges, 100 bij EK, 10 bij EP, anders 25.</td></tr>
+        <tr><td>Het aantal zetels past niet bij de subcategorie</td><td>GR1 en AB1: minder dan 19 zetels. GR2 en AB2: 19 of meer.</td></tr>
+        <tr><td>De dag van kandidaatstelling ligt niet vóór de verkiezingsdag</td><td><code>kr:NominationDate</code> moet eerder zijn dan <code>kr:ElectionDate</code>. De Engelse tekst van de validator zegt het omgekeerde; de app volgt wat er echt wordt gecontroleerd.</td></tr>
+        <tr><td>Element … bestaat niet in EML_NL-versie …</td><td>Het element hoort bij een nieuwere versie. Kies een andere versie in de app die het bestand maakte.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Bij een melding zonder positie (<em>geen positie bekend</em>) gaat het om een controle op het hele bestand, zoals de voorkeurdrempel.</p>
+
+    <h3 id="ev-wat">6. Wat wordt niet gecontroleerd?</h3>
+    <ul>
+      <li>Of bestanden onderling kloppen, bijvoorbeeld of een 510 bij de 230b en de 110a hoort.</li>
+      <li>De rekenkundige uitkomst: of de optellingen en de zetelverdeling kloppen. Daarvoor zijn het <a href="#controleprotocol">Controleprotocol</a> en de <a href="#zetelverdeling-controle">Controle zetelverdeling</a>.</li>
+      <li>De digitale handtekening van een ondertekend bestand.</li>
+      <li>Een volledige controle tegen het XML-schema (XSD). De validator controleert wat hij moet weten om het bestand te kunnen lezen.</li>
+    </ul>
+
+    <h3 id="ev-origineel">7. Verschil met het origineel</h3>
+    <ul>
+      <li>De controles zijn de Rust-code van de Kiesraad (rust-eml-nl, commit <code>6299681</code>), ongewijzigd gecompileerd naar WebAssembly. Een kleine schil geeft de uitkomst door aan de pagina. Getest op de 72 testbestanden van rust-eml-nl, in beide standen: de uitkomst was gelijk aan die van de gewone build.</li>
+      <li>Een gebruikersscherm in plaats van de commandoregel, meldingen in het Nederlands, en zip-bestanden worden uitgepakt.</li>
+      <li>Bij een afgekeurd bestand toont de app ook de waarschuwingen die aan de fout voorafgingen. De commandoregelversie meldt die samen in één regel.</li>
+      <li>De opties <code>--debug</code> en <code>--print</code> van het origineel zitten er niet in.</li>
+      <li>Brengt de Kiesraad een nieuwe versie uit, dan wordt de app opnieuw gebouwd (zie <code>docs/eml-validator.md</code> in de broncode). De bewerking valt net als het origineel onder de EUPL-1.2.</li>
+    </ul>
+
+    <h3 id="ev-faq">8. Vragen en problemen</h3>
+    <details><summary>De validator kon niet worden geladen.</summary><p>De app heeft een browser nodig die WebAssembly en <code>DecompressionStream</code> kent: een recente versie van Chrome, Edge, Firefox of Safari.</p></details>
+    <details><summary>Een bestand uit een andere EML-tool krijgt een waarschuwing.</summary><p>Dat is precies waar de app voor is. Kijk of je in de app die het bestand maakte iets leeg hebt gelaten, zoals het aantal zetels. Blijft de melding, dan zit er mogelijk een fout in die app: meld het met het rapport.</p></details>
+    <details><summary>Dit is geen EML-bestand: het hoofdelement moet EML heten.</summary><p>Het bestand is wel XML, maar geen EML_NL-document. Bijvoorbeeld een PV of een ander exportbestand.</p></details>
+    <details><summary>De validator liep vast.</summary><p>Dat hoort niet te gebeuren. Het bestand wordt dan afgekeurd en de app gaat door met de volgende. Meld het, met het bestand.</p></details>
+    <details><summary>Downloaden lukt niet.</summary><p>In een voorbeeldweergave mag de pagina soms niet downloaden. Open de app in een gewone browser.</p></details>
+  </article>
+</div>
+</section>
+
 <!-- ============================ UITSLAGEN-GENERATOR ============================ -->
 <section data-pane="uitslagen-generator" class="wrap" hidden>
 <div class="doc">
@@ -1470,8 +1585,8 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
 
 <script>
 "use strict";
-const views = ["overzicht", "verkiezingsdefinitie-maker", "stembureaus-maker", "kandidatenlijsten-maker", "pv-generator", "controleprotocol", "uitslagen-generator", "zetelverdeling-controle", "data-analyse"];
-const prefix = { vd: "verkiezingsdefinitie-maker", sb: "stembureaus-maker", kl: "kandidatenlijsten-maker", pv: "pv-generator", cp: "controleprotocol", ug: "uitslagen-generator", zv: "zetelverdeling-controle", ha: "data-analyse" };
+const views = ["overzicht", "verkiezingsdefinitie-maker", "stembureaus-maker", "kandidatenlijsten-maker", "pv-generator", "controleprotocol", "uitslagen-generator", "zetelverdeling-controle", "data-analyse", "eml-validator"];
+const prefix = { vd: "verkiezingsdefinitie-maker", sb: "stembureaus-maker", kl: "kandidatenlijsten-maker", pv: "pv-generator", cp: "controleprotocol", ug: "uitslagen-generator", zv: "zetelverdeling-controle", ha: "data-analyse", ev: "eml-validator" };
 let current = null;
 function show(hash) {
   let h = (hash || "").replace(/^#/, "");

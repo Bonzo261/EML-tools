@@ -4,8 +4,8 @@ Statische website: alle apps zijn losse HTML-bestanden in de hoofdmap. Huisstijl
 
 | Bestand | Inhoud |
 |---|---|
-| `index.html` | Startpagina met logo, uitleg, disclaimer, link naar de handleidingen en acht app-kaarten in drie groepen (basisbestanden maken, uitslagen testen, uitslag controleren) |
-| `handleidingen.html` | Handleidingen per app (tabbladen via de hash, bijv. `#controleprotocol`, `#cp-excel` of `#zetelverdeling-controle` of `#data-analyse`; prefixen vd, sb, kl, pv, ug, cp, zv, ha) |
+| `index.html` | Startpagina met logo, uitleg, disclaimer, link naar de handleidingen en negen app-kaarten in vier groepen (basisbestanden maken, uitslagen testen, uitslag controleren, bestanden nakijken) |
+| `handleidingen.html` | Handleidingen per app (tabbladen via de hash, bijv. `#controleprotocol`, `#cp-excel` of `#zetelverdeling-controle` of `#data-analyse` of `#eml-validator`; prefixen vd, sb, kl, pv, ug, cp, zv, ha, ev) |
 | `verkiezingsdefinitie.html` | Verkiezingsdefinitie-maker (110a) |
 | `kandidatenlijsten.html` | Kandidatenlijsten-maker (230b, 230c, 210) |
 | `stembureaus.html` | Stembureaus-maker (110b) |
@@ -14,6 +14,8 @@ Statische website: alle apps zijn losse HTML-bestanden in de hoofdmap. Huisstijl
 | `controleprotocol.html` | Controleprotocol (GR26) |
 | `hcp.html` | Data-analyse CSB (HCP, onderdeel A); kern en wijkdata zitten in het bestand |
 | `zetelverdeling.html` | Controle zetelverdeling (CSB, P 5–P 10) |
+| `eml-validator.html` | EML-validator. **Niet met de hand bewerken:** wordt gemaakt uit `eml-validator/page.html` door de GitHub Action (zie `docs/eml-validator.md`) |
+| `eml-validator/` | Rust-schil rond kiesraad/rust-eml-nl, de bron van de pagina en de bouwscripts |
 | `huisstijl/` | Logo (`logo-512.png`), iconen (`favicon.ico`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`) en de PDF-lettertypen van de PV-generator (`pv-fonts.js`) |
 
 ## Startpagina en logo
@@ -35,4 +37,5 @@ De startpagina (`index.html`) en de logobestanden worden bijgehouden in een apar
 - Google Fonts.
 - cdnjs: xlsx (Stembureaus-maker). Het Controleprotocol schrijft en leest Excel zelf, zonder externe bibliotheek.
 - jsDelivr, met unpkg en cdnjs als reserve: pdfmake en jszip (PV-generator).
+- GitHub Actions: `.github/workflows/eml-validator.yml` bouwt de EML-validator (Rust → WebAssembly) en haalt daarvoor kiesraad/rust-eml-nl en de crates van crates.io op.
 - `window.claude.use("downloads")` wordt alleen gebruikt als het beschikbaar is. Op een gewone website downloaden de apps via de browser.

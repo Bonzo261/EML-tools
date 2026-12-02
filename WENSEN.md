@@ -1,6 +1,6 @@
 # Wensen en to-do
 
-Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 01-12-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
+Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 02-12-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
 
 Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo261/EML-tools/issues) aan.
 
@@ -22,6 +22,12 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - Controleprotocol: de Excel van de Kiesraad direct inlezen (nu kan alleen plakken).
 - Controleprotocol CSB: de controle of het protocol bij de gemeenten is uitgevoerd.
 - Data-analyse CSB: bijwerken als de Kiesraad een nieuwe versie van HCP uitbrengt (de app volgt commit `45cb5e5` van 11-02-2026), en de wijkdata vervangen als er nieuwe CBS-gegevens komen.
+
+**Gevonden met de EML-validator**
+- **Stadsdelen (BC, GC, BR) in de Verkiezingsdefinitie-maker:** de app schrijft een leeg `kr:NumberOfSeats` als je geen zetels invult; beter is een verplicht veld of geen download. Ook vult de app voorkeurdrempel 50 in, terwijl de validator 25 verwacht. Uitzoeken wat klopt voor bestuurscommissies en gebiedscommissies.
+- **Kiescolleges in de Verkiezingsdefinitie-maker:** de Id `KCCN2027_Bonaire` wordt afgekeurd. Volgens rust-eml-nl moet hij met `KC` en het jaar beginnen (bijvoorbeeld `KC2027_Bonaire`). Nagaan in e-KS en Abacus.
+- EML-validator: bijwerken als de Kiesraad een nieuwe versie van rust-eml-nl uitbrengt (Actions → "EML-validator bouwen", met de commit), en de vertaling van nieuwe meldingen aanvullen.
+- EML-validator: controleren of bestanden onderling kloppen (110a, 230b en 510), wat de validator van de Kiesraad niet doet.
 
 **Overig**
 - Controle tegen de XSD van EML_NL in de apps zelf.

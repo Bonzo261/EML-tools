@@ -1,0 +1,81 @@
+name: EML-validator bouwen
+
+# Bouwt de validator van de Kiesraad (kiesraad/rust-eml-nl) naar WebAssembly,
+# controleert dat de wasm dezelfde uitkomst geeft als de gewone build, en zet
+# hem in eml-validator.html. Handmatig starten met een andere commit van
+# rust-eml-nl kan via "Run workflow".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "eml-validator/**"
+      - ".github/workflows/eml-validator.yml"
+  workflow_dispatch:
+    inputs:
+      rev:
+        description: "Commit van kiesraad/rust-eml-nl (leeg = zoals in Cargo.toml)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eml-validator
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Andere commit van rust-eml-nl
+        if: ${{ inputs.rev != '' && inputs.rev != null }}
+        env:
+          REV: ${{ inputs.rev }}
+        run: |
+          rev="$REV"
+          [[ "$rev" =~ ^[0-9a-f]{40}$ ]] || { echo "geef de volledige commit-hash (40 tekens)"; exit 1; }
+          sed -i -E "s/rev = \"[0-9a-f]{40}\"/rev = \"$rev\"/" eml-validator/Cargo.toml
+          sed -i -E "s/(id=\"commit\">)[0-9a-f]+/\1${rev:0:7}/" eml-validator/page.html
+
+      - name: Rust installeren
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+          rustc --version
+
+      - name: Bouwen (wasm en gewoon)
+        working-directory: eml-validator
+        run: |
+          cargo build --release --lib --target wasm32-unknown-unknown
+          cargo build --release --bin eml-validator-native
+          ls -l target/wasm32-unknown-unknown/release/eml_validator_web.wasm
+
+      - name: Wasm vergelijken met de gewone build
+        working-directory: eml-validator
+        run: |
+          rev=$(grep -oE 'rev = "[0-9a-f]{40}"' Cargo.toml | cut -d'"' -f2)
+          git clone -q https://github.com/kiesraad/rust-eml-nl /tmp/eml-nl
+          git -C /tmp/eml-nl checkout -q "$rev"
+          mapfile -t files < <(find /tmp/eml-nl/test-files -name '*.xml' | sort)
+          wasm=target/wasm32-unknown-unknown/release/eml_validator_web.wasm
+          for mode in "" "--strict"; do
+            node check.mjs "$wasm" $mode "${files[@]}" > /tmp/wasm.txt
+            target/release/eml-validator-native $mode "${files[@]}" > /tmp/native.txt
+            cmp /tmp/wasm.txt /tmp/native.txt
+            echo "modus '${mode:-standaard}': ${#files[@]} bestanden gelijk"
+          done
+
+      - name: In de pagina zetten
+        run: python3 eml-validator/embed.py eml-validator/target/wasm32-unknown-unknown/release/eml_validator_web.wasm
+
+      - name: Vastleggen
+        run: |
+          git add eml-validator.html eml-validator/Cargo.toml eml-validator/page.html
+          if git diff --cached --quiet; then echo "niets veranderd"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git commit -m "EML-validator: wasm opnieuw gebouwd (${GITHUB_SHA::7})"
+          git push

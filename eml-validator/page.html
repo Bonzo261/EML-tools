@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="huisstijl/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="huisstijl/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="huisstijl/favicon-16.png">
+<link rel="apple-touch-icon" href="huisstijl/apple-touch-icon.png">
+<title>EML-validator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sober testinstrument, zelfde familie als Data-analyse CSB
+   IDEA: per bestand een oordeel (goed / waarschuwingen / afgekeurd) met de meldingen van de validator van de Kiesraad
+   PICTURE: de lijst met bestanden en per melding de regel uit het bestand
+   COLOUR and TYPE: huisstijl van de EML-tools: IBM Plex, rood accent, papierwit / nachtblauw
+   LAYOUT: invoer bovenaan, daaronder de tellers, de bestanden en de meldingen */
+:root{
+  --ink:#17202b; --muted:#5b6673; --paper:#f5f6f4; --panel:#ffffff; --line:#d9ddd8;
+  --accent:#c4122f; --accent-soft:#fbe7ea;
+  --ok:#1f7a4a; --warn:#a15c00; --bad:#b3122a; --ok-soft:#e3f3ea; --warn-soft:#fdf0dc; --bad-soft:#fbe4e8;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#e6e9ec; --muted:#9aa4ae; --paper:#12161b; --panel:#1a2027; --line:#2e3640;
+  --accent:#ff5468; --accent-soft:#3a1d23;
+  --ok:#5fd398; --warn:#f0b357; --bad:#ff7a8a; --ok-soft:#163026; --warn-soft:#33260f; --bad-soft:#3a1a20; color-scheme:dark}}
+:root[data-theme=dark]{
+  --ink:#e6e9ec; --muted:#9aa4ae; --paper:#12161b; --panel:#1a2027; --line:#2e3640;
+  --accent:#ff5468; --accent-soft:#3a1d23;
+  --ok:#5fd398; --warn:#f0b357; --bad:#ff7a8a; --ok-soft:#163026; --warn-soft:#33260f; --bad-soft:#3a1a20; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--font-body);overflow-x:clip}
+header.top{padding:22px 24px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header.top h1{font:600 26px/1.1 var(--font-display);margin:0;text-wrap:balance}
+header.top h1 .tag{font:500 12px/1 var(--font-mono);color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:3px 6px;margin-left:8px;vertical-align:4px}
+header.top p{margin:4px 0 0;color:var(--muted);max-width:78ch}
+main{padding:20px 24px 40px;display:grid;gap:16px;max-width:1500px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.cols{grid-template-columns:1fr}}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:12px;align-content:start}
+.q h2{margin:0;font:600 17px/1.25 var(--font-display)}
+.q h3{margin:0;font:600 15px/1.25 var(--font-display)}
+.hint{color:var(--muted);font-size:13.5px;margin:0}
+.hint code,code{font:500 12.5px var(--font-mono)}
+a{color:var(--accent)}
+button{font:500 14px/1 var(--font-body);border-radius:4px;padding:9px 13px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:38px}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.small{padding:6px 9px;font-size:12.5px;min-height:30px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drop{border:1.5px dashed var(--line);border-radius:6px;padding:22px 16px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--paper)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{font:600 16px/1.3 var(--font-display)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:8px 12px;cursor:pointer;font-weight:500;font-size:14px;border-left:1px solid var(--line);background:var(--paper)}
+.seg label:first-of-type{border-left:0}
+.seg input:checked+label{background:var(--accent);color:#fff}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-2px}
+.status{font-weight:600;font-size:14px;padding:9px 11px;border-radius:4px}
+.status small{display:block;font:400 13.5px/1.45 var(--font-body);margin-top:3px}
+.status.ok{background:var(--ok-soft);color:var(--ok)}.status.warn{background:var(--warn-soft);color:var(--warn)}.status.bad{background:var(--bad-soft);color:var(--bad)}.status.idle{background:var(--paper);color:var(--muted)}
+dl.cfg{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13.5px}
+dl.cfg dt{color:var(--muted)} dl.cfg dd{margin:0;font-variant-numeric:tabular-nums}
+ul.plain{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:3px}
+.pill{font:500 11.5px/1 var(--font-mono);border-radius:999px;padding:3px 7px;background:var(--paper);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.pill.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.pill.bad{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 16px}
+.fact small{display:block;color:var(--muted);font-size:12px}
+.fact strong{font:600 16px/1.3 var(--font-display);word-break:break-word}
+.fact strong.mono{font:500 12.5px/1.35 var(--font-mono)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.count{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--paper);display:grid;gap:2px}
+.count b{font:600 30px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--muted)}
+.count.ok b{color:var(--ok)} .count.warn b{color:var(--warn)} .count.bad b{color:var(--bad)}
+@media (max-width:560px){.counts{grid-template-columns:1fr}}
+.split{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.flist{display:grid;gap:6px;max-height:70vh;overflow:auto;padding-right:2px}
+.flist button{display:grid;grid-template-columns:1fr auto;gap:4px 8px;text-align:left;align-items:center;padding:8px 10px;min-height:0}
+.flist button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.flist .fn{font:500 13px/1.3 var(--font-mono);overflow-wrap:anywhere}
+.flist .fs{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.msgs{display:grid;gap:10px}
+.msg{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:5px;padding:10px 12px;display:grid;gap:6px;background:var(--panel)}
+.msg.fatal{border-left-color:var(--bad)}
+.msg .head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.msg .head b{font:600 14.5px/1.35 var(--font-body)}
+.msg .where{font:500 12px/1 var(--font-mono);color:var(--muted)}
+.msg p{margin:0;font-size:13.5px}
+.msg .why{color:var(--muted)}
+pre.src{margin:0;font:12px/1.45 var(--font-mono);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:6px 8px;overflow:auto;white-space:pre}
+pre.src mark{background:var(--warn-soft);color:inherit;border-bottom:2px solid var(--warn)}
+.msg.fatal pre.src mark{background:var(--bad-soft);border-bottom-color:var(--bad)}
+details.en summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+details.en code{display:block;margin-top:4px;white-space:pre-wrap}
+.empty{padding:18px;color:var(--muted);text-align:center}
+footer{padding:18px 24px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:grid;gap:6px;max-width:1500px}
+footer p{margin:0;max-width:110ch}
+code,.fact strong.mono{overflow-wrap:anywhere}
+.btns button{flex:none}
+@media (max-width:600px){main{padding:14px 12px 30px}header.top{padding:18px 14px 12px}footer{padding:16px 14px 26px}.q{padding:14px}dl.cfg{grid-template-columns:1fr}dl.cfg dd{margin-bottom:6px}header.top .hint{text-align:left!important}}
+header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace);color:var(--accent,#c8102e);text-decoration:none;margin-bottom:10px}header.top .back:hover{text-decoration:underline}header.top .nk{font:400 12px/1 var(--font-mono,monospace);color:var(--muted,#666)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> Alle EML-tools</a><span class="nk"> · Onafhankelijk hulpmiddel, niet van de Kiesraad</span>
+    <h1>EML-validator <span class="tag">rust-eml-nl</span></h1>
+    <p>Controleer of EML-bestanden voldoen aan EML_NL, met de validator van de Kiesraad. Handig om de bestanden uit de EML-tools te testen voordat je ze in Abacus of een ander programma inleest. Alles gebeurt op deze computer: er gaat niets over het internet.</p>
+  </div>
+  <div class="hint" style="text-align:right">Onofficiële bewerking van <a href="https://github.com/kiesraad/rust-eml-nl">kiesraad/rust-eml-nl</a> · EUPL-1.2</div>
+</header>
+
+<main>
+  <div class="cols">
+    <section class="q" aria-labelledby="h-in">
+      <h2 id="h-in">1. Bestanden inlezen</h2>
+      <div class="drop" id="drop">
+        <strong>Sleep hier .eml.xml-bestanden of een zip-bestand</strong>
+        <span class="hint">Meerdere bestanden tegelijk mag. In een zip worden alle .xml-bestanden gecontroleerd, ook in zips binnen de zip.</span>
+        <div class="btns"><button class="primary" id="pick" disabled>Bestanden kiezen</button></div>
+        <input type="file" id="file" accept=".xml,.zip" multiple hidden>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px">Strengheid</h3>
+        <div class="seg" role="radiogroup" aria-label="Strengheid">
+          <input type="radio" name="mode" id="mode-std" value="0" checked><label for="mode-std">Standaard</label>
+          <input type="radio" name="mode" id="mode-strict" value="1"><label for="mode-strict">Strikt</label>
+        </div>
+        <p class="hint" id="modehint" style="margin-top:8px"></p>
+      </div>
+      <div class="status idle" id="engine">De validator wordt geladen…</div>
+    </section>
+
+    <section class="q" aria-labelledby="h-what">
+      <h2 id="h-what">Wat wordt gecontroleerd</h2>
+      <p class="hint">Precies wat de <code>eml-validator</code> van de Kiesraad controleert: de code is dezelfde, alleen vertaald naar WebAssembly. Er komt niets bij en er gaat niets af.</p>
+      <dl class="cfg">
+        <dt>Documenten</dt><dd>110a, 110b, 210, 230b, 230c, 510a–d, 520</dd>
+        <dt>EML_NL-versies</dt><dd>1.2.2 (zonder versie-attribuut), 1.3 en 1.3.1</dd>
+      </dl>
+      <ul class="plain">
+        <li>XML-opbouw: verplichte en overbodige elementen en attributen, namespaces, volgorde</li>
+        <li>Waarden: getallen, datums, Id's, postcodes, codes en coördinaten</li>
+        <li>Inhoud: zetelaantal en voorkeurdrempel bij de soort verkiezing, kandidaatstelling vóór de verkiezingsdag, verwijzingen naar kandidaten en lijsten, dubbele afkortingen</li>
+      </ul>
+      <p class="hint">Niet gecontroleerd: of bestanden onderling kloppen (bijvoorbeeld een 510 met de bijbehorende 230b), de digitale handtekening en de rekenkundige uitkomst.</p>
+    </section>
+  </div>
+
+  <section class="q" id="results" hidden aria-labelledby="h-res">
+    <div class="btns" style="justify-content:space-between">
+      <h2 id="h-res">2. Uitkomst</h2>
+      <div class="btns"><button class="small" id="report">Rapport downloaden (.txt)</button><button class="small" id="clear">Wissen</button><span class="hint" id="dlmsg"></span></div>
+    </div>
+    <div class="counts">
+      <div class="count ok"><b id="c-ok">0</b><span>goed</span></div>
+      <div class="count warn"><b id="c-warn">0</b><span>met waarschuwingen</span></div>
+      <div class="count bad"><b id="c-bad">0</b><span>afgekeurd</span></div>
+    </div>
+    <div class="split">
+      <div class="flist" id="flist" role="list"></div>
+      <div id="detail"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Bron en licentie.</strong> De controles komen uit <a href="https://github.com/kiesraad/rust-eml-nl">rust-eml-nl</a> (commit <code id="commit">6299681</code>), Copyright © Kiesraad, gelicentieerd onder de <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>. Die Rust-code is ongewijzigd naar WebAssembly gecompileerd, met een kleine schil die de uitkomst als JSON doorgeeft. De schil en deze pagina vallen onder dezelfde licentie; de broncode staat in de map <code>eml-validator/</code> van <a href="https://github.com/Bonzo261/EML-tools">EML-tools</a>. Gewijzigd ten opzichte van het origineel: een gebruikersscherm in plaats van de commandoregel, Nederlandse meldingen, en zip-bestanden worden uitgepakt.</p>
+  <p><strong>Geen officieel hulpmiddel.</strong> Deze pagina is niet van de Kiesraad en wordt niet door de Kiesraad ondersteund. Er wordt geen garantie gegeven (artikel 7 en 8 van de EUPL). Een bestand dat hier goed is, kan in een ander programma toch worden afgekeurd, bijvoorbeeld door een controle die deze validator niet doet. De Engelse tekst van elke melding staat eronder, zoals de validator die geeft.</p>
+</footer>
+
+<script type="text/plain" id="wasm">@@WASM@@</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nl = (n) => Number(n).toLocaleString("nl-NL");
+const S = { files: [], sel: 0, wasmBytes: null, inst: null };
+
+// ---------- WebAssembly
+async function streamBytes(u8, fmt) {
+  const ds = new DecompressionStream(fmt);
+  return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer());
+}
+async function instance() {
+  if (!S.inst) S.inst = (await WebAssembly.instantiate(S.wasmBytes, {})).instance.exports;
+  return S.inst;
+}
+async function validate(u8, strict) {
+  const x = await instance();
+  try {
+    const p = x.ev_alloc(u8.length);
+    new Uint8Array(x.memory.buffer, p, u8.length).set(u8);
+    x.ev_validate(p, u8.length, strict ? 1 : 0);
+    x.ev_free(p, u8.length);
+    const out = new Uint8Array(x.memory.buffer, x.ev_out_ptr(), x.ev_out_len());
+    return JSON.parse(new TextDecoder().decode(out));
+  } catch (e) {
+    S.inst = null; // na een crash een nieuwe instantie
+    return { crash: String(e && e.message || e), warnings: [], fatal: null, type: null, name: null, size: u8.length };
+  }
+}
+(async () => {
+  try {
+    const b64 = $("#wasm").textContent.trim();
+    S.wasmBytes = await streamBytes(Uint8Array.from(atob(b64), c => c.charCodeAt(0)), "gzip");
+    await instance();
+    $("#engine").className = "status ok";
+    $("#engine").innerHTML = `Validator geladen <small>rust-eml-nl ${esc($("#commit").textContent)}, ${(S.wasmBytes.length / 1048576).toLocaleString("nl-NL", { maximumFractionDigits: 1 })} MB WebAssembly.</small>`;
+    $("#pick").disabled = false;
+  } catch (e) {
+    $("#engine").className = "status bad";
+    $("#engine").innerHTML = `De validator kon niet worden geladen <small>${esc(e && e.message || e)}. Gebruik een recente versie van Chrome, Edge, Firefox of Safari.</small>`;
+  }
+})();
+
+// ---------- zip
+async function unzip(u8, prefix, out, depth = 0) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("geen geldig zip-bestand");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const td = new TextDecoder();
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error("zip-inhoudsopgave is beschadigd");
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), loc = dv.getUint32(p + 42, true);
+    const name = td.decode(u8.subarray(p + 46, p + 46 + nlen));
+    p += 46 + nlen + xlen + clen;
+    if (name.endsWith("/")) continue;
+    const lower = name.toLowerCase();
+    if (!lower.endsWith(".xml") && !lower.endsWith(".zip")) continue;
+    const start = loc + 30 + dv.getUint16(loc + 26, true) + dv.getUint16(loc + 28, true);
+    const raw = u8.subarray(start, start + csize);
+    let data;
+    if (method === 0) data = raw.slice();
+    else if (method === 8) data = await streamBytes(raw, "deflate-raw");
+    else { out.push({ name: prefix + name, error: `compressiemethode ${method} wordt niet ondersteund` }); continue; }
+    if (lower.endsWith(".zip")) {
+      if (depth < 3) await unzip(data, prefix + name + " › ", out, depth + 1);
+    } else out.push({ name: prefix + name, data });
+  }
+}
+async function sha256(u8) {
+  const h = await crypto.subtle.digest("SHA-256", u8);
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// ---------- vertaling
+const NS = {
+  "urn:oasis:names:tc:evs:schema:eml": "eml", "http://www.kiesraad.nl/extensions": "kr", "http://www.kiesraad.nl/sb-extensions": "sb",
+  "urn:oasis:names:tc:ciq:xsdschema:xAL:2.0": "xal", "urn:oasis:names:tc:ciq:xsdschema:xNL:2.0": "xnl", "http://www.w3.org/2000/09/xmldsig#": "ds"
+};
+const qn = (s) => String(s ?? "").replace(/\{([^}]*)\}/g, (_, ns) => (NS[ns] ? NS[ns] + ":" : `{${ns}}`));
+const c = (s) => `<code>${esc(qn(s))}</code>`;
+const DETAIL = [
+  [/^invalid digit found in string$/, "er staat een teken in dat geen cijfer is"],
+  [/^cannot parse integer from empty string$/, "de waarde is leeg"],
+  [/^number too large to fit in target type$/, "het getal is te groot"],
+  [/^number too small to fit in target type$/, "het getal is te klein"],
+  [/^input contains invalid characters$/, "de datum of tijd bevat ongeldige tekens"],
+  [/^premature end of input$/, "de datum of tijd is onvolledig"],
+  [/^trailing input$/, "na de datum of tijd staat nog tekst"],
+  [/^input is out of range$/, "de datum of tijd bestaat niet"],
+  [/^input is not enough for unique date and time$/, "de datum of tijd is onvolledig"],
+  [/^no possible date and time matching input$/, "deze datum of tijd bestaat niet"],
+  [/^bad or unsupported format string$/, "onbekend datumformaat"],
+  [/^Unsupported EML_NL version: (.*)$/i, "EML_NL-versie $1 wordt niet ondersteund"],
+  [/^Unknown counting method: (.*)$/, "onbekende telmethode: $1"],
+  [/^Unknown phase: (.*)$/, "onbekende fase: $1"],
+  [/^Invalid list data belongs to combination type: (.*)$/, "ongeldige waarde voor BelongsToCombination: $1"],
+  [/^invalid boolean value: (.*)$/i, "geen geldige ja/nee-waarde (true/false): $1"],
+  [/^Failed to parse boolean value$/, "geen geldige ja/nee-waarde (true/false)"],
+  [/^Invalid authority id: (.*)$/, "ongeldige code van het orgaan (AuthorityIdentifier): $1"],
+  [/^Election tree has no root region$/, "de regio's hebben geen hoogste regio"],
+  [/^Election tree has more than one root region: (.*)$/, "er is meer dan één hoogste regio: $1"],
+  [/^Election tree has more than one region with identity (.*)$/, "meer dan één regio met dezelfde aanduiding: $1"],
+  [/^Region (.*) refers to unknown superior region (.*)$/, "regio $1 verwijst naar een onbekende bovenliggende regio $2"],
+  [/^Election tree has no region with identity (.*)$/, "geen regio met aanduiding $1"],
+  [/^Invalid reporting unit identifier id: (.*)$/, "ongeldige code van de telling (ReportingUnitIdentifier): $1"],
+  [/^Invalid contest id, expected 'geen': (.*)$/, "ongeldige ContestIdentifier, verwacht 'geen': $1"],
+  [/^Invalid contest id: (.*)$/, "ongeldige ContestIdentifier: $1"],
+  [/^Failed to parse candidate id: (.*)$/, "ongeldig kandidaatnummer: $1"],
+  [/^Candidate id must be a non-zero positive integer$/, "het kandidaatnummer moet een positief geheel getal zijn (niet 0)"],
+  [/^Candidate id cannot start with a zero$/, "het kandidaatnummer mag niet met een 0 beginnen"],
+  [/^Failed to parse affiliation id: (.*)$/, "ongeldig lijstnummer: $1"],
+  [/^Affiliation id must be a non-zero positive integer$/, "het lijstnummer moet een positief geheel getal zijn (niet 0)"],
+  [/^Affiliation id cannot start with a zero$/, "het lijstnummer mag niet met een 0 beginnen"],
+  [/^Unknown committee category: (.*)$/, "onbekende soort stembureau of orgaan: $1"],
+  [/^Unknown gender: (.*)$/, "onbekend geslacht: $1"],
+  [/^Unknown publication language: (.*)$/, "onbekende publicatietaal: $1"],
+  [/^Invalid name short code: (.*)$/, "ongeldige afkorting van de kandidaat (ShortCode): $1"],
+  [/^Unknown reporting unit type: (.*)$/, "onbekend soort telling: $1"],
+  [/^Unknown region category: (.*)$/, "onbekende soort regio: $1"],
+  [/^Invalid ranking type value: (.*)$/, "ongeldige waarde voor Ranking: $1"],
+  [/^Invalid yes\/no type value: (.*)$/, "ongeldige ja/nee-waarde: $1"],
+  [/^Unknown nomination job title: (.*)$/, "onbekende functie: $1"],
+  [/^Invalid polling stations id: (.*)$/, "ongeldig nummer van het stembureau: $1"],
+  [/^Invalid coordinate syntax: (.*)$/, "ongeldige coördinaten: $1"],
+  [/^Unknown building usage: (.*)$/, "onbekend gebruik van het gebouw: $1"],
+  [/^Invalid RD coordinate syntax: (.*)$/, "ongeldige RD-coördinaten: $1"],
+  [/^invalid website url: (.*)$/i, "ongeldig webadres: $1"],
+  [/^invalid neighbourhood code: (.*)$/i, "ongeldige wijkcode: $1"],
+  [/^NameType attribute is not 'Initials'$/, "het attribuut NameType is niet 'Initials'"],
+  [/^Unknown affiliation type: (.*)$/, "onbekend soort lijst: $1"],
+  [/^Invalid election id: (.*)$/, "ongeldige code van de verkiezing (ElectionIdentifier Id): $1"],
+  [/^Unknown voting method: (.*)$/, "onbekende stemmethode: $1"],
+  [/^Unknown election category: (.*)$/, "onbekende soort verkiezing: $1"],
+  [/^Unknown election subcategory: (.*)$/, "onbekende subcategorie van de verkiezing: $1"],
+  [/^Unknown voting channel: (.*)$/, "onbekend stemkanaal: $1"],
+  [/^Invalid election domain id: (.*)$/, "ongeldige code van het kieskring- of verkiezingsgebied (ElectionDomain Id): $1"],
+  [/^The root region of a master election tree must be of category STAAT, found (.*)$/, "de hoogste regio moet van de soort STAAT zijn, gevonden: $1"],
+  [/^Region of category (.*) is missing its RegionNumber attribute$/, "een regio van de soort $1 heeft geen RegionNumber"],
+  [/^Invalid investigation reason: (.*)$/, "ongeldige reden voor een onderzoek: $1"],
+  [/^Invalid uncounted votes reason: (.*)$/, "ongeldige reden bij UncountedVotes: $1"],
+  [/^Invalid rejected votes reason: (.*)$/, "ongeldige reden bij RejectedVotes: $1"],
+  [/^invalid postal code: (.*)$/i, "ongeldige postcode: $1"],
+  [/^invalid district code: (.*)$/i, "ongeldige buurtcode: $1"],
+  [/^invalid accessible guidelines: (.*)$/i, "ongeldige waarde voor toegankelijkheid: $1"],
+  [/^invalid sign language interpreter: (.*)$/i, "ongeldige waarde voor gebarentolk: $1"],
+  [/^invalid BAG ID: (.*)$/i, "ongeldig BAG-nummer: $1"],
+  [/^syntax error: (.*)$/, "syntaxfout: $1"],
+  [/^ill-formed document: (.*)$/, "de XML is niet goed gevormd: $1"],
+];
+function detailNl(d) {
+  if (d == null) return "";
+  for (const [re, t] of DETAIL) if (re.test(d)) return d.replace(re, t);
+  return d;
+}
+// [korte melding, uitleg]
+function msgNl(e) {
+  const a = e.args || [], d = detailNl(e.detail);
+  switch (e.code) {
+    case "Utf8": return ["Het bestand is geen geldige UTF-8-tekst.", "EML-bestanden moeten in UTF-8 zijn opgeslagen. Sla het bestand opnieuw op als UTF-8."];
+    case "XmlError": return [`Het bestand is geen geldige XML: ${esc(d)}.`, "Vaak een ontbrekende sluittag, een losse & of een niet afgesloten aanhalingsteken."];
+    case "IoError": return [`Leesfout: ${esc(d)}.`];
+    case "EscapeError": return [`Ongeldige tekencode in de tekst: ${esc(d)}.`, "Schrijf een & in tekst als &amp;amp; en een &lt; als &amp;lt;."];
+    case "AttributeError": return [`Fout in een XML-attribuut: ${esc(d)}.`];
+    case "EncodingError": return [`Fout in de tekencodering: ${esc(d)}.`];
+    case "FromUtf8Error": return [`Tekst is geen geldige UTF-8: ${esc(d)}.`];
+    case "UnexpectedEndElement": return ["Onverwachte sluittag.", "Een element wordt afgesloten op een plek waar dat niet kan."];
+    case "UnexpectedEof": return ["Het bestand houdt onverwacht op.", "Waarschijnlijk is het bestand afgekapt of niet helemaal opgeslagen."];
+    case "UnexpectedEvent": return ["Onverwachte inhoud in de XML."];
+    case "MissingElement": return [`Verplicht element ${c(a[0])} ontbreekt.`];
+    case "TooManyElements": return [`Element ${c(a[0])} komt te vaak voor: hoogstens ${esc(a[1])} keer.`];
+    case "MissingElementValue": return [`Element ${c(a[0])} is leeg.`, "Hier hoort een waarde in te staan."];
+    case "MissingChoiceElements": return [`Een van deze elementen moet aanwezig zijn: ${a.map(c).join(", ")}.`];
+    case "MissingAttribute": return [`Verplicht attribuut ${c(a[0])} ontbreekt.`];
+    case "UnexpectedElement": return [`Element ${c(a[0])} hoort niet binnen ${c(a[1])}.`, "Het element is onbekend op deze plek, staat in de verkeerde volgorde of in de verkeerde namespace."];
+    case "UnknownNamespace": return [`Onbekende namespace: ${c(a[0])}.`];
+    case "InvalidRootElement": return ["Dit is geen EML-bestand: het hoofdelement moet EML heten."];
+    case "SchemaVersionNotSupported": return [`Schemaversie ${c(a[0])} wordt niet ondersteund.`, "Alleen SchemaVersion 5 is toegestaan."];
+    case "UnknownDocumentType": return [`Onbekend documenttype: ${c(a[0])}.`, "Ondersteund zijn 110a, 110b, 210, 230b, 230c, 510a–d en 520."];
+    case "InvalidDocumentType": return [`Verkeerd documenttype: verwacht ${c(a[0])}, gevonden ${c(a[1])}.`];
+    case "InvalidValue": return [`Ongeldige waarde in ${c(a[0])}: ${esc(d)}.`];
+    case "ValueConversionError": return [`Een waarde kan niet worden gelezen: ${esc(d)}.`];
+    case "AttributeNamespaceError": return ["Een attribuut staat in de standaard-namespace; dat kan niet."];
+    case "ElementNamespaceError": return ["Een element staat zonder namespace, terwijl er een standaard-namespace is."];
+    case "MissingContenstIdentifier": return [`Het element ${c("ContestIdentifier")} ontbreekt.`];
+    case "InvalidElectionDateNamespace": return [`${c("ElectionDate")} staat niet in de namespace van de Kiesraad.`, "Gebruik kr:ElectionDate."];
+    case "MissingRejectedVotesBlank": return [`${c("RejectedVotes")} met ReasonCode 'blanco' ontbreekt.`, "Ook als er geen blanco stemmen zijn, hoort dit element er te staan (met 0)."];
+    case "MissingRejectedVotesInvalid": return [`${c("RejectedVotes")} met ReasonCode 'ongeldig' ontbreekt.`, "Ook als er geen ongeldige stemmen zijn, hoort dit element er te staan (met 0)."];
+    case "MissingSelectionType": return [`Een ${c("Selection")} bevat geen kandidaat, lijst of referendumantwoord.`];
+    case "MissingBuildProperty": return [`Verplichte eigenschap '${esc(a[0])}' ontbreekt.`];
+    case "NominationDateNotBeforeElectionDate": return ["De dag van kandidaatstelling ligt niet vóór de verkiezingsdag.", `${c("kr:NominationDate")} moet eerder zijn dan ${c("kr:ElectionDate")}. (De Engelse tekst van de validator zegt het omgekeerde, maar dit is wat hij controleert.)`];
+    case "InvalidElectionSubcategory": return ["De subcategorie past niet bij de soort verkiezing.", "Bijvoorbeeld GR1 of GR2 hoort bij GR, PS1 of PS2 bij PS."];
+    case "UnsupportedElectionCategoryForVersion": return [`Soort verkiezing ${c(a[0])} bestaat niet in EML_NL-versie ${esc(a[1])}.`, "Gebruik een nieuwere versie van EML_NL (Version-attribuut)."];
+    case "UnsupportedVotingMethod": return ["Alleen stemmethode SPV is toegestaan."];
+    case "InvalidPreferenceThreshold": return ["De voorkeurdrempel past niet bij de verkiezing.", "Verwacht: 50 bij GR1 en bij de kiescolleges (KCCN, KCNI), 100 bij EK, 10 bij EP, anders 25."];
+    case "InvalidNumberOfSeats": return ["Het aantal zetels past niet bij de subcategorie.", "GR1 en AB1: minder dan 19 zetels. GR2 en AB2: 19 of meer."];
+    case "UnexpectedReferendumOptionSelection": return ["Een referendumantwoord staat waar dat niet hoort."];
+    case "CandidateWithoutAffiliationFound": return ["Er staat een kandidaat zonder lijst."];
+    case "MissingContest": return [`Er is geen ${c("Contest")}, terwijl er minstens één moet zijn.`];
+    case "MissingTotalVotes": return [`Het element ${c("TotalVotes")} ontbreekt.`];
+    case "UnknownCandidate": return [`Kandidaat ${esc(a[1])} van lijst ${esc(a[0])} bestaat niet.`];
+    case "InvalidGenderElement": return [`Er staan zowel ${c("Gender")} als ${c("kr:GenderAnnex")}.`, "Gebruik alleen GenderAnnex."];
+    case "UnknownAffiliation": return [`Lijst ${esc(a[0])} bestaat niet.`];
+    case "DuplicateShortCode": return [`De afkorting ${c(a[0])} van een kandidaat komt meer dan eens voor.`];
+    case "UnknownShortCodeReference": return [`De afkorting ${c(a[0])} verwijst niet naar een kandidaat.`];
+    case "InvalidElectionTree": return [`De regio's vormen geen geldige boom: ${esc(d)}.`];
+    case "InvalidMasterElectionTree": return [`De regio's vormen geen geldige boom: ${esc(d)}.`];
+    case "Custom": return [esc(d)];
+    case "UnsupportedEMLVersion": return [`EML_NL-versie ${c(a[0])} wordt niet ondersteund.`, "Ondersteund: 1.2.2 (geen Version-attribuut), 1.3 en 1.3.1."];
+    case "ElementNotSupportedInVersion": return [`Element ${c(a[0])} bestaat niet in EML_NL-versie ${esc(a[1])}.`, "Verwijder het element of gebruik een nieuwere versie van EML_NL."];
+    default: return [esc(e.msg)]; // nieuwe melding van de Kiesraad, nog niet vertaald
+  }
+}
+const plain = (h) => { const t = document.createElement("div"); t.innerHTML = h; return t.textContent; };
+
+// ---------- inlezen
+const mode = () => document.querySelector("input[name=mode]:checked").value === "1";
+function showMode() {
+  $("#modehint").textContent = mode()
+    ? "Strikt (--strict): bij de eerste ongeldige waarde stopt het inlezen en wordt het bestand afgekeurd."
+    : "Standaard, zoals de validator zonder opties: ongeldige waarden worden als waarschuwing gemeld en het inlezen gaat door. Een fout in de opbouw keurt het bestand af.";
+}
+document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", async () => { showMode(); if (S.files.length) { await revalidate(); render(); } }));
+showMode();
+
+async function addFiles(list) {
+  if (!S.wasmBytes) return;
+  const items = [];
+  for (const f of list) {
+    const u8 = new Uint8Array(await f.arrayBuffer());
+    if (f.name.toLowerCase().endsWith(".zip") || (u8[0] === 0x50 && u8[1] === 0x4b)) {
+      const inner = [];
+      try { await unzip(u8, f.name + " › ", inner); } catch (e) { items.push({ name: f.name, error: "Kan het zip-bestand niet lezen: " + e.message }); continue; }
+      if (!inner.length) items.push({ name: f.name, error: "In dit zip-bestand staat geen .xml-bestand." });
+      items.push(...inner);
+    } else items.push({ name: f.name, data: u8 });
+  }
+  for (const it of items) {
+    if (it.data) { it.sha = await sha256(it.data); it.res = await validate(it.data, mode()); }
+    S.files.push(it);
+  }
+  S.files.sort((x, y) => rank(y) - rank(x) || x.name.localeCompare(y.name, "nl"));
+  S.sel = 0;
+  render();
+}
+async function revalidate() { for (const it of S.files) if (it.data) it.res = await validate(it.data, mode()); }
+function verdict(it) {
+  if (it.error || !it.res || it.res.crash || it.res.fatal) return "bad";
+  return it.res.warnings.length ? "warn" : "ok";
+}
+const rank = (it) => ({ bad: 2, warn: 1, ok: 0 })[verdict(it)];
+const VLABEL = { ok: "goed", warn: "waarschuwingen", bad: "afgekeurd" };
+
+// ---------- tonen
+function render() {
+  $("#results").hidden = !S.files.length;
+  if (!S.files.length) return;
+  const n = { ok: 0, warn: 0, bad: 0 };
+  S.files.forEach(f => n[verdict(f)]++);
+  $("#c-ok").textContent = n.ok; $("#c-warn").textContent = n.warn; $("#c-bad").textContent = n.bad;
+  $("#flist").innerHTML = S.files.map((f, i) => {
+    const v = verdict(f), r = f.res;
+    const cnt = f.error || r?.crash ? "" : (r.fatal ? "1 fout" : "") + (r.warnings.length ? (r.fatal ? " · " : "") + r.warnings.length + (r.warnings.length === 1 ? " waarschuwing" : " waarschuwingen") : "");
+    return `<button role="listitem" aria-pressed="${i === S.sel}" data-i="${i}"><span class="fn">${esc(f.name)}</span><span class="pill ${v}">${VLABEL[v]}</span><span class="fs">${esc(r && r.type ? "EML " + r.type + " · " + r.name : "")}${cnt ? (r && r.type ? " · " : "") + cnt : ""}</span></button>`;
+  }).join("");
+  $("#flist").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.sel = +b.dataset.i; render(); }));
+  renderDetail(S.files[S.sel]);
+}
+function sourceLine(it, e) {
+  if (!e.line || !it.data) return "";
+  if (!it.lines) it.lines = new TextDecoder().decode(it.data).split("\n");
+  const raw = (it.lines[e.line - 1] || "").replace(/\r$/, "");
+  const col = Math.max(0, e.col - 1);
+  const len = Math.max(1, Math.min(raw.length - col, (e.end || e.start) - e.start || 1));
+  let a = Math.max(0, col - 60), b = Math.min(raw.length, col + Math.max(len, 1) + 80);
+  const pre = (a > 0 ? "…" : "") + raw.slice(a, col), mid = raw.slice(col, col + len) || " ", post = raw.slice(col + len, b) + (b < raw.length ? "…" : "");
+  return `<pre class="src">${esc(pre)}<mark>${esc(mid)}</mark>${esc(post)}</pre>`;
+}
+function msgHtml(it, e, fatal) {
+  const [m, why] = msgNl(e);
+  const where = e.line ? `regel ${nl(e.line)}, kolom ${nl(e.col)}` : "geen positie bekend";
+  return `<div class="msg ${fatal ? "fatal" : ""}">
+    <div class="head"><span class="pill ${fatal ? "bad" : "warn"}">${fatal ? "fout" : "waarschuwing"}</span><b>${m}</b><span class="where">${where}</span></div>
+    ${why ? `<p class="why">${why}</p>` : ""}
+    ${sourceLine(it, e)}
+    <details class="en"><summary>Melding van de validator</summary><code>${esc(e.msg)}${e.line ? ` (positie ${e.start}–${e.end})` : ""}</code></details>
+  </div>`;
+}
+function renderDetail(it) {
+  if (!it) { $("#detail").innerHTML = ""; return; }
+  const v = verdict(it), r = it.res;
+  if (it.error) { $("#detail").innerHTML = `<div class="status bad">${esc(it.name)}<small>${esc(it.error)}</small></div>`; return; }
+  const head = {
+    ok: ["ok", "Het bestand is goed", "De validator vond geen fouten en geen waarschuwingen."],
+    warn: ["warn", "Het bestand is ingelezen, met waarschuwingen", "Het bestand is te lezen, maar sommige waarden kloppen niet. In de strikte stand wordt het afgekeurd."],
+    bad: ["bad", "Het bestand is afgekeurd", r.crash ? "De validator liep vast op dit bestand. Meld dit graag, met het bestand." : "De validator kon het bestand niet inlezen. De fout staat hieronder, met de waarschuwingen die eraan voorafgingen."],
+  }[v];
+  const sha = (it.sha || "").match(/.{1,4}/g)?.join(" ") || "";
+  $("#detail").innerHTML = `<div class="msgs">
+    <div class="status ${head[0]}">${head[1]}<small>${head[2]}</small></div>
+    <div class="facts">
+      <div class="fact"><small>Bestand</small><strong class="mono">${esc(it.name)}</strong></div>
+      <div class="fact"><small>Documenttype</small><strong>${r.type ? "EML " + esc(r.type) + " · " + esc(r.name) : "onbekend"}</strong></div>
+      <div class="fact"><small>Grootte</small><strong>${nl(r.size)} bytes</strong></div>
+      <div class="fact"><small>Stand</small><strong>${r.strict ? "strikt" : "standaard"}</strong></div>
+    </div>
+    <div class="fact"><small>SHA-256</small><strong class="mono">${esc(sha)}</strong></div>
+    ${r.crash ? `<div class="msg fatal"><div class="head"><span class="pill bad">fout</span><b>De validator liep vast.</b></div><details class="en" open><summary>Technische melding</summary><code>${esc(r.crash)}</code></details></div>` : ""}
+    ${r.fatal ? msgHtml(it, r.fatal, true) : ""}
+    ${r.warnings.map(w => msgHtml(it, w, false)).join("")}
+  </div>`;
+}
+
+// ---------- rapport
+function reportText() {
+  const L = [`EML-validator (rust-eml-nl ${$("#commit").textContent}) · ${new Date().toLocaleString("nl-NL")}`, `Stand: ${mode() ? "strikt" : "standaard"}`, ""];
+  for (const it of S.files) {
+    const v = verdict(it), r = it.res;
+    L.push(`${it.name}: ${VLABEL[v].toUpperCase()}`);
+    if (it.error) { L.push("  " + it.error, ""); continue; }
+    if (r.type) L.push(`  EML ${r.type} (${r.name}), ${r.size} bytes`);
+    L.push(`  SHA-256 ${it.sha}`);
+    if (r.crash) L.push("  FOUT: de validator liep vast: " + r.crash);
+    const line = (e, f) => `  ${f ? "FOUT" : "waarschuwing"}${e.line ? ` (regel ${e.line}, kolom ${e.col})` : ""}: ${plain(msgNl(e)[0])}\n      [${e.msg}]`;
+    if (r.fatal) L.push(line(r.fatal, true));
+    r.warnings.forEach(w => L.push(line(w, false)));
+    L.push("");
+  }
+  return L.join("\r\n");
+}
+let dlCap;
+const dlReady = (async () => { try { dlCap = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { dlCap = null; } })();
+async function saveFile(name, blob) {
+  await dlReady;
+  if (dlCap) return dlCap.save({ filename: name, data: blob });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+$("#report").addEventListener("click", async () => {
+  try { await saveFile("eml-validator-rapport.txt", new Blob([new TextEncoder().encode(reportText())], { type: "text/plain" })); $("#dlmsg").textContent = ""; }
+  catch (e) { $("#dlmsg").textContent = e && e.code === "declined" ? "" : "Downloaden lukte niet."; }
+});
+$("#clear").addEventListener("click", () => { S.files = []; S.sel = 0; render(); });
+
+// ---------- invoer
+$("#pick").addEventListener("click", () => $("#file").click());
+$("#file").addEventListener("change", (e) => { addFiles([...e.target.files]); e.target.value = ""; });
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => { if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
+window.__ev = { addFiles, S, reportText }; // voor tests
+}
+</script>
+</body>
+</html>

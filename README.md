@@ -20,12 +20,13 @@ Elke app is één HTML-bestand dat helemaal in de browser draait. Er gaat niets 
 | Controleprotocol (GR26) | [`controleprotocol.html`](controleprotocol.html) | leest 110a/b, 230b, 510b/c/d; offline invoer via Excel |
 | Data-analyse CSB (HCP) | [`hcp.html`](hcp.html) | leest 510a/b/c/d/q/r/s of het zip-bestand van OSV2020-U/Abacus; maakt a.csv, b.csv, c.csv |
 | Controle zetelverdeling | [`zetelverdeling.html`](zetelverdeling.html) | leest 110a, 230b, 510b/c/d, 520 |
+| EML-validator | [`eml-validator.html`](eml-validator.html) | kijkt 110a/b, 210, 230b/c, 510a–d en 520 na met de validator van de Kiesraad (ook in zip-bestanden) |
 
 Wat er per versie is veranderd, staat in [`CHANGELOG.md`](CHANGELOG.md). Wat er nog op de to-do-lijst staat, staat in [`WENSEN.md`](WENSEN.md).
 
 De startpagina is [`index.html`](index.html), de gebruikershandleidingen staan in [`handleidingen.html`](handleidingen.html). Technische notities en bekende beperkingen per app staan in [`docs/`](docs/).
 
-De volgorde waarin je de apps meestal gebruikt: **110a → 110b → 230b → 510 → PV / controleprotocol / data-analyse → controle zetelverdeling.**
+De volgorde waarin je de apps meestal gebruikt: **110a → 110b → 230b → 510 → PV / controleprotocol / data-analyse → controle zetelverdeling.** De EML-validator kun je na elke stap gebruiken.
 
 ## Gebruiken
 
@@ -55,6 +56,7 @@ De volledige lijst staat in [`WENSEN.md`](WENSEN.md). Ideeën en fouten zijn wel
 - De Controle zetelverdeling rekent volgens de tekst van de Kieswet en toetst de uitkomst aan een port van de zetelverdeling in Abacus (`backend/apportionment`), getest met alle eind-tot-eindtests daarvan.
 - Het Controleprotocol volgt de controleprotocollen GR26 van de Kiesraad (november 2025).
 - De Data-analyse CSB is een JavaScript-bewerking van het [Hulpmiddel ControleProtocol](https://github.com/kiesraad/HCP) van de Kiesraad (Copyright © 2024 Kiesraad, EUPL-1.2), commit `45cb5e5` van 11-02-2026, met de wijkdata (CBS) die daarbij hoort. De uitvoer is getest tegen het origineel en is byte voor byte gelijk.
+- De EML-validator is de validator uit [kiesraad/rust-eml-nl](https://github.com/kiesraad/rust-eml-nl) (Copyright © Kiesraad, EUPL-1.2), commit `6299681`, ongewijzigd gecompileerd naar WebAssembly. De Rust-schil en de bouwstappen staan in [`eml-validator/`](eml-validator/), zie [`docs/eml-validator.md`](docs/eml-validator.md).
 - De indeling van Nederland (kieskringen, waterschappen, deelgemeenten, kiescolleges) en de opbouw van de 110a-, 210-, 230b- en 230c-bestanden volgen [e-KS](https://github.com/kiesraad/e-ks), het kandidaatstellingssysteem van de Kiesraad (EUPL-1.2), stand 23-11-2026.
 - PDF-lettertypen in `huisstijl/pv-fonts.js`: DM Sans (aangepast door de Kiesraad) en Geist Mono, beide onder de SIL Open Font License 1.1, uit `kiesraad/abacus`.
 

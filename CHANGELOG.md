@@ -2,6 +2,25 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 02-12-2026: EML-validator
+
+### Nieuwe app: EML-validator (`eml-validator.html`)
+- Kijkt EML-bestanden na met de validator van de Kiesraad uit **rust-eml-nl**. De Rust-code is ongewijzigd naar WebAssembly gecompileerd en draait in de browser.
+- Werkt voor 110a, 110b, 210, 230b, 230c, 510a–d en 520, in EML_NL 1.2.2, 1.3 en 1.3.1. Je kunt meerdere bestanden en zip-bestanden tegelijk kiezen, ook zips in zips.
+- Per bestand zie je of het goed is, waarschuwingen heeft of wordt afgekeurd. Bij elke melding staan een Nederlandse uitleg, de regel uit het bestand en de Engelse tekst van de validator. Je kunt kiezen tussen de standaard en de strikte stand (`--strict`).
+- Met een rapport als tekstbestand en de SHA-256 per bestand.
+- Getest: de uitkomst is gelijk aan die van de gewone build, op alle 72 testbestanden van rust-eml-nl.
+- Bouwen en bijwerken gaat via een GitHub Action (`.github/workflows/eml-validator.yml`); de bron staat in `eml-validator/`.
+
+### Gevonden met de validator (nog niet opgelost, zie `WENSEN.md`)
+- Verkiezingsdefinitie-maker, stadsdelen (BC, GC, BR): een leeg `kr:NumberOfSeats` als je geen zetels invult, en voorkeurdrempel 50 waar de validator 25 verwacht.
+- Verkiezingsdefinitie-maker, kiescolleges: de Id `KCCN2027_…` wordt afgekeurd; de Kiesraad verwacht `KC2027_…`.
+
+### Handleidingen en website
+- Nieuwe handleiding **EML-validator** (`handleidingen.html#eml-validator`) en een kaart in het overzicht.
+- Startpagina: nieuwe groep "Bestanden nakijken" met de app als nummer 9; de teksten zeggen nu "negen apps".
+- README, `docs/eml-validator.md`, `docs/onderhoud.md` en `WENSEN.md` bijgewerkt.
+
 ## 01-12-2026: Data-analyse CSB (HCP)
 
 ### Nieuwe app: Data-analyse CSB (`hcp.html`)

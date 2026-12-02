@@ -98,7 +98,7 @@ footer p{margin:0;max-width:110ch}
     <img src="huisstijl/logo-512.png" alt="" width="56" height="56">
     <div>
     <h1>EML-tools <span class="tag">EML_NL</span></h1>
-    <p>Acht kleine webapps om verkiezingsbestanden in het EML_NL-formaat te maken, te testen en te controleren.</p>
+    <p>Negen kleine webapps om verkiezingsbestanden in het EML_NL-formaat te maken, te testen en te controleren.</p>
     </div>
   </div>
   <span class="hobby">hobbyproject · geen officiële software</span>
@@ -108,7 +108,7 @@ footer p{margin:0;max-width:110ch}
 
   <section class="intro">
     <h2>Gemaakt door een enthousiasteling, voor wie met verkiezingsbestanden speelt</h2>
-    <p>Wie uitslagsoftware wil uitproberen, een training geeft of gewoon wil snappen hoe de bestanden in elkaar zitten, heeft testbestanden nodig. Met de eerste drie apps maak je de basisbestanden. De andere vijf bouwen daarop voort: ze verzinnen een uitslag, maken er processen-verbaal van, helpen je de optellingen te controleren, zoeken naar opvallende uitkomsten per stembureau en rekenen de zetelverdeling na.</p>
+    <p>Wie uitslagsoftware wil uitproberen, een training geeft of gewoon wil snappen hoe de bestanden in elkaar zitten, heeft testbestanden nodig. Met de eerste drie apps maak je de basisbestanden. De andere vijf bouwen daarop voort: ze verzinnen een uitslag, maken er processen-verbaal van, helpen je de optellingen te controleren, zoeken naar opvallende uitkomsten per stembureau en rekenen de zetelverdeling na. De laatste app kijkt met de validator van de Kiesraad na of al die bestanden aan de standaard voldoen.</p>
   </section>
 
   <section class="notice" role="note" aria-label="Disclaimer">
@@ -187,13 +187,25 @@ footer p{margin:0;max-width:110ch}
     </div>
   </section>
 
+  <section class="group" aria-labelledby="g4">
+    <h2 id="g4">Bestanden nakijken <small>alle EML_NL-bestanden</small></h2>
+    <div class="apps">
+      <div class="app">
+        <div class="head"><span class="n">9</span><span class="tag">110a · 110b · 210 · 230 · 510 · 520</span></div>
+        <h3><a class="main" href="eml-validator.html">EML-validator</a></h3>
+        <p>Kijk na of EML-bestanden voldoen aan EML_NL, met de validator van de Kiesraad (rust-eml-nl), nu in de browser. Sleep de bestanden of de zip uit de andere apps erin en zie per bestand of het goed is, met de fouten en waarschuwingen in het Nederlands en de regel waar het om gaat.</p>
+        <div class="go"><a class="man" href="handleidingen.html#eml-validator">Handleiding</a><span>Open de app <span class="arrow" aria-hidden="true">→</span></span></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="in">
     <p>EML-tools is een hobbyproject en geen product van de Kiesraad of een andere overheidsinstantie. Namen en gegevens van kandidaten die de apps maken zijn verzonnen; elke overeenkomst met bestaande personen berust op toeval.</p>
     <p>Voor officiële informatie en software over verkiezingen: <a href="https://www.kiesraad.nl" rel="noopener">kiesraad.nl</a>.</p>
-    <p>Broncode op <a href="https://github.com/Bonzo261/EML-tools" rel="noopener">GitHub</a> · Licentie EUPL-1.2 · Opbouw en opmaak van de processen-verbaal komen uit <a href="https://github.com/kiesraad/abacus" rel="noopener">kiesraad/abacus</a>, de indeling van Nederland uit <a href="https://github.com/kiesraad/e-ks" rel="noopener">kiesraad/e-ks</a> en de data-analyse is een bewerking van <a href="https://github.com/kiesraad/HCP" rel="noopener">kiesraad/HCP</a> (alle drie EUPL-1.2).</p>
+    <p>Broncode op <a href="https://github.com/Bonzo261/EML-tools" rel="noopener">GitHub</a> · Licentie EUPL-1.2 · Opbouw en opmaak van de processen-verbaal komen uit <a href="https://github.com/kiesraad/abacus" rel="noopener">kiesraad/abacus</a>, de indeling van Nederland uit <a href="https://github.com/kiesraad/e-ks" rel="noopener">kiesraad/e-ks</a>, de data-analyse is een bewerking van <a href="https://github.com/kiesraad/HCP" rel="noopener">kiesraad/HCP</a> en de EML-validator komt uit <a href="https://github.com/kiesraad/rust-eml-nl" rel="noopener">kiesraad/rust-eml-nl</a> (alle vier EUPL-1.2).</p>
   </div>
 </footer>
 

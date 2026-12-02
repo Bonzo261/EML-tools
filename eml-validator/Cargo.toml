@@ -1,0 +1,25 @@
+[package]
+name = "eml-validator-web"
+version = "0.1.0"
+edition = "2024"
+license = "EUPL-1.2"
+description = "WebAssembly-schil rond de EML_NL-validator van de Kiesraad (kiesraad/rust-eml-nl) voor EML-tools"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "eml-validator-native"
+path = "src/main.rs"
+
+[dependencies]
+# Zelfde commit als in de voettekst van eml-validator.html
+eml-nl = { git = "https://github.com/kiesraad/rust-eml-nl", rev = "6299681fc0a7a6030b2a4b8244ca791d1c640522" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

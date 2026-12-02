@@ -1,0 +1,74 @@
+# EML-validator (`eml-validator.html`)
+
+De validator van de Kiesraad uit [kiesraad/rust-eml-nl](https://github.com/kiesraad/rust-eml-nl), gecompileerd naar WebAssembly zodat hij in de browser draait. Bedoeld om de bestanden uit de andere EML-tools te testen.
+
+- **Bron:** rust-eml-nl, commit `6299681fc0a7a6030b2a4b8244ca791d1c640522` (24-11-2026), crate `eml-nl` 0.8.1. Copyright © Kiesraad, EUPL-1.2.
+- **Licentie van de bewerking:** EUPL-1.2, net als de rest van de repository.
+- **Artifact:** https://claude.ai/artifact/VuNq776hpk9CoRLs3TbNFp (zonder terugknop en iconen; capability `downloads`).
+
+## Opbouw
+
+| Bestand | Inhoud |
+|---|---|
+| `eml-validator/Cargo.toml` | Crate `eml-validator-web`, met `eml-nl` als git-afhankelijkheid op een vaste commit |
+| `eml-validator/src/lib.rs` | De schil: roept `EML::parse_eml` aan (dezelfde aanroep als `bin/eml-validator.rs` van de Kiesraad) en zet de uitkomst om naar JSON |
+| `eml-validator/src/main.rs` | Dezelfde schil als gewoon programma, voor de vergelijkingstest |
+| `eml-validator/check.mjs` | Draait de wasm in Node met dezelfde uitvoer als het gewone programma |
+| `eml-validator/page.html` | De pagina, met `@@WASM@@` als plek voor de wasm |
+| `eml-validator/embed.py` | Zet de wasm (gzip + base64) in `page.html` en schrijft `eml-validator.html` |
+| `.github/workflows/eml-validator.yml` | Bouwt, test en zet de wasm in de pagina |
+| `eml-validator.html` | Het resultaat: één bestand van ongeveer 0,5 MB |
+
+De wasm heeft geen imports en wordt zonder wasm-bindgen aangesproken:
+
+- `ev_alloc(len)` en `ev_free(ptr, len)` voor de invoer;
+- `ev_validate(ptr, len, strict)`;
+- daarna staat de JSON op `ev_out_ptr()` met lengte `ev_out_len()`.
+
+De JSON bevat `type`, `name`, `size`, `strict`, `warnings` en `fatal`. Elke melding heeft:
+
+- `code`: de naam van de variant van `EMLErrorKind`;
+- `args`: de elementnamen en waarden;
+- `detail`: de onderliggende melding;
+- `msg`: de Engelse tekst van de validator;
+- `start`, `end`, `line` en `col`.
+
+Bij `EMLError::Multiple` worden de eerdere fouten waarschuwingen en is de laatste de fatale fout. Na een crash (panic = abort) maakt de pagina een nieuwe instantie.
+
+## Standen
+- **Standaard** = `EMLParsingMode::StrictFallback`. Zo werkt de CLI zonder opties.
+- **Strikt** = `EMLParsingMode::Strict` (`--strict`).
+
+## Vertaling
+De pagina vertaalt elke `code` naar een Nederlandse melding met uitleg. Ook de `detail`-teksten worden vertaald, zoals de meldingen van chrono en van `ParseIntError` en die van de waardetypen in `src/utils`.
+
+- Een onbekende code toont de Engelse tekst. Een nieuwe versie van de Kiesraad werkt dus altijd, maar is misschien niet helemaal vertaald.
+- `NominationDateNotBeforeElectionDate`: de Engelse tekst zegt dat de kandidaatstelling niet vóór de verkiezing mag liggen. De code controleert het omgekeerde (`election_date.validate_is_after(nomination_date)`). De Nederlandse melding volgt de code.
+
+## Bijwerken naar een nieuwe versie van rust-eml-nl
+1. Ga op GitHub naar Actions → "EML-validator bouwen" → Run workflow, en vul de volledige commit-hash in.
+2. De workflow past `Cargo.toml` en het commitnummer in `page.html` aan.
+3. Hij bouwt de wasm en de gewone versie, draait beide op alle `test-files` van die commit (standaard en strikt) en stopt als de uitkomst verschilt.
+4. Daarna schrijft hij `eml-validator.html` en legt de wijziging vast.
+5. Loop zelf `src/error.rs` na op nieuwe varianten en vul de vertaling in `page.html` aan. Werk ook de datum in deze notitie en de lijst met documenten en versies in de pagina bij.
+
+Bij elke push naar `main` die iets in `eml-validator/` verandert, bouwt dezelfde workflow de pagina opnieuw. Er is geen `Cargo.lock`: de afhankelijkheden van `eml-nl` worden bij elke build opnieuw opgezocht.
+
+## Getest (02-12-2026)
+- De eerste wasm is lokaal gebouwd met `-Zbuild-std`, met dezelfde broncode als in de workflow. Hij gaf dezelfde JSON als de gewone build op de 72 testbestanden van rust-eml-nl, in beide standen. In headless Chrome gaf de pagina ook dezelfde uitkomst.
+- Bestanden uit de EML-tools zelf, ook binnen zip-bestanden en zips in zips:
+  - 110a: alle soorten verkiezingen, in 1.3.1, 1.3 en 1.2.2;
+  - 230b en 230c: de voorbeelden voor de gemeenteraad en de Tweede Kamer;
+  - 110b: het voorbeeld;
+  - 510b, c, d en 520: het voorbeeld, CSO en DSO;
+  - alles samen 70 bestanden.
+- Meldingen in die test:
+  - **110a BC, GC en BR** (stadsdelen): `kr:NumberOfSeats` is leeg als je geen zetels invult. Daarnaast verwacht de validator voorkeurdrempel 25, terwijl de app 50 invult.
+  - **110a KC:** de Id `KCCN2027_Bonaire` wordt afgekeurd. De Kiesraad verwacht dat de Id begint met `KC` en direct daarna het jaar (`^(EP|EK|TK|GR|BC|GC|ER|PS|AB|NR|PR|LR|IR|KC)2\d\d\d…`).
+  - **110a KC in 1.2.2:** de validator meldt dat KC pas vanaf 1.3 bestaat. De app waarschuwt daar zelf ook al voor.
+  - Alle andere bestanden waren goed, ook in de strikte stand.
+- Op een smal scherm (390 px) loopt de pagina niet buiten beeld.
+
+## Open punten
+- De workflow moet nog voor het eerst draaien op GitHub. Dan wordt de wasm vervangen door de build van GitHub; die is niet byte voor byte gelijk aan de lokale build, maar wel getest.
+- Nagaan of het artifact WebAssembly mag starten. De site doet dat wel.
