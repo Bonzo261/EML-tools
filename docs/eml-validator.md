@@ -71,5 +71,26 @@ Bij elke push naar `main` die iets in `eml-validator/` verandert, bouwt dezelfde
 
 - De eerste run van de workflow (02-12-2026, rustc 1.100.1) gaf 72 van de 72 gelijk, in beide standen. Die wasm staat nu in de pagina en gaf in headless Chrome dezelfde uitkomst op alle bestanden hierboven.
 
+## Controle voor het Uitslagenportaal (03-12-2026)
+Stap 3 op de pagina, eigen JavaScript in `page.html` (zoek op `// ---------- Uitslagenportaal`). Geen onderdeel van rust-eml-nl. Volgt de importers in `backend/file_import/utils/` van [kiesraad/uitslagenportaal](https://github.com/kiesraad/uitslagenportaal), branch `dev`, stand 03-12-2026.
+
+- Leest elk bestand met `DOMParser`, los van de wasm. Bestanden met dezelfde SHA-256 (los en in een Abacus-importzip) tellen één keer.
+- Groepeert op de code vóór `_` in `ElectionIdentifier Id`, zoals het portaal de `ElectionConfig` zoekt.
+- Controleert wat het portaal doet:
+  - 510b: `AuthorityIdentifier` → regio met `RegionNumber` = `int(Id)` als tekst én exacte naam (`0654` → `654`);
+  - 510c: één `kr:ElectionDomain` → KIESKRING op nummer en naam, of alleen naam (PS, zonder Id); zonder ElectionDomain `AuthorityIdentifier Id` = `HSB<n>`; deeltellingen: naam zonder "gemeente" (hoofdletterongevoelig) = gemeente onder die kieskring;
+  - 510d en 520: precies één regio van de soort CSB (TK/EP STAAT, PS PROVINCIE, AB WATERSCHAP, GR GEMEENTE); 510d-deeltellingen: GEMEENTE als het CSB één directe onderliggende regio heeft, anders KIESKRING;
+  - contest: EP één contest; `alle` met een deeltelling → contest met die naam uit de 230b; anders het Id uit de 110a of 230b;
+  - lijsten: `AffiliationIdentifier Id` in een 230b; kandidaten: nummer bij die lijst in de 230b van de contest; 510b vereist een nummer, 510c/d mogen `ShortCode` als die in een deeltelling bij een nummer staat;
+  - 230b: precies één `Contest`, elke lijst een Id; lijst zonder naam → "Blanco Lijst N";
+  - stembureaus: "(postcode: …)" in de tekst, dubbele Id's; `kr:CreationDateTime` bij 510/520; 110b, 510a, 210, 230c worden niet ingelezen.
+- Niveaus: fout (portaal weigert of import breekt af), let op, info. Ook in het rapport. Test-hook: `__ev.portalCheck()`.
+- Bijwerken: als het portaal zijn importers wijzigt, deze lijst en de code nalopen.
+
+**Getest (03-12-2026)** in headless Chrome:
+- de testbestanden van het portaal (GR2026 Westerwolde, PS2023 Drenthe, AB2023 Scheldestromen): geen fouten, alleen info (geen postcodes in GR, "Blanco Lijst 12", gemeentenummer 0654);
+- bewust kapotte varianten: andere gemeentenaam, lijst 99, onbekende kandidaat, verkeerde deeltellingnaam, dubbel stembureau, buitenlandse postcode, geen CreationDateTime, ontbrekende 110a, kapotte XML: alle gemeld;
+- het voorbeeld van de Uitslagen-generator (GR2026 Juinen): de oude versie maakte bij GR een 510c en een deeltelling in de 510d, die het portaal weigert. Opgelost in de Uitslagen-generator van 03-12-2026 (artifact `1796296993-ae83`); daarna kwamen het voorbeeld en de 110a/230b van GR2026 Westerwolde, PS2023 Drenthe en AB2023 Scheldestromen zonder fouten door de controle.
+
 ## Open punten
 - Nagaan of het artifact WebAssembly mag starten. De site doet dat wel.

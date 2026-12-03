@@ -69,6 +69,7 @@ button.small{padding:5px 8px;font-size:12.5px}
 .types label small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px}
 .types input:checked+label{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 .types input:focus-visible+label{outline:2px solid var(--accent)}
+.types input:disabled+label{opacity:.45;cursor:not-allowed;background:var(--paper);border-color:var(--line);box-shadow:none}
 .drop{border:1.5px dashed var(--line);border-radius:6px;padding:16px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--paper)}
 .drop.over{border-color:var(--accent);background:var(--accent-soft)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -166,10 +167,11 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     <h2><span class="n">2</span>Welke uitslagen?</h2>
     <div class="types" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
       <input type="checkbox" id="lGSB" checked><label for="lGSB"><b>510b <i>GSB</i></b><span>Gemeentelijk stembureau</span><small>Eén bestand per gemeente, met de uitslag per stembureau.</small></label>
-      <input type="checkbox" id="lHSB" checked><label for="lHSB"><b>510c <i>HSB</i></b><span>Hoofdstembureau</span><small>Eén bestand per kieskring, met de uitslag per gemeente.</small></label>
-      <input type="checkbox" id="lCSB" checked><label for="lCSB"><b>510d <i>CSB</i></b><span>Centraal stembureau</span><small>De totaaltelling, met de uitslag per hoofdstembureau.</small></label>
+      <input type="checkbox" id="lHSB" checked><label for="lHSB"><b>510c <i>HSB</i></b><span>Hoofdstembureau</span><small id="hsbNote">Eén bestand per kieskring, met de uitslag per gemeente.</small></label>
+      <input type="checkbox" id="lCSB" checked><label for="lCSB"><b>510d <i>CSB</i></b><span>Centraal stembureau</span><small id="csbNote">De totaaltelling, met de uitslag per hoofdstembureau.</small></label>
       <input type="checkbox" id="lRes" checked><label for="lRes"><b>520 <i>CSB</i></b><span>Resultaat</span><small>De zetelverdeling en de gekozen kandidaten, berekend volgens de Kieswet.</small></label>
     </div>
+    <div class="status idle" id="structNote" hidden></div>
     <div class="row">
       <div class="field"><label for="gemMode">Gemeenten</label>
         <select id="gemMode"><option value="all">Alle gemeenten uit 110a en 110b</option><option value="110b">Alleen gemeenten met een 110b</option></select></div>
@@ -208,12 +210,14 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
         <div class="field"><label for="fmtSb">Stembureau in 510b</label><input type="text" class="mono" id="fmtSb" value="{gemeente}::SB{nr}"></div>
         <div class="field"><label for="fmtGem">Gemeente in 510c</label><input type="text" class="mono" id="fmtGem" value="HSB{hsb}::{gemeente}"></div>
         <div class="field"><label for="fmtHsb">HSB in 510d</label><input type="text" class="mono" id="fmtHsb" value="HSB{hsb}"></div>
+        <div class="field"><label for="fmtCsbGem">Gemeente in 510d (zonder HSB)</label><input type="text" class="mono" id="fmtCsbGem" value="{gemeente}"></div>
       </div>
       <div class="row" style="margin-top:10px">
         <div class="field"><label for="fmtAuthHsb">Afzender 510c</label><input type="text" class="mono" id="fmtAuthHsb" value="HSB{hsb}"></div>
         <div class="field"><label for="fmtAuthCsb">Afzender 510d</label><input type="text" class="mono" id="fmtAuthCsb" value="CSB"></div>
         <div class="field"><label for="fmtCsbContest">Contest bij meerdere kieskringen</label><input type="text" class="mono" id="fmtCsbContest" value="alle"></div>
       </div>
+      <label class="inline" style="margin-top:10px"><input type="checkbox" id="ignoreRules"> Regels negeren: ook uitslagen maken die bij deze verkiezing niet horen (voor negatieve tests)</label>
       <p class="hint" style="margin-top:8px">Velden: <code>{gemeente}</code> 4-cijferige code, <code>{nr}</code> stembureaunummer, <code>{hsb}</code> kieskringnummer. Het formaat van 510b volgt het testbestand van Abacus (EML_NL 1.3.1).</p>
     </details>
   </div>
@@ -445,7 +449,7 @@ function buildModel(opts) {
     }
     hsbs.get(nr).gemeenten.push(g);
   }
-  if (!kk.length) warn.push(["info", "Geen kieskringen in 110a; alle gemeenten vallen onder één HSB."]);
+  if (!kk.length && ["TK", "EP", "PS"].includes(election?.category)) warn.push(["info", "Geen kieskringen in 110a; alle gemeenten vallen onder één HSB."]);
   for (const g of gemeenten) {
     g.contest = contests.find(c => c.id === g.hsb) || contests[0];
     if (contests.length > 1 && !contests.find(c => c.id === g.hsb)) warn.push(["warn", `Geen 230b-contest ${g.hsb} voor ${g.name}; contest ${g.contest?.id} gebruikt.`]);
@@ -455,6 +459,53 @@ function buildModel(opts) {
   return { election, contests, gemeenten, hsbs: [...hsbs.values()].sort((a, b) => (+a.nr || 0) - (+b.nr || 0)), warn: warn.filter(w => !seen.has(w[1]) && seen.add(w[1])) };
 }
 
+/* ============================== welke uitslagen horen bij deze verkiezing ============================== */
+/* Kieswet: alleen bij TK, EP en PS met meer dan één kieskring is er een hoofdstembureau (HSB). Bij GR, AB,
+   BC/GC, kiescolleges en PS met één kieskring leveren de gemeenten (GSB) direct aan het CSB. Zo doen de
+   echte Kiesraad-bestanden het ook: de 510d van een GR heeft geen eenheden, die van PS1 en AB één per gemeente.
+   De Eerste Kamer kent geen tellingen van stembureaus (hoofdstuk U). */
+const CAT_NAME = { GR: "de gemeenteraad", AB: "het algemeen bestuur van een waterschap", PS: "provinciale staten", TK: "de Tweede Kamer", EP: "het Europees Parlement", EK: "de Eerste Kamer", BC: "een bestuurscommissie", GC: "een gebiedscommissie", KC: "een kiescollege" };
+function structure(m) {
+  const e = m.election || {}, cat = (e.category || "").toUpperCase(), sub = (e.subcategory || "").toUpperCase();
+  const name = CAT_NAME[cat] || cat;
+  const kk = (S.d110a?.regions || []).filter(r => r.category === "KIESKRING").length;
+  if (cat === "EK") return { supported: false, cat, hsb: false, why: "De Eerste Kamer wordt gekozen door de leden van Provinciale Staten en de kiescolleges (Kieswet hoofdstuk U). Daar horen geen tellingen van stembureaus bij, dus ook geen 510b, 510c of 510d." };
+  let hsb, why;
+  if (cat === "TK" || cat === "EP") { hsb = true; why = `Bij ${name} stelt per kieskring een hoofdstembureau de uitkomst vast: GSB → HSB → CSB.`; }
+  else if (cat === "PS") {
+    if (S.d110a) { hsb = kk > 1; why = hsb ? `Deze provincie heeft ${kk} kieskringen, elk met een hoofdstembureau: GSB → HSB → CSB.` : "Deze provincie heeft één kieskring. De gemeenten leveren direct aan het centraal stembureau: GSB → CSB, zonder HSB."; }
+    else if (sub === "PS2") { hsb = true; why = "Subcategorie PS2: een provincie met meer kieskringen, dus met hoofdstembureaus."; }
+    else if (sub === "PS1") { hsb = false; why = "Subcategorie PS1: een provincie met één kieskring, dus zonder HSB."; }
+    else { hsb = null; why = "Zonder 110a is niet te zien of de provincie meer kieskringen heeft. Laad de 110a of kies zelf of je 510c-bestanden wilt."; }
+  } else if (cat) { hsb = false; why = `Bij een verkiezing van ${name} is er geen hoofdstembureau. De gemeenten leveren direct aan het centraal stembureau: GSB → CSB.`; }
+  else { hsb = null; why = "De soort verkiezing is onbekend. Kies zelf welke uitslagen je wilt."; }
+  return { supported: true, cat, hsb, why };
+}
+/* Wat er werkelijk gemaakt wordt: de keuzes van de gebruiker, beperkt door de regels (tenzij die genegeerd worden). */
+function effective(o, m) {
+  const st = structure(m), r = { ...o, st };
+  if (!o.ignore) {
+    if (!st.supported) { r.lGSB = r.lHSB = r.lCSB = r.lRes = false; }
+    if (st.hsb === false) r.lHSB = false;
+  }
+  r.useHsb = st.hsb === true || ((st.hsb === null || o.ignore) && r.lHSB);
+  // GR, BC, GC en kiescolleges: één gemeente, de 510d heeft geen eenheden. PS en AB: altijd per gemeente.
+  r.csbUnits = r.useHsb ? "hsb" : (m.gemeenten.length > 1 || ["PS", "AB"].includes(st.cat) ? "gemeente" : "geen");
+  return r;
+}
+function renderStructure(m) {
+  const o = readOpts(), st = structure(m), box = $("structNote"), lHSB = $("lHSB");
+  box.hidden = false;
+  box.className = "status " + (!st.supported ? "bad" : st.hsb === null ? "warn" : "idle");
+  box.textContent = st.why + (o.ignore && (st.hsb === false || !st.supported) ? " De regels worden genegeerd." : "");
+  const blockHsb = !o.ignore && (st.hsb === false || !st.supported);
+  lHSB.disabled = blockHsb;
+  $("hsbNote").textContent = blockHsb ? "Hoort niet bij deze verkiezing: er is geen hoofdstembureau." : "Eén bestand per kieskring, met de uitslag per gemeente.";
+  ["lGSB", "lCSB", "lRes"].forEach(id => $(id).disabled = !o.ignore && !st.supported);
+  const eff = effective(o, m);
+  $("csbNote").textContent = eff.csbUnits === "hsb" ? "De totaaltelling, met de uitslag per hoofdstembureau." : eff.csbUnits === "gemeente" ? "De totaaltelling, met de uitslag per gemeente." : "De totaaltelling van de gemeente (zonder onderverdeling).";
+  $("fHsb").textContent = eff.useHsb ? nl(m.hsbs.length) : "geen";
+}
 function summary() {
   const ready = S.d230b.length > 0;
   $("genBtn").disabled = !ready;
@@ -468,12 +519,13 @@ function summary() {
   $("fElection").textContent = m.election?.id || "–";
   $("fGem").textContent = nl(m.gemeenten.length);
   $("fSb").textContent = nl(m.gemeenten.reduce((a, g) => a + g.stations.length, 0));
-  $("fHsb").textContent = nl(m.hsbs.length);
+  renderStructure(m);
   const checks = [...m.warn];
   if (!S.d110a) checks.unshift(["warn", "Geen 110a: verkiezingsgegevens komen uit de 230b."]);
   if (S.outputs.length && S.resultNotes) checks.push(...S.resultNotes);
   if (S.files.some(f => f.type === "fout")) checks.push(["bad", "Niet alle bestanden konden worden gelezen (zie de rode bestanden)."]);
-  if (!ready) setStatus("bad", "Er is nog geen kandidatenlijst (230b) geladen.");
+  if (!structure(m).supported && !readOpts().ignore) { $("genBtn").disabled = true; setStatus("bad", "Voor deze verkiezing maakt de app geen uitslagen."); }
+  else if (!ready) setStatus("bad", "Er is nog geen kandidatenlijst (230b) geladen.");
   else if (S.outputs.length) setStatus("ok", `${S.outputs.length} bestanden gegenereerd. Pas je iets aan? Genereer opnieuw.`);
   else setStatus("idle", "Klaar om te genereren.");
   $("checks").innerHTML = checks.map(c => `<li class="${c[0]}">${esc(c[1])}</li>`).join("");
@@ -639,7 +691,8 @@ function buildOutputs(model, o) {
   const out = [];
   if (o.lGSB) for (const g of model.gemeenten) {
     const units = g.stations.map(sb => ({ id: fmt(o.fmtSb, { gemeente: g.code, nr: sb.nr, hsb: g.hsb }), name: sb.name, counts: sb.counts, ruType: sb.ruType }));
-    out.push({ level: "GSB", eml: "510b", signer: signerFor("GSB", g, o, e), file: `Telling_${safe(e.id)}_gemeente_${safe(g.name)}.eml.xml`, total: g.total,
+    const own = !o.useHsb && model.gemeenten.length === 1 && ["GR", "BC", "GC", "KC"].includes(o.st.cat);
+    out.push({ level: "GSB", eml: "510b", signer: signerFor("GSB", g, o, e), file: own ? `Telling_${safe(e.id)}.eml.xml` : `Telling_${safe(e.id)}_gemeente_${safe(g.name)}.eml.xml`, total: g.total,
       xml: emlDoc({ id: "510b", auth: { id: g.code, name: g.name }, e, contestId: g.contest.id, total: g.total, units, affOrder: affOrderFrom([g.contest]), now, method: o.method, withRuDetails: true }) });
   }
   if (o.lHSB) for (const h of model.hsbs) {
@@ -649,9 +702,12 @@ function buildOutputs(model, o) {
       xml: emlDoc({ id: "510c", auth: { id: fmt(o.fmtAuthHsb, { hsb: h.nr }), name: h.name }, e, contestId: cts.length === 1 ? cts[0].id : o.fmtCsbContest, total: h.total, units, affOrder: affOrderFrom(cts), now, method: o.method }) });
   }
   if (o.lCSB) {
-    const units = model.hsbs.map(h => ({ id: fmt(o.fmtHsb, { hsb: h.nr }), name: h.name, counts: h.total }));
+    const units = o.csbUnits === "hsb" ? model.hsbs.map(h => ({ id: fmt(o.fmtHsb, { hsb: h.nr }), name: h.name, counts: h.total }))
+      : o.csbUnits === "gemeente" ? model.gemeenten.map(g => ({ id: fmt(o.fmtCsbGem, { gemeente: g.code, hsb: g.hsb }), name: g.name, counts: g.total })) : [];
     const cts = [...new Set(model.gemeenten.map(g => g.contest))];
-    out.push({ level: "CSB", eml: "510d", signer: signerFor("CSB", null, o, e), file: `Totaaltelling_${safe(e.id)}.eml.xml`, total: model.total,
+    const dom = e.domain?.name ? safe(e.domain.name) : "";
+    const suffix = !o.useHsb && dom ? (o.st.cat === "PS" ? `_provincie_${dom}` : o.st.cat === "AB" ? `_waterschap_${dom}` : "") : "";
+    out.push({ level: "CSB", eml: "510d", signer: signerFor("CSB", null, o, e), file: `Totaaltelling_${safe(e.id)}${suffix}.eml.xml`, total: model.total,
       xml: emlDoc({ id: "510d", auth: { id: o.fmtAuthCsb, name: e.domain?.name || "Centraal stembureau" }, e, contestId: cts.length === 1 ? cts[0].id : o.fmtCsbContest, total: model.total, units, affOrder: affOrderFrom(cts), now, method: o.method }) });
   }
   S.resultNotes = [];
@@ -953,7 +1009,6 @@ function result520Xml(model, o, res, now) {
         inf.gender ? `            <Gender>${esc(inf.gender)}</Gender>` : null,
         `            <QualifyingAddress>${addrXml}</QualifyingAddress>`,
         `          </Candidate>`,
-        c.votes > 0 ? `          <Votes>${c.votes}</Votes>` : null,
         `          <Ranking>${c.ranking}</Ranking>`, `          <Elected>yes</Elected>`, `        </Selection>`);
     });
   }
@@ -1073,7 +1128,7 @@ function signersOf(m, o) {
 function renderKeys() {
   const m = S.model, box = $("keys");
   if (!m || !m.election) { box.innerHTML = '<div class="key"><span class="hint">Laad eerst de EML-bestanden.</span></div>'; return; }
-  const list = signersOf(m, readOpts());
+  const list = signersOf(m, effective(readOpts(), m));
   if (!list.length) { box.innerHTML = '<div class="key"><span class="hint">Kies bij vraag 2 minstens één soort uitslag.</span></div>'; return; }
   box.innerHTML = list.map(s => {
     const k = S.keys[keyId(m.election.id, s.UID)];
@@ -1128,13 +1183,15 @@ function readOpts() {
   let tMin = n("tMin"), tMax = n("tMax"); if (tMax < tMin) [tMin, tMax] = [tMax, tMin];
   return { seed: Math.floor(n("seed")), tMin, tMax, blank: n("blank"), invalid: n("invalid"), diffPct: n("diffPct"), kgRange: v("kgRange"),
     gemMode: v("gemMode"), fakeSb: Math.max(1, Math.floor(n("fakeSb"))), spread: n("spread"), method: v("method"),
-    lGSB: $("lGSB").checked, lHSB: $("lHSB").checked, lCSB: $("lCSB").checked, lRes: $("lRes").checked, seats: Math.floor(parseFloat($("seats").value) || 0), prefPct: v("prefPct"), sign: $("sign").checked,
+    lGSB: $("lGSB").checked, lHSB: $("lHSB").checked, lCSB: $("lCSB").checked, lRes: $("lRes").checked, ignore: $("ignoreRules").checked, fmtCsbGem: v("fmtCsbGem"), seats: Math.floor(parseFloat($("seats").value) || 0), prefPct: v("prefPct"), sign: $("sign").checked,
     uidGsb: v("uidGsb"), uidHsb: v("uidHsb"), uidCsb: v("uidCsb"),
     fmtSb: v("fmtSb"), fmtGem: v("fmtGem"), fmtHsb: v("fmtHsb"), fmtAuthHsb: v("fmtAuthHsb"), fmtAuthCsb: v("fmtAuthCsb"), fmtCsbContest: v("fmtCsbContest") };
 }
 async function runGenerate() {
-  const o = readOpts(), btn = $("genBtn");
-  const model = buildModel(o); S.model = model;
+  const o0 = readOpts(), btn = $("genBtn");
+  const model = buildModel(o0); S.model = model;
+  const o = effective(o0, model);
+  if (!o.lGSB && !o.lHSB && !o.lCSB && !o.lRes) { setStatus("bad", "Er is geen soort uitslag gekozen die bij deze verkiezing hoort."); return; }
   if (!model.contests.length) return;
   btn.disabled = true; $("zipBtn").disabled = true;
   try {
@@ -1254,7 +1311,7 @@ function demoFiles() {
 /* ============================== koppelingen ============================== */
 const drop = $("drop"), fileIn = $("openFile");
 $("openBtn").onclick = $("dropBtn").onclick = () => fileIn.click();
-fileIn.onchange = () => { addFiles(fileIn.files); fileIn.value = ""; };
+fileIn.onchange = () => { const list = [...fileIn.files]; fileIn.value = ""; addFiles(list); }; // eerst kopiëren: leegmaken leegt ook de FileList
 drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
 drop.ondragleave = () => drop.classList.remove("over");
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); };
@@ -1263,7 +1320,7 @@ $("resetBtn").onclick = () => { S.files = []; S.outputs = []; S.model = null; $(
 $("genBtn").onclick = runGenerate;
 $("zipBtn").onclick = downloadAll;
 $("pvClose").onclick = () => $("preview").hidden = true;
-["gemMode", "fakeSb", "lGSB", "lHSB", "lCSB", "lRes", "seats", "uidGsb", "uidHsb", "uidCsb"].forEach(id => $(id).addEventListener("change", summary));
+["gemMode", "fakeSb", "lGSB", "lHSB", "lCSB", "lRes", "seats", "ignoreRules", "uidGsb", "uidHsb", "uidCsb"].forEach(id => $(id).addEventListener("change", summary));
 $("keysExport").onclick = () => { const k = keysForElection(); if (!k.length) return toast("Er zijn nog geen sleutels"); save(`Sleutels_${safe(S.model?.election?.id || "alle")}.json`, JSON.stringify({ format: "uitslagen-generator-keys/1", keys: k }, null, 1)); };
 $("keysImport").onclick = () => $("keysFile").click();
 $("keysFile").onchange = async () => {

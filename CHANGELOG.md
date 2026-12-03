@@ -2,6 +2,23 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 03-12-2026: EML-validator past het in het Uitslagenportaal?
+
+### EML-validator: stap 3
+- Nieuw onderdeel **Past het in het Uitslagenportaal?** Lees de bestanden van één verkiezing samen in (110a, 230b, 510b/c/d, 520) en de app kijkt of ze in het [Uitslagenportaal](https://github.com/kiesraad/uitslagenportaal) van de Kiesraad aan elkaar te koppelen zijn: de gemeente op nummer én naam, de kieskring, de deeltellingen, de lijsten en de kandidaten.
+- Per bevinding een niveau (fout, let op, info) en het bestand waar het om gaat; ook in het rapport.
+- Een eigen controle van EML-tools op basis van de broncode van het portaal, geen onderdeel van de validator van de Kiesraad. De validator zelf is niet veranderd.
+
+### Uitslagen-generator: alleen uitslagen die bij de verkiezing horen
+- Een HSB-telling (510c) alleen bij TK, EP en PS met meer dan één kieskring. Bij GR, AB, PS met één kieskring, BC/GC en kiescolleges leveren de gemeenten direct aan het CSB; de knop voor 510c is daar uitgeschakeld, met uitleg waarom. Bij de Eerste Kamer worden geen tellingen gemaakt.
+- De 510d heeft bij GR (één gemeente) geen deeltellingen, bij PS1 en AB één per gemeente, en bij een HSB één per kieskring. Nieuw ID-formaat "Gemeente in 510d (zonder HSB)".
+- Met **Regels negeren** kun je toch alles maken, voor negatieve tests.
+- Getest met de portaalcontrole van de EML-validator: het voorbeeld (Juinen) en de 110a/230b van GR2026 Westerwolde, PS2023 Drenthe en AB2023 Scheldestromen uit de testset van het portaal komen er zonder fouten door; de validator keurt alle gemaakte bestanden goed.
+- Opgelost: koos je meerdere bestanden tegelijk met de knop, dan werd alleen het eerste ingelezen (slepen werkte wel).
+
+### Handleiding en docs
+- Handleiding EML-validator: nieuw hoofdstuk 5 "Stap 3 · Past het in het Uitslagenportaal?". `docs/eml-validator.md`, README en startpagina bijgewerkt.
+
 ## 02-12-2026: EML-validator
 
 ### Nieuwe app: EML-validator (`eml-validator.html`)

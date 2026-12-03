@@ -108,6 +108,14 @@ pre.src mark{background:var(--warn-soft);color:inherit;border-bottom:2px solid v
 details.en summary{cursor:pointer;color:var(--muted);font-size:12.5px}
 details.en code{display:block;margin-top:4px;white-space:pre-wrap}
 .empty{padding:18px;color:var(--muted);text-align:center}
+.pgroup{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:10px;background:var(--paper)}
+.pgroup h3 .pill{margin-left:6px;vertical-align:2px}
+.pfiles{font:500 12px/1.5 var(--font-mono);color:var(--muted);margin:0;overflow-wrap:anywhere}
+.pitems{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.pitems li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 10px}
+.pitems li .pf{grid-column:2;font:500 11.5px/1.35 var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
+.pill.info{background:var(--panel)}
+#portalout{display:grid;gap:12px}
 footer{padding:18px 24px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:grid;gap:6px;max-width:1500px}
 footer p{margin:0;max-width:110ch}
 code,.fact strong.mono{overflow-wrap:anywhere}
@@ -159,7 +167,8 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
         <li>Waarden: getallen, datums, Id's, postcodes, codes en coördinaten</li>
         <li>Inhoud: zetelaantal en voorkeurdrempel bij de soort verkiezing, kandidaatstelling vóór de verkiezingsdag, verwijzingen naar kandidaten en lijsten, dubbele afkortingen</li>
       </ul>
-      <p class="hint">Niet gecontroleerd: of bestanden onderling kloppen (bijvoorbeeld een 510 met de bijbehorende 230b), de digitale handtekening en de rekenkundige uitkomst.</p>
+      <p class="hint">Niet gecontroleerd door de validator: of bestanden onderling kloppen (bijvoorbeeld een 510 met de bijbehorende 230b), de digitale handtekening en de rekenkundige uitkomst.</p>
+      <p class="hint"><strong>Extra: Uitslagenportaal.</strong> Daarnaast kijkt deze pagina of de bestanden samen goed in het <a href="https://github.com/kiesraad/uitslagenportaal">Uitslagenportaal</a> van de Kiesraad terechtkomen: of de 510 bij de gemeente, kieskring, lijsten en kandidaten uit de 110a en 230b past. Lees daarvoor de bestanden van één verkiezing samen in.</p>
     </section>
   </div>
 
@@ -177,6 +186,12 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       <div class="flist" id="flist" role="list"></div>
       <div id="detail"></div>
     </div>
+  </section>
+
+  <section class="q" id="portal" hidden aria-labelledby="h-portal">
+    <h2 id="h-portal">3. Past het in het Uitslagenportaal?</h2>
+    <p class="hint">Een eigen controle van EML-tools, geen onderdeel van de validator van de Kiesraad. Ze volgt hoe het <a href="https://github.com/kiesraad/uitslagenportaal">Uitslagenportaal</a> (branch <code>dev</code>, december 2026) de bestanden aan elkaar koppelt: de verkiezing via de code vóór de <code>_</code> in <code>ElectionIdentifier</code>, de gemeente via nummer én naam, de kieskring via <code>ElectionDomain</code> of <code>HSB…</code>, de lijsten via het lijstnummer en de kandidaten via het kandidaatnummer of de afkorting.</p>
+    <div id="portalout"></div>
   </section>
 </main>
 
@@ -444,6 +459,7 @@ const VLABEL = { ok: "goed", warn: "waarschuwingen", bad: "afgekeurd" };
 
 // ---------- tonen
 function render() {
+  renderPortal();
   $("#results").hidden = !S.files.length;
   if (!S.files.length) return;
   const n = { ok: 0, warn: 0, bad: 0 };
@@ -502,6 +518,290 @@ function renderDetail(it) {
   </div>`;
 }
 
+// ---------- Uitslagenportaal
+// Volgt de importers van kiesraad/uitslagenportaal (backend/file_import/utils, dev, december 2026).
+// "fout": het portaal weigert het bestand of het inlezen breekt af; "let op": het bestand komt binnen,
+// maar iets gaat verloren of anders; "info": goed om te weten.
+const P_IMPORTED = { "110a": "Verkiezingsdefinitie", "230b": "Kandidatenlijsten", "510b": "Telling GSB", "510c": "Totaaltelling HSB", "510d": "Totaaltelling CSB", "520": "Resultaat" };
+const P_CSB = { TK: "STAAT", EP: "STAAT", PS: "PROVINCIE", AB: "WATERSCHAP", GR: "GEMEENTE" };
+const P_CATNAME = { TK: "Tweede Kamer", EP: "Europees Parlement", PS: "Provinciale Staten", AB: "waterschap", GR: "gemeenteraad" };
+const P_POSTCODE = /\(postcode:\s*([^)]*)\)/, P_NLPOST = /^(\d{4})\s*([A-Za-z]{2})$/;
+
+function portalRead(it) {
+  if (!it.data || it.portal !== undefined) return it.portal;
+  it.portal = null;
+  let doc;
+  try { doc = new DOMParser().parseFromString(new TextDecoder().decode(it.data), "application/xml"); } catch (e) { return null; }
+  if (doc.getElementsByTagName("parsererror").length || doc.documentElement.localName !== "EML") return null;
+  const root = doc.documentElement;
+  const one = (el, n) => el ? el.getElementsByTagNameNS("*", n)[0] || null : null;
+  const all = (el, n) => el ? [...el.getElementsByTagNameNS("*", n)] : [];
+  const kids = (el, n) => el ? [...el.children].filter(c => c.localName === n) : [];
+  const txt = (el) => el ? el.textContent : null;
+  const eid = one(root, "ElectionIdentifier");
+  const auth = one(one(root, "ManagingAuthority"), "AuthorityIdentifier");
+  const f = {
+    it, type: root.getAttribute("Id") || "",
+    eid: eid?.getAttribute("Id") || "",
+    cat: (txt(one(eid, "ElectionCategory")) || "").trim(),
+    ename: (txt(one(eid, "ElectionName")) || "").trim(),
+    created: (txt(kids(root, "CreationDateTime")[0]) || "").trim(),
+    domains: kids(eid, "ElectionDomain").map(d => ({ id: d.getAttribute("Id"), name: (d.textContent || "").trim() })),
+    auth: auth ? { id: auth.getAttribute("Id"), name: (auth.textContent || "").trim() } : null,
+  };
+  f.code = f.eid.split("_")[0];
+  const sel = (s) => {
+    const a = kids(s, "AffiliationIdentifier")[0], cand = kids(s, "Candidate")[0], ci = kids(cand, "CandidateIdentifier")[0];
+    return {
+      list: a ? a.getAttribute("Id") : null,
+      cand: ci ? { id: ci.getAttribute("Id"), sc: ci.getAttribute("ShortCode") } : null,
+    };
+  };
+  if (f.type === "110a") {
+    f.contest = one(root, "ContestIdentifier")?.getAttribute("Id") ?? null;
+    f.regions = all(root, "Region").filter(r => r.hasAttribute("RegionCategory")).map(r => ({
+      num: r.getAttribute("RegionNumber"), cat: r.getAttribute("RegionCategory"),
+      name: (txt(kids(r, "RegionName")[0]) || "").trim(),
+      supNum: r.getAttribute("SuperiorRegionNumber"), supCat: r.getAttribute("SuperiorRegionCategory"),
+    }));
+  } else if (f.type === "230b") {
+    f.contests = all(root, "Contest").map(c => {
+      const ci = kids(c, "ContestIdentifier")[0];
+      return {
+        id: ci?.getAttribute("Id") ?? null, name: (txt(one(ci, "ContestName")) || "").trim(),
+        lists: kids(c, "Affiliation").map(a => {
+          const ai = kids(a, "AffiliationIdentifier")[0];
+          return {
+            id: ai?.getAttribute("Id") ?? null, regName: (txt(one(ai, "RegisteredName")) || "").trim(),
+            cands: kids(a, "Candidate").map(k => kids(k, "CandidateIdentifier")[0]?.getAttribute("Id")).filter(Boolean),
+          };
+        }),
+      };
+    });
+  } else if (/^510[a-d]$/.test(f.type)) {
+    f.contests = all(root, "Contest").map(c => ({
+      id: kids(c, "ContestIdentifier")[0]?.getAttribute("Id") ?? null,
+      total: kids(kids(c, "TotalVotes")[0], "Selection").map(sel),
+      units: kids(c, "ReportingUnitVotes").map(u => {
+        const ri = kids(u, "ReportingUnitIdentifier")[0];
+        return { id: ri?.getAttribute("Id") ?? null, text: ri ? ri.textContent : "", sels: kids(u, "Selection").map(sel) };
+      }),
+    }));
+  }
+  return (it.portal = f);
+}
+
+function portalCheck() {
+  const groups = new Map();
+  S.portalSkipped = [];
+  const shas = new Set(); // hetzelfde bestand twee keer (los en in een importzip) telt één keer
+  for (const it of S.files) {
+    if (it.sha) { if (shas.has(it.sha)) continue; shas.add(it.sha); }
+    const f = portalRead(it);
+    if (!f) { if (it.data) S.portalSkipped.push(it.name); continue; }
+    const key = f.code || "(geen ElectionIdentifier)";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(f);
+  }
+  return [...groups.entries()].map(([code, files]) => portalGroup(code, files));
+}
+
+function portalGroup(code, files) {
+  const out = [];
+  const add = (lvl, f, msg) => out.push({ lvl, file: f ? f.it.name : "", msg });
+  const of = (t) => files.filter(f => f.type === t);
+  const cat = files.map(f => f.cat).find(Boolean) || code.replace(/\d.*$/, "");
+
+  if (!P_CSB[cat]) add("fout", null, `Het portaal kent alleen verkiezingen voor de Tweede Kamer, het Europees Parlement, Provinciale Staten, de waterschappen (AB) en de gemeenteraad. Soort <code>${esc(cat || "?")}</code> kan het niet tonen.`);
+  for (const f of files) {
+    if (!P_IMPORTED[f.type]) add("info", f, `EML ${esc(f.type)} wordt door het portaal niet ingelezen; alleen 110a, 230b, 510b, 510c, 510d en 520.`);
+    else if (!f.created && f.type !== "230b" && f.type !== "110a") add("let op", f, `Geen <code>kr:CreationDateTime</code>. Het portaal weet dan niet wanneer de uitslag er was: de tijdlijn blijft leeg en bij twee versies kan het de nieuwste niet aanwijzen.`);
+  }
+
+  // Dubbele bestanden voor hetzelfde gebied
+  const keyOf = (f) => f.type === "510b" ? f.auth?.id : f.type === "510c" ? (f.domains[0]?.id || f.domains[0]?.name || f.auth?.id) : f.type === "230b" ? f.contests.map(c => c.id).join(",") : "";
+  const seen = new Map();
+  for (const f of files) if (P_IMPORTED[f.type]) { const k = f.type + "|" + keyOf(f); seen.set(k, [...(seen.get(k) || []), f]); }
+  for (const list of seen.values()) if (list.length > 1) {
+    const newest = [...list].sort((a, b) => (b.created || "").localeCompare(a.created || ""))[0];
+    add("info", newest, `EML ${esc(newest.type)} voor hetzelfde gebied staat er ${list.length} keer in. Komen ze in één levering binnen, dan houdt het portaal alleen dit bestand (nieuwste <code>kr:CreationDateTime</code>${newest.created ? ": " + esc(newest.created) : ""}); anders vervangt elk later bestand het vorige als correctie.`);
+  }
+
+  // Verkiezingsdefinitie
+  const def = of("110a").sort((a, b) => (b.created || "").localeCompare(a.created || ""))[0];
+  const regions = def ? def.regions : null;
+  const contests110 = new Set(of("110a").map(f => f.contest).filter(x => x != null));
+  if (!def && files.some(f => /^(230b|510[bcd]|520)$/.test(f.type))) add("info", null, "Er is geen 110a bij. Zonder verkiezingsdefinitie is niet te zien of de gemeenten, kieskringen en het centraal stembureau bestaan; lees de 110a mee in voor een volledige controle.");
+  if (def) {
+    const ids = new Set();
+    for (const r of regions) {
+      const k = r.cat + "|" + r.num;
+      if (ids.has(k)) add("let op", def, `Regio ${esc(r.cat)} ${esc(r.num)} staat twee keer in de definitie; het portaal houdt er één.`);
+      ids.add(k);
+    }
+  }
+  const regionBy = (num, name, catOnly) => regions && regions.find(r => r.num === num && r.name === name && (!catOnly || r.cat === catOnly));
+
+  // Kandidatenlijsten
+  const lists230 = new Map(); // lijstnummer → naam
+  const contests230 = new Map(); // contest-id → contest
+  for (const f of of("230b")) {
+    if (f.contests.length !== 1) add("fout", f, `Het portaal leest een 230b met precies één <code>Contest</code>; hier staan er ${f.contests.length}. Het inlezen breekt af.`);
+    for (const c of f.contests) {
+      contests230.set(c.id, c);
+      for (const l of c.lists) {
+        if (!l.id) { add("fout", f, `Een lijst${l.regName ? " (" + esc(l.regName) + ")" : ""} heeft geen <code>AffiliationIdentifier Id</code>. Het inlezen breekt af.`); continue; }
+        if (!l.regName) add("info", f, `Lijst ${esc(l.id)} heeft geen naam; het portaal toont hem als “Blanco Lijst ${esc(parseInt(l.id, 10))}”.`);
+        lists230.set(String(parseInt(l.id, 10)), l.regName);
+      }
+    }
+  }
+  const has230 = of("230b").length > 0;
+  const single = cat === "EP";
+  const contestFor = (cid, unitName) => {
+    if (single) return { ok: true, c: contests230.size === 1 ? [...contests230.values()][0] : null };
+    if (unitName != null && cid === "alle") {
+      const c = [...contests230.values()].find(x => x.name === unitName);
+      return { ok: !!c || !has230, c, how: `met de naam “${unitName}”` };
+    }
+    const c = contests230.get(cid);
+    return { ok: !!c || contests110.has(cid) || (!has230 && !def), c, how: `met Id <code>${esc(cid)}</code>` };
+  };
+  const candsOf = (c, list) => {
+    if (!c) return null;
+    const l = c.lists.find(x => String(parseInt(x.id, 10)) === list);
+    return l ? new Set(l.cands.map(x => String(parseInt(x, 10)))) : new Set();
+  };
+
+  // Selecties van één telling nalopen
+  const checkSels = (f, sels, contest, where, shortMap, allowShort) => {
+    let cur = null, unknown = false, n = 0;
+    for (const s of sels) {
+      if (s.list != null) {
+        cur = String(parseInt(s.list, 10));
+        unknown = has230 && !lists230.has(cur);
+        if (unknown) add("fout", f, `${where}: lijst ${esc(s.list)} staat in geen enkele 230b. Het inlezen breekt af.`);
+      }
+      if (!s.cand || unknown) continue;
+      if (cur == null) { add("fout", f, `${where}: een kandidaat staat vóór de eerste lijst. Het inlezen breekt af.`); continue; }
+      const { id, sc } = s.cand;
+      if (id != null) {
+        if (sc != null && shortMap) shortMap.set(cur + "|" + sc, id);
+        const cs = candsOf(contest, cur);
+        if (cs && !cs.has(String(parseInt(id, 10))) && n++ < 5) add("fout", f, `${where}: kandidaat ${esc(id)} van lijst ${esc(cur)} staat niet in de 230b. Het portaal weigert het bestand.`);
+      } else if (!allowShort) {
+        add("fout", f, `${where}: kandidaat met alleen een afkorting (<code>ShortCode</code> ${esc(sc)}). In een 510b moet het kandidaatnummer erin staan; het inlezen breekt af.`);
+      } else if (sc != null && !shortMap.has(cur + "|" + sc)) {
+        add("fout", f, `${where}: kandidaat met afkorting <code>${esc(sc)}</code> (lijst ${esc(cur)}) komt in geen enkele deeltelling met een kandidaatnummer voor. Het portaal kan hem niet koppelen.`);
+      }
+    }
+  };
+  const checkContest = (f, cid, unitName, where) => {
+    const r = contestFor(cid, unitName);
+    if (!r.ok) add("fout", f, `${where}: het portaal vindt geen contest ${r.how} in de 110a of 230b. Het inlezen breekt af.`);
+    return r.c || null;
+  };
+
+  // 510b: telling van een gemeente
+  for (const f of of("510b")) {
+    const a = f.auth;
+    const n = a ? parseInt(a.id, 10) : NaN;
+    if (!a || !/^\s*[+-]?\d+\s*$/.test(a.id || "")) add("fout", f, `<code>AuthorityIdentifier Id</code> is ${a ? "<code>" + esc(a.id) + "</code>" : "er niet"}; het portaal verwacht het gemeentenummer. Het inlezen breekt af.`);
+    else if (regions) {
+      const num = String(n);
+      if (!regionBy(num, a.name)) {
+        const same = regions.find(r => r.num === num);
+        add("fout", f, same
+          ? `De gemeente heet in de 110a “${esc(same.name)}”, hier “${esc(a.name)}”. Het portaal zoekt op nummer én exacte naam en weigert het bestand.`
+          : `Gemeente ${esc(num)} (${esc(a.name)}) staat niet in de 110a. Het portaal weigert het bestand.`);
+      }
+      if (a.id !== num) add("info", f, `Het gemeentenummer <code>${esc(a.id)}</code> wordt gelezen als ${esc(num)}.`);
+    }
+    const seenSb = new Set();
+    let nopc = 0, oddpc = [];
+    for (const c of f.contests) {
+      const contest = checkContest(f, c.id, null, "Contest " + (c.id ?? "?"));
+      checkSels(f, c.total, contest, "Totaal", null, false);
+      for (const u of c.units) {
+        if (seenSb.has(u.id)) add("let op", f, `Stembureau <code>${esc(u.id)}</code> staat twee keer in het bestand; het portaal maakt er één stembureau van en hangt beide tellingen daaraan, zodat de stemmen dubbel meetellen.`);
+        seenSb.add(u.id);
+        const m = P_POSTCODE.exec(u.text);
+        if (!m) nopc++;
+        else if (m[1].trim() && !P_NLPOST.test(m[1].trim())) oddpc.push(m[1].trim());
+        checkSels(f, u.sels, contest, "Stembureau " + (u.id ?? "?"), null, false);
+      }
+    }
+    if (nopc) add("info", f, `${nl(nopc)} stembureau${nopc === 1 ? "" : "s"} zonder “(postcode: …)” in <code>ReportingUnitIdentifier</code>. Het portaal toont die zonder postcode.`);
+    if (oddpc.length) add("info", f, `Postcode${oddpc.length === 1 ? "" : "s"} niet in de vorm “1234 AB”: ${oddpc.slice(0, 5).map(esc).join(", ")}${oddpc.length > 5 ? " …" : ""}. Het portaal neemt ze over zoals ze er staan, zonder ze gelijk te trekken.`);
+    if (!seenSb.size) add("info", f, "Er staan geen stembureaus in (geen <code>ReportingUnitVotes</code>); het portaal toont alleen het gemeentetotaal.");
+  }
+
+  // 510c en 510d: deeltellingen per gemeente of kieskring
+  const childCheck = (f, children, label, labelRe) => {
+    for (const c of f.contests) {
+      const shortMap = new Map();
+      for (const u of c.units) {
+        const name = u.text.replace(labelRe, "").trim();
+        if (children && !children.has(name)) add("fout", f, `Deeltelling “${esc(u.text.trim())}”: het portaal zoekt een ${label} met de naam “${esc(name)}” en vindt die niet in de 110a. Het inlezen breekt af.`);
+        const contest = checkContest(f, c.id, name, "Deeltelling " + name);
+        checkSels(f, u.sels, contest, "Deeltelling " + name, shortMap, true);
+      }
+      const contest = checkContest(f, c.id, null, "Totaal");
+      checkSels(f, c.total, contest, "Totaal", shortMap, true);
+    }
+  };
+  for (const f of of("510c")) {
+    let kk = null;
+    if (f.domains.length > 1) add("fout", f, "Er staat meer dan één <code>ElectionDomain</code>; het portaal weet dan niet welke kieskring het is. Het inlezen breekt af.");
+    else if (!f.domains.length) {
+      const m = /^HSB(\d+)$/.exec(f.auth?.id || "");
+      if (!m) add("fout", f, `Zonder <code>ElectionDomain</code> zoekt het portaal de kieskring via <code>AuthorityIdentifier Id</code> “HSB&lt;nummer&gt;”, maar hier staat <code>${esc(f.auth?.id)}</code>. Het portaal weigert het bestand.`);
+      else if (regions) { kk = regionBy(m[1], f.auth.name, "KIESKRING"); if (!kk) add("fout", f, `Kieskring ${esc(m[1])} met de naam “${esc(f.auth.name)}” staat niet in de 110a. Het inlezen breekt af.`); }
+    } else if (regions) {
+      const d = f.domains[0], num = d.id ? String(parseInt(d.id, 10)) : null;
+      kk = num ? regionBy(num, d.name, "KIESKRING") : regions.find(r => r.cat === "KIESKRING" && r.name === d.name);
+      if (!kk) add("fout", f, `Kieskring ${num ? esc(num) + " " : ""}“${esc(d.name)}” uit <code>ElectionDomain</code> staat niet in de 110a${num ? " (het portaal zoekt op nummer én naam)" : ""}. Het inlezen breekt af.`);
+    }
+    const children = kk ? new Set(regions.filter(r => r.cat === "GEMEENTE" && r.supCat === "KIESKRING" && r.supNum === kk.num).map(r => r.name)) : null;
+    childCheck(f, children, "gemeente in deze kieskring", /gemeente/gi);
+  }
+  for (const f of of("510d").concat(of("520"))) {
+    if (!regions || !P_CSB[cat]) continue;
+    const csbs = regions.filter(r => r.cat === P_CSB[cat]);
+    if (csbs.length !== 1) { add("fout", f, `Het portaal zoekt in de 110a precies één regio van de soort ${esc(P_CSB[cat])} als centraal stembureau en vindt er ${csbs.length}. Het inlezen breekt af.`); continue; }
+    if (f.type === "520") continue;
+    const csb = csbs[0];
+    const direct = regions.filter(r => r.supCat === csb.cat && r.supNum === csb.num);
+    const childCat = direct.length === 1 ? "GEMEENTE" : "KIESKRING";
+    const children = new Set(regions.filter(r => r.cat === childCat).map(r => r.name));
+    childCheck(f, children, childCat === "GEMEENTE" ? "gemeente" : "kieskring", new RegExp(childCat === "GEMEENTE" ? "gemeente" : "kieskring", "gi"));
+  }
+
+  const lvl = out.some(x => x.lvl === "fout") ? "bad" : out.some(x => x.lvl === "let op") ? "warn" : "ok";
+  const order = { fout: 0, "let op": 1, info: 2 };
+  out.sort((a, b) => order[a.lvl] - order[b.lvl]);
+  return { code, cat, name: files.map(f => f.ename).find(Boolean) || "", files, items: out, lvl };
+}
+
+const PLVL = { fout: "bad", "let op": "warn", info: "info" };
+const PHEAD = { ok: "Past", warn: "Past, met opmerkingen", bad: "Wordt (deels) geweigerd" };
+function renderPortal() {
+  const gs = S.files.length ? portalCheck() : [];
+  S.portal = gs;
+  $("#portal").hidden = !gs.length && !(S.portalSkipped || []).length;
+  const skipped = S.files.length && S.portalSkipped.length
+    ? `<p class="hint">Niet meegenomen, omdat het geen leesbare EML-XML is: ${S.portalSkipped.map(n => `<code>${esc(n)}</code>`).join(", ")}.</p>` : "";
+  $("#portalout").innerHTML = skipped + gs.map(g => {
+    const types = [...new Set(g.files.map(f => f.type))].sort().join(", ");
+    return `<div class="pgroup">
+      <h3>${esc(g.code)}${g.name ? " · " + esc(g.name) : ""}<span class="pill ${g.lvl}">${PHEAD[g.lvl]}</span></h3>
+      <p class="pfiles">${g.files.length} bestand${g.files.length === 1 ? "" : "en"}: EML ${esc(types)}</p>
+      ${g.items.length ? `<ul class="pitems">${g.items.map(x => `<li><span class="pill ${PLVL[x.lvl]}">${x.lvl}</span><span>${x.msg}</span>${x.file ? `<span class="pf">${esc(x.file)}</span>` : ""}</li>`).join("")}</ul>`
+        : `<p class="hint">Alle koppelingen kloppen: het portaal vindt de verkiezing, de gebieden, de lijsten en de kandidaten.</p>`}
+    </div>`;
+  }).join("");
+}
+
 // ---------- rapport
 function reportText() {
   const L = [`EML-validator (rust-eml-nl ${$("#commit").textContent}) · ${new Date().toLocaleString("nl-NL")}`, `Stand: ${mode() ? "strikt" : "standaard"}`, ""];
@@ -516,6 +816,15 @@ function reportText() {
     if (r.fatal) L.push(line(r.fatal, true));
     r.warnings.forEach(w => L.push(line(w, false)));
     L.push("");
+  }
+  if (S.portal && S.portal.length) {
+    L.push("UITSLAGENPORTAAL (eigen controle van EML-tools, niet van de Kiesraad)", "");
+    for (const g of S.portal) {
+      L.push(`${g.code}${g.name ? " (" + g.name + ")" : ""}: ${PHEAD[g.lvl].toUpperCase()}`);
+      if (!g.items.length) L.push("  Alle koppelingen kloppen.");
+      for (const x of g.items) L.push(`  ${x.lvl}: ${plain(x.msg)}${x.file ? `\n      [${x.file}]` : ""}`);
+      L.push("");
+    }
   }
   return L.join("\r\n");
 }
@@ -540,7 +849,7 @@ const drop = $("#drop");
 ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", (e) => { if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
-window.__ev = { addFiles, S, reportText }; // voor tests
+window.__ev = { addFiles, S, reportText, portalCheck }; // voor tests
 }
 </script>
 </body>

@@ -27,7 +27,11 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - **Stadsdelen (BC, GC, BR) in de Verkiezingsdefinitie-maker:** de app schrijft een leeg `kr:NumberOfSeats` als je geen zetels invult; beter is een verplicht veld of geen download. Ook vult de app voorkeurdrempel 50 in, terwijl de validator 25 verwacht. Uitzoeken wat klopt voor bestuurscommissies en gebiedscommissies.
 - **Kiescolleges in de Verkiezingsdefinitie-maker:** de Id `KCCN2027_Bonaire` wordt afgekeurd. Volgens rust-eml-nl moet hij met `KC` en het jaar beginnen (bijvoorbeeld `KC2027_Bonaire`). Nagaan in e-KS en Abacus.
 - EML-validator: bijwerken als de Kiesraad een nieuwe versie van rust-eml-nl uitbrengt (Actions → "EML-validator bouwen", met de commit), en de vertaling van nieuwe meldingen aanvullen.
-- EML-validator: controleren of bestanden onderling kloppen (110a, 230b en 510), wat de validator van de Kiesraad niet doet.
+- EML-validator: meer controles tussen bestanden, naast die voor het Uitslagenportaal (stap 3), bijvoorbeeld of de 510b-stembureaus in de 110b staan.
+
+**Gevonden met de controle voor het Uitslagenportaal**
+- Uitslagen-generator: PS met meer kieskringen (PS2), TK en EP met de portaalcontrole testen; daarbij horen wel 510c-bestanden.
+- **Voorbeeld van de Uitslagen-generator:** de ingebouwde voorbeeldbestanden (110a, 230b, 110b van Juinen) worden door de EML-validator afgekeurd. Ze zijn niet bedoeld als volledig bestand, maar wie ze downloadt kan in de war raken.
 
 **Overig**
 - Controle tegen de XSD van EML_NL in de apps zelf.
