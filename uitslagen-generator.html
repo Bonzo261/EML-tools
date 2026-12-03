@@ -493,16 +493,22 @@ function effective(o, m) {
   r.csbUnits = r.useHsb ? "hsb" : (m.gemeenten.length > 1 || ["PS", "AB"].includes(st.cat) ? "gemeente" : "geen");
   return r;
 }
+/* Een uitgeschakelde knop staat uit; de keuze van de gebruiker komt terug als de knop weer kan. */
+function lock(el, off) {
+  if (off) { if (!el.disabled) el.dataset.want = el.checked ? "1" : ""; el.checked = false; }
+  else if (el.disabled) el.checked = el.dataset.want !== "";
+  el.disabled = off;
+}
 function renderStructure(m) {
   const o = readOpts(), st = structure(m), box = $("structNote"), lHSB = $("lHSB");
   box.hidden = false;
   box.className = "status " + (!st.supported ? "bad" : st.hsb === null ? "warn" : "idle");
   box.textContent = st.why + (o.ignore && (st.hsb === false || !st.supported) ? " De regels worden genegeerd." : "");
   const blockHsb = !o.ignore && (st.hsb === false || !st.supported);
-  lHSB.disabled = blockHsb;
+  lock(lHSB, blockHsb);
   $("hsbNote").textContent = blockHsb ? "Hoort niet bij deze verkiezing: er is geen hoofdstembureau." : "Eén bestand per kieskring, met de uitslag per gemeente.";
-  ["lGSB", "lCSB", "lRes"].forEach(id => $(id).disabled = !o.ignore && !st.supported);
-  const eff = effective(o, m);
+  ["lGSB", "lCSB", "lRes"].forEach(id => lock($(id), !o.ignore && !st.supported));
+  const eff = effective(readOpts(), m); // opnieuw lezen: lock() kan een vinkje hebben teruggezet
   $("csbNote").textContent = eff.csbUnits === "hsb" ? "De totaaltelling, met de uitslag per hoofdstembureau." : eff.csbUnits === "gemeente" ? "De totaaltelling, met de uitslag per gemeente." : "De totaaltelling van de gemeente (zonder onderverdeling).";
   $("fHsb").textContent = eff.useHsb ? nl(m.hsbs.length) : "geen";
 }

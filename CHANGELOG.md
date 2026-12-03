@@ -15,6 +15,7 @@ Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per b
 - Met **Regels negeren** kun je toch alles maken, voor negatieve tests.
 - Getest met de portaalcontrole van de EML-validator: het voorbeeld (Juinen) en de 110a/230b van GR2026 Westerwolde, PS2023 Drenthe en AB2023 Scheldestromen uit de testset van het portaal komen er zonder fouten door; de validator keurt alle gemaakte bestanden goed.
 - Opgelost: koos je meerdere bestanden tegelijk met de knop, dan werd alleen het eerste ingelezen (slepen werkte wel).
+- Een knop die niet bij de verkiezing hoort (zoals 510c bij GR) is nu ook niet meer aangevinkt. Zet je "Regels negeren" aan, dan komt je eigen keuze terug.
 
 ### Handleiding en docs
 - Handleiding EML-validator: nieuw hoofdstuk 5 "Stap 3 · Past het in het Uitslagenportaal?". `docs/eml-validator.md`, README en startpagina bijgewerkt.

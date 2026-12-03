@@ -87,5 +87,6 @@ De afzender-ID's komen uit `backend/src/eml/committees.rs`: `CSB`, `HSB<n>` en d
 - HSB (510c) alleen bij TK, EP en PS met meer dan één kieskring (zonder 110a: PS2 wel, PS1 niet). Bij GR, AB, PS met één kieskring, BC/GC en KC leveren de gemeenten direct aan het CSB. EK: geen tellingen.
 - 510d zonder HSB: GR (één gemeente) zonder `ReportingUnitVotes`; PS1 en AB één eenheid per gemeente (ID-formaat "Gemeente in 510d (zonder HSB)", standaard `{gemeente}`). Zo doen de echte Kiesraad-bestanden het ook (testset van het Uitslagenportaal).
 - **Regels negeren** maakt toch alles, voor negatieve tests.
+- Een uitgeschakelde knop staat ook uit (`lock()`); de keuze van de gebruiker wordt in `data-want` bewaard en komt terug als de knop weer kan.
 - Getest met de portaalcontrole van de EML-validator (zie `docs/eml-validator.md`): het voorbeeld en GR2026 Westerwolde, PS2023 Drenthe, AB2023 Scheldestromen zonder fouten.
 - Opgelost (03-12-2026): meerdere bestanden tegelijk kiezen las alleen het eerste in; de FileList wordt nu eerst gekopieerd.
