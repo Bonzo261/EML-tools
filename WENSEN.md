@@ -1,6 +1,6 @@
 # Wensen en to-do
 
-Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 02-12-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
+Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 23-12-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
 
 Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo261/EML-tools/issues) aan.
 
@@ -52,6 +52,7 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - Uitslagen-generator: de 520 bij meerdere kieskringen (TK, PS) per kieskring volgens P 17–P 19 uitrekenen, en overleden kandidaten ondersteunen.
 - **Ondertekening** van de Uitslagen-generator testen in een draaiende Abacus, en het certificaat voor HSB en CSB nalopen zodra Abacus dat vastlegt.
 - Het Excel-bestand van het Controleprotocol testen in Microsoft Excel.
+- **Invoer ongeldige stemmen** testen in Microsoft Excel (ook in de browser), met meerdere mensen tegelijk: de links, het slot na de paraaf en de loting.
 - **Data-analyse CSB** testen met een echt zip-bestand uit OSV2020-U en uit Abacus, en de uitkomst naast die van Teluitslagen of van het originele HCP leggen.
 - De Kiesraad vragen of de naam HCP zo gebruikt mag worden.
 - Bevestigen dat de PV-generator op de website goed laadt.
@@ -67,5 +68,6 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - Het landelijk register van partijnamen bijwerken (nu stand 27-08-2026).
 - Nagaan of de 14 Rotterdamse gebieden uit e-KS nog kloppen; Rotterdam werkt sinds 2022 met wijkraden.
 - Nagaan of de bijzondere regio 9010 (NBSB, Den Haag) in een PS-definitie hoort.
+- Invoer ongeldige stemmen: de redenen naast het model voor 2027 leggen zodra het vaststaat (te hoog kandidaatnummer), en de loting van 3 lijsten naast het controleprotocol GSB voor PS/WS27.
 - PV-modellen N 5, O 7 en P 22-1 bijwerken zodra de Kiesraad of Abacus ze vastlegt.
 - Wetsvoorstel 36 641 (drempel voor restzetels) volgen. Als het in werking treedt, moet de Controle zetelverdeling worden aangepast.

@@ -2,6 +2,22 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 23-12-2026: Invoer ongeldige stemmen
+
+### Nieuwe app: Invoer ongeldige stemmen (`ongeldige-stemmen.html`)
+**Alleen voor experimenteergemeenten** (experiment met het nieuwe stembiljet).
+- Maakt uit de 110b en 230b een Excel-bestand zonder macro's, waarin meerdere mensen tegelijk de redenen van ongeldigheid uit de processen-verbaal overnemen. Ook stembiljetten met alleen een partij of een te hoog kandidaatnummer, per lijst.
+- Elk stembureau heeft een eigen formulier. Op het overzicht heeft elke invoerder een eigen zoekvakje en zie je wat nog moet, bezig is, klaar is of nagelopen moet worden.
+- Naar keuze één of twee keer invoeren, met de verschillen op een apart tabblad.
+- Voor het controleprotocol: het totaal van alle lijsten, of van 3 gelote lijsten. De loting vul je in het Excel-bestand in.
+- Vergelijkt het ingevulde bestand met de telling uit Abacus (510b).
+- Doorgerekend in LibreOffice; nog niet getest in Microsoft Excel.
+
+### Handleidingen en website
+- Nieuwe handleiding **Invoer ongeldige stemmen** (`handleidingen.html#ongeldige-stemmen`) en een kaart in het overzicht.
+- Startpagina: nieuwe groep "Experiment nieuw stembiljet" met de app als nummer 10.
+- README, `docs/ongeldige-stemmen.md`, `docs/onderhoud.md` en `WENSEN.md` bijgewerkt.
+
 ## 03-12-2026: EML-validator past het in het Uitslagenportaal?
 
 ### EML-validator: stap 3

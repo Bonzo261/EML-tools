@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="huisstijl/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="huisstijl/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="huisstijl/favicon-16.png">
+<link rel="apple-touch-icon" href="huisstijl/apple-touch-icon.png">
+<title>Invoer ongeldige stemmen</title>
+<meta name="claude:search" content="Hulpmiddel, alleen voor experimenteergemeenten van het experiment nieuw stembiljet. Maakt uit EML 110b en 230b een Excel-invoerbestand voor de redenen van ongeldigheid en de stemmen op alleen een partij per stembureau, en vergelijkt het ingevulde bestand met de telling uit Abacus (EML 510b).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#17202b,#e6e9ec); --muted:light-dark(#5b6673,#9aa4ae); --paper:light-dark(#f5f6f4,#12161b); --panel:light-dark(#ffffff,#1a2027); --line:light-dark(#d9ddd8,#2e3640);
+  --accent:light-dark(#c4122f,#ff5468); --accent-soft:light-dark(#fbe7ea,#3a1d23); --btn:light-dark(#c4122f,#c4122f);
+  --ok:light-dark(#1f7a4a,#5fd398); --warn:light-dark(#8a4e00,#f0b357); --bad:light-dark(#b3122a,#ff7a8a); --ok-soft:light-dark(#e3f3ea,#163026); --warn-soft:light-dark(#fdf0dc,#33260f); --bad-soft:light-dark(#fbe4e8,#3a1a20);
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--font-body)}
+header.top{padding:22px 24px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header.top h1{font:600 26px/1.1 var(--font-display);margin:0;text-wrap:balance}
+header.top h1 .tag{font:500 12px/1 var(--font-mono);color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:3px 6px;margin-left:8px;vertical-align:4px}
+header.top p{margin:4px 0 0;color:var(--muted);max-width:66ch}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:20px 24px 40px;align-items:start}
+@media (max-width:1060px){main{grid-template-columns:1fr}}
+.questions{display:grid;gap:14px;min-width:0}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:12px;min-width:0}
+.q h2{margin:0;font:600 17px/1.25 var(--font-display);display:flex;gap:10px;align-items:baseline}
+.q h2 .n{font:500 13px/1 var(--font-mono);color:#fff;background:var(--accent);border-radius:3px;padding:3px 6px;min-width:22px;text-align:center}
+.hint{color:var(--muted);font-size:13.5px;margin:0}
+.hint code,.why code{font:500 12.5px var(--font-mono)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.field{display:grid;gap:4px;flex:1 1 180px;min-width:0}
+.field.narrow{flex:0 1 140px}
+label{font-size:13px;font-weight:600;color:var(--muted)}
+label.inline{display:flex;gap:6px;align-items:center;color:var(--ink);font-weight:500;font-size:14px}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:7px 9px;width:100%}
+input.mono{font:500 13px var(--font-mono)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{font:500 14px/1 var(--font-body);border-radius:4px;padding:9px 13px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:not-allowed;filter:none}
+button.small{padding:5px 8px;font-size:12.5px}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.types label{display:block;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:11px 12px;color:var(--ink);font-weight:500;background:var(--paper);position:relative}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types label b{display:flex;gap:6px;align-items:center;font:600 13px/1 var(--font-mono);color:var(--accent);margin-bottom:6px}
+.types label b i{font-style:normal;font:500 10.5px/1 var(--font-mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 4px}
+.types label span{font-size:14px;font-weight:600;display:block}
+.types label small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px}
+.types input:checked+label{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.types input:focus-visible+label{outline:2px solid var(--accent)}
+.types input:disabled+label{opacity:.45;cursor:not-allowed;background:var(--paper);border-color:var(--line);box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12px/1 var(--font-mono);border-radius:999px;padding:5px 9px;background:var(--paper);border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center;max-width:100%}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chip.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;padding:0;font-size:13px;line-height:1;color:inherit}
+ul.needs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+ul.needs li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
+ul.needs li:first-child{border-top:0}
+.st{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--font-mono);margin-top:1px}
+.st.ok{background:var(--ok-soft);color:var(--ok)} .st.miss{background:var(--bad-soft);color:var(--bad)} .st.opt{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.needs .nm{font-weight:600;font-size:14px}
+.needs .nm code{font:600 12.5px var(--font-mono);color:var(--accent);margin-right:4px}
+.needs .why{color:var(--muted);font-size:13px}
+.needs .fn{font:500 12px/1.4 var(--font-mono);color:var(--ok);word-break:break-all}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+details[open] summary{margin-bottom:10px}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:10px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact small{display:block;color:var(--muted);font-size:12px}
+.fact strong{font:600 18px/1.2 var(--font-display);font-variant-numeric:tabular-nums;word-break:break-word}
+.status{font-weight:600;font-size:14px;padding:8px 10px;border-radius:4px}
+.status.ok{background:var(--ok-soft);color:var(--ok)} .status.warn{background:var(--warn-soft);color:var(--warn)} .status.bad{background:var(--bad-soft);color:var(--bad)}
+.status.idle{background:var(--paper);color:var(--muted)}
+ul.checks{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px;max-height:220px;overflow:auto}
+ul.checks li{padding-left:16px;position:relative}
+ul.checks li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%}
+ul.checks li.bad::before{background:var(--bad)} ul.checks li.warn::before{background:var(--warn)} ul.checks li.info::before{background:var(--muted)} ul.checks li.ok::before{background:var(--ok)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:4px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:10}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+footer{padding:0 24px 30px;color:var(--muted);font-size:12.5px;max-width:110ch}
+
+button{min-height:38px}
+.only{display:block;width:fit-content;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:3px 9px;margin:6px 0;font-size:14px}
+button.primary{background:var(--btn);border-color:var(--btn)}
+.q h2 .n{background:var(--btn)}
+.drop{border:1.5px dashed var(--line);border-radius:6px;padding:16px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--paper)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.out{position:sticky;top:16px;display:grid;gap:12px;min-width:0}
+.tabs{display:flex;gap:4px;padding:14px 24px 0}
+.tabs button{border-radius:5px 5px 0 0;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{border-bottom-color:var(--accent);font-weight:600}
+.reasons{display:grid;gap:6px}
+.reasons div{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center}
+.reasons input[type=checkbox]{width:18px;height:18px;accent-color:var(--btn)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}.r{text-align:right;font-variant-numeric:tabular-nums}
+.tall{max-height:46vh;overflow:auto}
+td ul{margin:0;padding-left:16px}
+ol.steps{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px}
+@media(max-width:560px){header.top,main,.tabs{padding-left:16px;padding-right:16px}.tabs button{flex:1}}
+header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace);color:var(--accent,#c8102e);text-decoration:none;margin-bottom:10px}header.top .back:hover{text-decoration:underline}header.top .nk{font:400 12px/1 var(--font-mono,monospace);color:var(--muted,#666)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> Alle EML-tools</a><span class="nk"> · Onafhankelijk hulpmiddel, niet van de Kiesraad</span>
+    <h1>Invoer ongeldige stemmen <span class="tag">110b · 230b · 510b</span></h1>
+    <p><strong class="only">Alleen voor experimenteergemeenten</strong>Voor gemeenten in het experiment met het nieuwe stembiljet. Maak een Excel-bestand waarin meerdere mensen tegelijk de redenen van ongeldigheid uit de processen-verbaal overnemen, en vergelijk de invoer daarna met Abacus.</p>
+  </div>
+  <div class="actions">
+    <button type="button" id="demoBtn">Voorbeeld laden</button>
+    <button type="button" id="resetBtn">Opnieuw beginnen</button>
+  </div>
+</header>
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" id="tabMaken" aria-controls="pMaken" aria-selected="true">Excel maken</button>
+  <button type="button" role="tab" id="tabCheck" aria-controls="pCheck" aria-selected="false">Vergelijken met Abacus</button>
+</div>
+
+<main id="pMaken" role="tabpanel" aria-labelledby="tabMaken">
+<section class="questions" aria-label="Vragen">
+  <div class="q">
+    <h2><span class="n">1</span>Stembureaus en lijsten</h2>
+    <ul class="needs" id="needs"></ul>
+    <div class="drop" id="drop1">
+      <div>Sleep hier de EML-bestanden van één verkiezing. Het soort bestand wordt herkend.</div>
+      <input type="file" id="file1" accept=".xml,.eml,text/xml" multiple hidden>
+      <button type="button" class="primary" id="pick1">Kies bestanden</button>
+    </div>
+    <p class="hint">Zijn er twee verkiezingen op één dag, zoals Provinciale Staten en waterschap? Maak dan per verkiezing een apart Excel-bestand.</p>
+  </div>
+  <div class="q">
+    <h2><span class="n">2</span>Eén of twee keer invoeren?</h2>
+    <div class="types">
+      <input type="radio" name="mode" id="mode1" value="1" checked><label for="mode1"><span>Eén keer</span><small>Met controle op de som, de lijsten en Abacus.</small></label>
+      <input type="radio" name="mode" id="mode2" value="2"><label for="mode2"><span>Twee keer</span><small>Een tweede persoon voert alles opnieuw in op een tweede tabblad per stembureau. Verschillen verschijnen als beide klaar zijn.</small></label>
+    </div>
+  </div>
+  <div class="q">
+    <h2><span class="n">3</span>Redenen van ongeldigheid</h2>
+    <p class="hint">Zelfde volgorde als in de bijlage bij het proces-verbaal. Pas de tekst aan of zet een reden uit als het model verandert.</p>
+    <div class="status warn" id="note2027" hidden>Volgens de voorgenomen wijziging per 1 januari 2027 is een te hoog kandidaatnummer geen reden van ongeldigheid meer: de stem gaat naar de eerste kandidaat van de lijst. Je telt die stemmen dan per lijst (vraag 4). Zet reden 4 uit als die niet meer in het model staat.</div>
+    <div class="reasons" id="reasons"></div>
+    <div class="btns"><button type="button" class="small" id="reasonsReset">Standaardteksten terugzetten</button></div>
+  </div>
+  <div class="q">
+    <h2><span class="n">4</span>Aantallen per lijst</h2>
+    <p class="hint">Alleen partij vul je bij elke lijst in. Voor het controleprotocol komt daar het totaal aantal stemmen bij:</p>
+    <div class="types">
+      <input type="radio" name="tot" id="tot3" value="3"><label for="tot3"><span>3 gelote lijsten</span><small>Vul de loting in Excel in. Alleen bij die lijsten vraagt elk formulier het totaal.</small></label>
+      <input type="radio" name="tot" id="totall" value="all"><label for="totall"><span>Alle lijsten</span><small>Zoals bij de gemeenteraad, waar de gemeente ook centraal stembureau is.</small></label>
+    </div>
+    <p class="hint">De app kiest dit zelf op basis van de soort verkiezing. Je kunt het wijzigen.</p>
+    <label class="inline" for="high"><input type="checkbox" id="high" checked style="width:18px;height:18px;accent-color:var(--btn)"> Ook stemmen met een te hoog kandidaatnummer per lijst tellen</label>
+  </div>
+</section>
+<section class="out" aria-label="Resultaat">
+  <div class="summary">
+    <div class="facts">
+      <div class="fact" style="grid-column:span 2"><small>Verkiezing</small><strong id="fEl">–</strong></div>
+      <div class="fact"><small>Stembureaus</small><strong id="fSb">–</strong></div>
+      <div class="fact"><small>Lijsten</small><strong id="fLi">–</strong></div>
+    </div>
+    <div class="status idle" id="status1" role="status">Laad de stembureaus (110b) en de kandidatenlijsten (230b).</div>
+    <ul class="checks" id="checks1"></ul>
+    <div class="actions"><button type="button" class="primary" id="makeBtn" disabled>Excel-bestand downloaden</button></div>
+  </div>
+  <div class="summary">
+    <strong>Zo werkt het bestand</strong>
+    <ol class="steps">
+      <li>Zet het op SharePoint, Teams of OneDrive. Dan kan iedereen tegelijk invoeren, in Excel of in de browser.</li>
+      <li>Op het tabblad Overzicht zie je per stembureau of het nog moet, bezig is of klaar is. Kies bovenaan je eigen regel (Invoerder 1, 2, 3…), typ het nummer en klik op de link ernaast.</li>
+      <li>Elk stembureau heeft een eigen tabblad, dus je kunt niet per ongeluk in de gegevens van een ander stembureau typen. Een leeg vakje telt als 0.</li>
+      <li>Zet onderaan je paraaf. Het stembureau is dan klaar en nieuwe getallen worden geweigerd tot je de paraaf weghaalt.</li>
+      <li>Bij 3 gelote lijsten: vul de loting in op het tabblad Controleprotocol. Het totaal van die lijsten kun je ook na de paraaf nog invullen.</li>
+    </ol>
+  </div>
+  <div class="summary" id="sbBox" hidden><strong>Stembureaus en lijsten in het bestand</strong><div class="scroll tall"><table><thead><tr><th>Nr.</th><th>Naam</th></tr></thead><tbody id="sbList"></tbody></table></div></div>
+</section>
+</main>
+
+<main id="pCheck" role="tabpanel" aria-labelledby="tabCheck" hidden>
+<section class="questions" aria-label="Bestanden">
+  <div class="q">
+    <h2><span class="n">1</span>Ingevuld Excel-bestand en 510b</h2>
+    <ul class="needs" id="needs2"></ul>
+    <div class="drop" id="drop2">
+      <div>Sleep hier het ingevulde Excel-bestand en de 510b uit Abacus.</div>
+      <input type="file" id="file2" accept=".xml,.eml,.xlsx,text/xml" multiple hidden>
+      <button type="button" class="primary" id="pick2">Kies bestanden</button>
+    </div>
+    <p class="hint">Tussendoor vergelijken kan ook. Alleen stembureaus met een paraaf worden vergeleken. De bestanden blijven op je eigen computer.</p>
+  </div>
+  <div class="q">
+    <h2><span class="n">2</span>Telling in het gedeelde bestand zetten</h2>
+    <p class="hint">Wil je de vergelijking in Excel zelf zien terwijl anderen nog invoeren? Kopieer de telling, ga in Excel naar het tabblad Abacus, klik op cel A3 en plak alleen de waarden (Ctrl+Shift+V).</p>
+    <div class="btns"><button type="button" id="copyBtn" disabled>Telling kopiëren</button></div>
+    <label for="copyBox" id="copyLab" hidden>Kopiëren is geblokkeerd. Selecteer de tekst en kopieer die zelf.</label>
+    <textarea id="copyBox" rows="4" readonly hidden style="width:100%"></textarea>
+  </div>
+</section>
+<section class="out" aria-label="Uitkomst">
+  <div class="summary">
+    <div class="facts" id="facts2"></div>
+    <div class="status idle" id="status2" role="status">Laad het ingevulde Excel-bestand en de 510b.</div>
+    <ul class="checks" id="checks2"></ul>
+    <div class="actions"><button type="button" id="csvBtn" disabled>Bevindingen downloaden (.csv)</button></div>
+  </div>
+  <div class="summary" id="findBox" hidden><strong>Na te lopen</strong><div class="scroll tall"><table><thead><tr><th>Stembureau</th><th>Bevinding</th></tr></thead><tbody id="findList"></tbody></table></div></div>
+  <div class="summary" id="cpBox" hidden><strong>Controleprotocol</strong><p class="hint" id="cpNote"></p><div class="scroll"><table><thead><tr><th>Lijst</th><th class="r">Invoer</th><th class="r">Abacus</th><th class="r">Verschil</th></tr></thead><tbody id="cpList"></tbody></table></div></div>
+  <div class="summary" id="totBox" hidden><strong>Totalen van de ingevoerde stembureaus</strong><div class="scroll tall"><table><thead><tr><th>Onderdeel</th><th class="r">Aantal</th></tr></thead><tbody id="totList"></tbody></table></div></div>
+</section>
+</main>
+<footer>Onafhankelijk hulpmiddel, niet van de Kiesraad. Controleer de redenen altijd met het model dat voor jouw verkiezing is vastgesteld.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+"use strict";
+/* ===================== kern: EML lezen ===================== */
+const all = (el, n) => Array.from(el.getElementsByTagNameNS("*", n));
+const one = (el, n) => el.getElementsByTagNameNS("*", n)[0] || null;
+const txt = (el, n) => { const e = el && one(el, n); return e ? e.textContent.trim() : ""; };
+const num = s => /^\d+$/.test(s) ? Number(s) : s;
+const cleanName = s => s.replace(/\s*\(postcode:[^)]*\)\s*$/i, "").replace(/\s+/g, " ").trim();
+const byNr = (a, b) => typeof a.nr === "number" && typeof b.nr === "number" ? a.nr - b.nr : String(a.nr).localeCompare(String(b.nr), "nl", { numeric: true });
+
+function parseEml(text) {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("geen geldige XML");
+  const root = doc.documentElement, type = (root.getAttribute("Id") || "").toLowerCase();
+  if (root.localName !== "EML") throw new Error("geen EML-bestand");
+  const e = one(doc, "ElectionIdentifier"), auth = one(doc, "AuthorityIdentifier");
+  const d = { type, election: { id: e?.getAttribute("Id") || "", name: txt(e, "ElectionName"), date: txt(e, "ElectionDate"), category: txt(e, "ElectionCategory") }, authority: auth ? auth.textContent.trim() : "", authorityId: auth?.getAttribute("Id") || "" };
+  if (type === "110b") {
+    d.sbs = all(doc, "PollingPlace").map(p => ({ nr: num((one(p, "PollingStation")?.getAttribute("Id") || "").trim()), name: cleanName(txt(p, "LocalityName")) })).filter(s => s.nr !== "").sort(byNr);
+  } else if (type === "230b") {
+    const m = new Map(); d.contests = all(doc, "Contest").length;
+    for (const a of all(doc, "Affiliation")) {
+      const id = one(a, "AffiliationIdentifier"), nr = num(id?.getAttribute("Id") || "");
+      if (nr !== "" && !m.has(nr)) m.set(nr, { nr, name: txt(id, "RegisteredName") || "Blanco lijst" });
+    }
+    d.lists = [...m.values()].sort(byNr);
+  } else if (type === "510b") {
+    const count = el => {
+      const r = { invalid: null, lists: {}, first: {} }; let cur = null, isFirst = false;
+      for (const c of el.children) {
+        if (c.localName === "Selection") {
+          const af = one(c, "AffiliationIdentifier"), v = Number(txt(c, "ValidVotes") || 0);
+          if (af) { cur = num(af.getAttribute("Id") || ""); r.lists[cur] = v; isFirst = true; }
+          else if (cur !== null && isFirst) { r.first[cur] = v; isFirst = false; }
+        } else if (c.localName === "RejectedVotes" && c.getAttribute("ReasonCode") === "ongeldig") r.invalid = Number(c.textContent);
+      }
+      return r;
+    };
+    d.units = all(doc, "ReportingUnitVotes").map(u => { const id = one(u, "ReportingUnitIdentifier"); return { nr: num((id?.getAttribute("Id") || "").replace(/^.*::/, "").replace(/^SB/i, "")), name: cleanName(id?.textContent || ""), ...count(u) }; }).sort(byNr);
+    const t = one(doc, "TotalVotes"); d.total = t ? count(t) : null;
+  } else throw new Error("EML " + (type || "?") + " is hier niet nodig");
+  return d;
+}
+
+/* ===================== kern: redenen ===================== */
+const REASONS = [
+  ["partijen", "Een stemvakje voor meer dan 1 partij is ingekleurd"],
+  ["kandidaten", "Een stemvakje voor meer dan 1 kandidaat is ingekleurd"],
+  ["alleenkandidaat", "Alleen een stemvakje voor een kandidaatnummer is ingekleurd"],
+  ["tehoog", "Een hoger kandidaatnummer is ingekleurd dan het aantal kandidaten van de partij"],
+  ["anderewijze", "Geen stemvakje is ingekleurd, maar op een andere wijze is geselecteerd"],
+  ["kleur", "Een stemvakje met een andere kleur dan rood is ingekleurd"],
+  ["getekend", "Geen stemvakje is ingekleurd, maar er is getekend of geschreven op het stembiljet"],
+  ["identiteit", "De identiteit van de kiezer is mogelijk te achterhalen door informatie op het stembiljet"],
+  ["anderbiljet", "Een ander stembiljet is gebruikt dan het stembiljet van het experiment"],
+  ["andere", "Andere verklaring voor ongeldigheid (licht hieronder toe)"],
+].map(([id, label]) => ({ id, label, on: true }));
+
+/* ===================== kern: werkmap ===================== */
+const FIRST = 7, C0 = 4;                       // eerste invoerrij, eerste stembureaukolom (D)
+const colL = n => { let s = ""; while (n) { s = String.fromCharCode(65 + (n - 1) % 26) + s; n = Math.floor((n - 1) / 26); } return s; };
+function layout(cfg) {
+  const R = cfg.reasons.length, L = cfg.lists.length, o = {};
+  o.reason = FIRST; o.total = FIRST + R; o.party = o.total + 1; o.high = o.party + L; o.list = o.high + (cfg.high ? L : 0); o.by = o.list + L;
+  o.lastNum = o.by - 1; o.lastCol = colL(C0 + cfg.sbs.length - 1);
+  o.fields = [
+    ...cfg.reasons.map((r, i) => ({ sec: "Reden ongeldig", nr: i + 1, label: r.label, kind: "reason", i })),
+    { sec: "Ongeldig", nr: "", label: "Totaal aantal ongeldige stembiljetten", kind: "total" },
+    ...cfg.lists.map((l, i) => ({ sec: "Alleen partij", nr: l.nr, label: l.name, kind: "party", i })),
+    ...(cfg.high ? cfg.lists : []).map((l, i) => ({ sec: "Te hoog nummer", nr: l.nr, label: l.name, kind: "high", i })),
+    ...cfg.lists.map((l, i) => ({ sec: "Totaal stemmen", nr: l.nr, label: l.name, kind: "list", i })),
+  ].map((f, k) => ({ ...f, row: FIRST + k }));
+  return o;
+}
+/* formulier per stembureau: waar staat welk veld */
+function form(cfg) {
+  const R = cfg.reasons.length, L = cfg.lists.length, last = cfg.high ? "I" : "H", F = 5; // links redenen (A-C), rechts lijsten (E-last)
+  const col = { reason: "C", total: "C", party: "G", high: "H", list: last };
+  return { F, last, status: "B3", check: "F3", by: last + (F + L + 1), note: "A" + (F + R + 3), cell: x => col[x.kind] + (F + (x.kind === "total" ? R : x.i)), tab: (s, i) => String(s.nr).replace(/[\\/?*\[\]:']/g, "-") + (i ? " (2)" : "") };
+}
+const INK = "FF17202B", RED = "FFC4122F", GREY = "FFF1F3F0", LINE = "FFD0D5CF", INPUT = "FFFFFBE8";
+const SECFILL = { reason: "FFFBE7EA", total: "FFF3C6CE", party: "FFE6EEF8", high: "FFFDF0DC", list: "FFE7F3EA" };
+const fill = c => ({ type: "pattern", pattern: "solid", fgColor: { argb: c } });
+const thin = { style: "thin", color: { argb: LINE } }, box = { top: thin, left: thin, bottom: thin, right: thin };
+const FONT = { name: "Calibri", size: 11, color: { argb: INK } };
+
+function buildWorkbook(cfg, abacus) {
+  const wb = new ExcelJS.Workbook(); wb.creator = "Invoer ongeldige stemmen"; wb.calcProperties = { fullCalcOnLoad: true };
+  const o = layout(cfg), dbl = cfg.mode === 2, n = cfg.sbs.length, L = cfg.lists.length;
+  const N1 = dbl ? "Verzameld 1" : "Verzameld", N2 = "Verzameld 2", names = dbl ? [N1, N2] : [N1], fm = form(cfg), other = cfg.reasons.findIndex(r => r.id === "andere");
+  const f = (formula, result = "") => ({ formula, result });
+  const put = (ws, a, v, st = {}) => { const c = ws.getCell(a); c.value = v; c.font = { ...FONT, ...(st.font || {}) }; if (st.fill) c.fill = fill(st.fill); if (st.border) c.border = box; if (st.align) c.alignment = st.align; if (st.fmt) c.numFmt = st.fmt; if (st.open) c.protection = { locked: false }; return c; };
+  const title = (ws, t) => { put(ws, "A1", t, { font: { size: 14, bold: true, color: { argb: RED } } }); };
+  const seek0 = { fill: INPUT, border: true, open: true, font: { bold: true }, align: { horizontal: "center", vertical: "middle" } };
+  const cf = (ws, ref, rules) => ws.addConditionalFormatting({ ref, rules: rules.map(([formula, bg, fg], i) => ({ type: "expression", priority: i + 1, formulae: [formula], style: { fill: { type: "pattern", pattern: "solid", bgColor: { argb: bg } }, font: { color: { argb: fg } } } })) });
+  const OK = ["FFDDF2E5", "FF14532D"], BAD = ["FFFAD4DA", "FF8E0F24"], MID = ["FFFDEFC8", "FF7A4300"];
+  const add = (name, tab, view) => wb.addWorksheet(name, { properties: { tabColor: { argb: tab } }, views: [{ showGridLines: false, ...view }] });
+  const head = { font: { bold: true, color: { argb: "FFFFFFFF" } }, fill: INK, border: true, align: { vertical: "middle", wrapText: true } };
+
+  const ov = add("Overzicht", RED, { state: "frozen", xSplit: 3, ySplit: 9 });
+  const inv = names.map((s, i) => add(s, i ? "FF2F6DB5" : "FF1F7A4A", { state: "frozen", xSplit: 3, ySplit: FIRST - 1 }));
+  const cp = add("Controleprotocol", "FFA15C00", { state: "frozen", xSplit: 2, ySplit: 17 });
+  const smp = !!cfg.sample, CP = "Controleprotocol", drawn = nr => `COUNTIF(${CP}!$B$5:$B$7,${nr})>0`, done = `${CP}!$B$9="ja"`;
+  const vk = add("Verklaringen", "FFA15C00", { state: "frozen", ySplit: 3 });
+  const to = add("Totalen", INK, { state: "frozen", ySplit: 3 });
+  const dv = dbl ? add("Verschillen", "FF8E0F24", { state: "frozen", xSplit: 3, ySplit: FIRST - 1 }) : null;
+  const vg = add("Vergelijking Abacus", "FF8E0F24", { state: "frozen", xSplit: 3, ySplit: FIRST - 1 });
+  const ab = add("Abacus", "FF5B6673", { state: "frozen", xSplit: 3, ySplit: 4 });
+  const ex = add("Export", "FF5B6673", { state: "frozen", xSplit: 2, ySplit: 1 });
+
+  /* kop en labels van tabbladen met een kolom per stembureau */
+  function grid(ws, t, sub, statusLbl, checkLbl) {
+    title(ws, t);
+    put(ws, "A2", f(`HYPERLINK("#'Overzicht'!A10","← Overzicht")`, "← Overzicht"), { font: { underline: true, color: { argb: RED } } });
+    put(ws, "C2", sub, { font: { italic: true, color: { argb: "FF5B6673" } } });
+    ["Stembureau", "Naam", statusLbl, checkLbl].forEach((s, i) => { for (const c of "ABC") put(ws, c + (3 + i), c === "A" ? s : null, { font: { bold: true }, fill: GREY }); });
+    ws.getColumn(1).width = 15; ws.getColumn(2).width = 5; ws.getColumn(3).width = 46;
+    ws.getRow(4).height = 45; ws.getRow(6).height = 45;
+    let prev = "";
+    for (const x of o.fields) {
+      const st = { fill: SECFILL[x.kind], border: true, align: { vertical: "middle", wrapText: true }, font: { bold: x.kind === "total" } };
+      put(ws, "A" + x.row, x.sec, { ...st, font: { bold: x.sec !== prev, color: { argb: x.sec !== prev ? INK : "FF8A929B" } } }); prev = x.sec;
+      put(ws, "B" + x.row, x.nr, { ...st, align: { vertical: "middle", horizontal: "center" } });
+      put(ws, "C" + x.row, x.label, st);
+      if (x.kind === "reason") ws.getRow(x.row).height = 31;
+    }
+    cfg.sbs.forEach((s, k) => {
+      const c = colL(C0 + k); ws.getColumn(C0 + k).width = 15;
+      put(ws, c + 3, s.nr, { ...head, align: { horizontal: "center" } });
+      put(ws, c + 4, s.name, { fill: GREY, border: true, font: { size: 9 }, align: { wrapText: true, vertical: "top", horizontal: "center" } });
+    });
+  }
+
+  /* verzamelbladen: halen alles op uit de formulieren */
+  inv.forEach((ws, i) => {
+    grid(ws, (dbl ? `Alle stembureaus, invoer ${i + 1}: ` : "Alle stembureaus: ") + cfg.election.name, "Alleen lezen. Invoeren doe je op het tabblad van het stembureau.", "Status", "Controle");
+    for (const c of "ABC") put(ws, c + o.by, c === "A" ? "Paraaf" : null, { font: { bold: true }, fill: GREY, border: true });
+    cfg.sbs.forEach((s, k) => {
+      const c = colL(C0 + k), t = `'${fm.tab(s, i)}'!`, mid = { fill: GREY, border: true, align: { horizontal: "center", vertical: "middle", wrapText: true }, font: { size: 9, bold: true } };
+      put(ws, c + 5, f(t + fm.status, "leeg"), mid); put(ws, c + 6, f(t + fm.check + '&""'), mid);
+      for (const x of o.fields) put(ws, c + x.row, f(`N(${t}${fm.cell(x)})`, 0), { border: true, fmt: "0;-0;;@", align: { horizontal: "center", vertical: "middle" }, font: { bold: x.kind === "total" } });
+      put(ws, c + o.by, f(`${t}${fm.by}&""`), { border: true, align: { horizontal: "center" } });
+    });
+    cf(ws, `D5:${o.lastCol}5`, [['D5="klaar"', ...OK], ['D5="bezig"', ...MID], ['OR(D5="totaal mist",D5="geen geldig getal")', ...BAD]]);
+    cf(ws, `D6:${o.lastCol}6`, [['D6="akkoord"', ...OK], ['LEN(D6)>0', ...BAD]]);
+  });
+
+  /* controleprotocol: gelote (of alle) lijsten, optelling tegen Abacus */
+  {
+    title(cp, "Controleprotocol: optelling per lijst");
+    put(cp, "A2", smp ? "Vul na de loting de drie lijstnummers in. Op alle formulieren kun je dan alleen bij die lijsten het totaal invullen." : "Alle lijsten worden geteld.", { font: { italic: true, color: { argb: "FF5B6673" } } });
+    cp.getColumn(1).width = 40; cp.getColumn(2).width = 40;
+    const m = smp ? 3 : L, lab = { font: { bold: true }, fill: GREY, border: true }, cen = { border: true, align: { horizontal: "center", vertical: "middle", wrapText: true } }, lc = colL(2 + m), W = colL(Math.max(8, 5 + m)), Wn = colL(Math.max(8, 5 + m) + 1), nrs = `$${W}$5:$${W}$${4 + L}`;
+    if (smp) {
+      put(cp, "A4", "Loting (geel vakje: lijstnummer)", { font: { bold: true } });
+      put(cp, W + 4, "Lijst", head); put(cp, Wn + 4, "Alle lijsten in de loting", head); cp.getColumn(Math.max(8, 5 + m) + 1).width = 40;
+      cfg.lists.forEach((l, j) => { put(cp, W + (5 + j), l.nr, cen); put(cp, Wn + (5 + j), l.name, { border: true }); });
+      ["A", "B", "C"].forEach((x, j) => { put(cp, "A" + (5 + j), "Lijst " + x, lab); put(cp, "B" + (5 + j), null, seek0); put(cp, "C" + (5 + j), f(`IF(B${5 + j}="","",IFERROR(INDEX($${Wn}$5:$${Wn}$${4 + L},MATCH(B${5 + j},${nrs},0)),"Onbekende lijst"))`)); });
+      cp.dataValidations.add("B5:B7", { type: "custom", allowBlank: false, formulae: [`AND(COUNTIF(${nrs},B5)=1,COUNTIF($B$5:$B$7,B5)=1)`], showErrorMessage: true, errorStyle: "stop", errorTitle: "Loting", error: "Vul een bestaand lijstnummer in. Elke lijst mag maar één keer voorkomen." });
+    } else put(cp, "A5", "Lijsten", lab), put(cp, "B5", "alle", cen);
+    const rng = (nm, r) => `'${nm}'!$D$${r}:$${o.lastCol}$${r}`, open = names.map(nm => `COUNTIF(${rng(nm, 5)},"<>klaar")+COUNTIF(${rng(nm, 6)},"totaal gelote lijst ontbreekt")`).join("+");
+    put(cp, "A8", "Loting compleet", lab); put(cp, "B8", smp ? f(`IF(AND(COUNT(B5:B7)=3,SUMPRODUCT(COUNTIF(${nrs},B5:B7))=3,SUMPRODUCT(--(COUNTIF(B5:B7,B5:B7)=1))=3),"ja","nee")`, "nee") : "ja", cen);
+    put(cp, "A9", "Alle stembureaus ingevoerd", lab); put(cp, "B9", f(`IF(B8<>"ja","nee",IF(${open}=0,"ja","nee, nog "&(${open})&" formulier(en)"))`, "nee"), cen);
+    put(cp, "A10", "Datum en tijd loting", lab); put(cp, "B10", null, smp ? { ...seek0, fmt: "@" } : cen);
+    put(cp, "A11", "Uitkomst", lab); put(cp, "B11", f(`IF(B9<>"ja","nog niet klaar",IF(COUNTIF(C17:${lc}17,"geen telling")>0,"telling Abacus ontbreekt",IF(COUNTIF(C17:${lc}17,"gelijk")=${m},"geen verschillen","verschil gevonden")))`, "nog niet klaar"), { ...cen, font: { bold: true } });
+    [["Lijst", 12], ["Naam", 13], ["Opgeteld uit de invoer", 14], ["Volgens Abacus (510b)", 15], ["Of overnemen van het PV (rubriek 2.3)", 16], ["Uitkomst", 17]].forEach(([t, r]) => { put(cp, "A" + r, t, r === 12 ? head : lab); put(cp, "B" + r, null, r === 12 ? head : lab); });
+    cp.getRow(13).height = 32; const s0 = 18, s1 = 17 + n;
+    for (let j = 0; j < m; j++) {
+      const c = colL(3 + j); cp.getColumn(3 + j).width = 18; const pos = `MATCH(${c}$12,${nrs},0)`, wait = `OR($B$9<>"ja",${c}12="")`;
+      put(cp, c + 12, smp ? f(`IF($B$${5 + j}="","",$B$${5 + j})`) : cfg.lists[j].nr, { ...head, align: { horizontal: "center" } });
+      put(cp, c + 13, smp ? f(`$C$${5 + j}&""`) : cfg.lists[j].name, { ...cen, fill: GREY, font: { size: 9 } });
+      put(cp, c + 14, f(`SUM(${c}${s0}:${c}${s1})`, 0), { ...cen, fmt: "#,##0", font: { bold: true } });
+      const ar = smp ? `INDEX(Abacus!$D$6:$D$${5 + L},${pos})` : `Abacus!$D$${6 + j}`;
+      put(cp, c + 15, f(`IF(${wait},"",IF(ISNUMBER(${ar}),${ar},""))`), { ...cen, fmt: "#,##0" });
+      put(cp, c + 16, null, { ...seek0, fmt: "#,##0" });
+      put(cp, c + 17, f(`IF(${wait},"wacht op invoer",IF(AND(${c}16="",${c}15=""),"geen telling",IF(${c}14=IF(${c}16="",${c}15,${c}16),"gelijk","verschil "&(${c}14-IF(${c}16="",${c}15,${c}16)))))`, "wacht op invoer"), { ...cen, font: { bold: true } });
+      cfg.sbs.forEach((s, k) => {
+        const g = colL(C0 + k), v = `'${N1}'!${g}`;
+        put(cp, c + (s0 + k), f(`IF(OR(${c}$12="",${v}5<>"klaar"),"",${smp ? `INDEX(${v}${o.list}:${g}${o.lastNum},${pos})` : v + (o.list + j)})`), { ...cen, fmt: "#,##0" });
+      });
+    }
+    cfg.sbs.forEach((s, k) => { put(cp, "A" + (s0 + k), s.nr, cen); put(cp, "B" + (s0 + k), s.name, { border: true }); });
+    cf(cp, `C17:${lc}17`, [['C17="gelijk"', ...OK], ['LEFT(C17,8)="verschil"', ...BAD]]);
+    cf(cp, "B8:B11", [['OR(B8="ja",B8="geen verschillen")', ...OK], ['B8="verschil gevonden"', ...BAD], ['OR(LEFT(B8,3)="nee",B8="nog niet klaar",B8="telling Abacus ontbreekt")', ...MID]]);
+  }
+
+  /* zoekvak: nummer in cel a, de link komt ernaast */
+  const oFirst = 10, oLast = oFirst + n - 1;
+  const finder = (a, i, empty = "← typ een nummer") => f(`IF(${a}="","${empty}",IFERROR(HYPERLINK("#'"&INDEX(Overzicht!$A$${oFirst}:$A$${oLast},MATCH(${a},Overzicht!$A$${oFirst}:$A$${oLast},0))&"${i ? " (2)" : ""}'!C${fm.F}","Open "&${a}&" · "&INDEX(Overzicht!$B$${oFirst}:$B$${oLast},MATCH(${a},Overzicht!$A$${oFirst}:$A$${oLast},0))&" →"),"Onbekend stembureau"))`, empty);
+  const seek = seek0;
+
+  /* formulier per stembureau, als laatste tabbladen: redenen links, lijsten rechts, alles in één beeld */
+  const forms = [];
+  function buildForms(i) {
+    const color = i ? "FF2F6DB5" : "FF1F7A4A", big = i ? color : RED, R = cfg.reasons.length, F = fm.F, Z = fm.last;
+    const tot = "C" + (F + R), rs = `C${F}:C${F + R - 1}`, rng = c => `${c}${F}:${c}${F + L - 1}`, P = rng("G"), H = rng("H"), Q = rng(Z), Jc = cfg.high ? "J" : "I", J = rng(Jc);
+    const nr = [`C${F}:${tot}`, P, ...(cfg.high ? [H] : []), Q], cnt = (fn, z = "") => nr.map(q => `${fn}(${q}${z})`).join("+"), by = fm.by, noteRow = +fm.note.slice(1);
+    cfg.sbs.forEach((s, k) => {
+      const ws = add(fm.tab(s, i), color, { state: "frozen", ySplit: F - 1 }); forms.push(ws);
+      [12, 66, 10, 3, 12, 30, 11, cfg.high ? 17 : 11, 11].forEach((w, j) => ws.getColumn(j + 1).width = w);
+      put(ws, "A1", `Stembureau ${s.nr} · ${s.name}${i ? " · tweede invoer" : ""}`, { font: { size: 16, bold: true, color: { argb: big } } }); ws.getRow(1).height = 24;
+      const link = (a, tab, cell, t, h) => put(ws, a, f(`HYPERLINK("#'${tab}'!${cell}","${t}")`, t), { font: { underline: true, color: { argb: big } }, align: { horizontal: h } });
+      link("A2", "Overzicht", "A" + (oFirst + k), "← Overzicht");
+      if (k) link("B2", fm.tab(cfg.sbs[k - 1], i), "C" + F, "← Vorige", "right"); if (k < n - 1) link("C2", fm.tab(cfg.sbs[k + 1], i), "C" + F, "Volgende →");
+      put(ws, "E2", "Ga naar nr.", { font: { bold: true } }); put(ws, "F2", null, seek);
+      put(ws, "G2", finder("F2", i), { font: { underline: true, color: { argb: big } } }); ws.mergeCells(`G2:${Z}2`);
+      const lab = { font: { bold: true }, fill: GREY, border: true, align: { vertical: "middle", wrapText: true } }, mid = { ...lab, align: { horizontal: "center", vertical: "middle", wrapText: true } };
+      put(ws, "A3", "Status", lab); put(ws, "E3", "Controle", lab); ws.getRow(3).height = 32;
+      put(ws, fm.status, f(`IF(${cnt("COUNTA")}+COUNTA(${by})=0,"leeg",IF(OR(${cnt("COUNT")}<>${cnt("COUNTA")},${cnt("COUNTIF", ',"<0"')}>0),"geen geldig getal",IF(${by}="","bezig",IF(${tot}="","totaal mist","klaar"))))`, "leeg"), mid);
+      put(ws, fm.check, f(`IF(${tot}="","",IF(SUM(${rs})<>${tot},"redenen samen "&SUM(${rs})&", totaal "&${tot},IF(${fm.status}<>"klaar","akkoord",${smp ? `IF(SUMPRODUCT((${J}="tellen")*(${Q}=""))>0,"totaal gelote lijst ontbreekt",` : ""}IF(SUMPRODUCT(${smp ? `(${J}="tellen")*` : "--"}(${P}${cfg.high ? "+" + H : ""}>${Q}))>0,"alleen partij${cfg.high ? " + te hoog" : ""} > totaal lijst","akkoord"))))${smp ? ")" : ""}`), mid);
+      ws.mergeCells("B3:C3"); ws.mergeCells(`F3:${Z}3`);
+      put(ws, "A4", "Nr.", head); put(ws, "B4", "Reden van ongeldigheid", head); put(ws, "C4", "Aantal", head);
+      put(ws, "E4", "Lijst", head); put(ws, "F4", "Naam", head); put(ws, "G4", "Alleen partij", head); if (cfg.high) put(ws, "H4", "Te hoog kandidaatnummer", head); put(ws, Z + 4, "Totaal stemmen", head); ws.getRow(4).height = 32;
+      if (smp) { put(ws, Jc + 4, "Loting", head); ws.getColumn(cfg.high ? 10 : 9).width = 9; cfg.lists.forEach((l, j) => put(ws, Jc + (F + j), f(`IF(${drawn("E" + (F + j))},"tellen","")`), { font: { bold: true, color: { argb: big } }, align: { horizontal: "center" } })); }
+      const inp = { fill: INPUT, border: true, open: true, fmt: "0", align: { horizontal: "center", vertical: "middle" } };
+      for (const x of o.fields) {
+        const a = fm.cell(x), r = a.slice(1);
+        if (x.kind === "reason" || x.kind === "total" || x.kind === "party") {
+          const right = x.kind === "party", st = { fill: SECFILL[right ? "list" : x.kind], border: true, font: { bold: x.kind === "total" }, align: { vertical: "middle", shrinkToFit: true } };
+          put(ws, (right ? "E" : "A") + r, x.nr, { ...st, align: { horizontal: "center", vertical: "middle" } }); put(ws, (right ? "F" : "B") + r, x.label, st); ws.getRow(+r).height = 18;
+        }
+        put(ws, a, null, { ...inp, font: { bold: x.kind === "total" } });
+      }
+      const br = by.slice(1); put(ws, "E" + br, "Paraaf invoerder (invullen = klaar, daarna op slot)", lab); ws.mergeCells(`E${br}:${cfg.high ? "H" : "G"}${br}`); put(ws, by, null, { ...inp, fmt: "@", font: { bold: true } });
+      ws.dataValidations.add(by, { type: "custom", allowBlank: true, formulae: [`ISERROR(VALUE(${by}))`], showErrorMessage: true, errorStyle: "stop", errorTitle: "Paraaf", error: "Vul hier je initialen in, geen getal." });
+      if (!i && other >= 0) {
+        put(ws, "A" + (noteRow - 1), "Toelichting bij ‘andere verklaring’:", { font: { bold: true } });
+        put(ws, fm.note, null, { fill: INPUT, border: true, open: true, align: { wrapText: true, vertical: "top" } }); ws.mergeCells(`${fm.note}:C${noteRow + 3}`);
+      }
+      for (const q of nr) { const a = q.split(":")[0], tel = smp && q === Q; ws.dataValidations.add(q, { type: "custom", allowBlank: false, formulae: [`AND(ISNUMBER(${a}),${a}>=0,${a}=INT(${a}),${tel ? `$${Jc}${F}="tellen"` : `$${by[0]}$${br}=""`})`], showErrorMessage: true, errorStyle: "stop", errorTitle: "Niet aangepast", error: tel ? "Vul een heel getal in van 0 of hoger. Alleen bij de gelote lijsten (kolom Loting: tellen) vul je het totaal in. De loting staat op het tabblad Controleprotocol." : "Vul een heel getal in van 0 of hoger. Staat er al een paraaf? Dan is dit stembureau klaar en op slot. Haal de paraaf weg om iets te wijzigen." }); }
+      if (smp) cf(ws, Q, [[`$${Jc}${F}<>"tellen"`, "FFD9DCD8", "FF8A929B"]]);
+      cf(ws, "B3:C3", [['$B$3="klaar"', ...OK], ['$B$3="bezig"', ...MID], ['OR($B$3="totaal mist",$B$3="geen geldig getal")', ...BAD]]);
+      cf(ws, `F3:${Z}3`, [['$F$3="akkoord"', ...OK], ['LEN($F$3)>0', ...BAD]]);
+    });
+  }
+
+  /* verschillen tussen invoer 1 en 2 */
+  if (dv) {
+    grid(dv, "Verschillen tussen invoer 1 en 2", "Verschijnt pas als beide invoerders klaar zijn. Zoek het proces-verbaal erbij en verbeter de foute invoer.", "Status", "Aantal");
+    cfg.sbs.forEach((s, k) => {
+      const c = colL(C0 + k), both = `AND('${N1}'!${c}5="klaar",'${N2}'!${c}5="klaar")`, mid = { fill: GREY, border: true, align: { horizontal: "center", vertical: "middle", wrapText: true }, font: { size: 9, bold: true } };
+      put(dv, c + 5, f(`IF(${both},IF(UPPER(TRIM('${N1}'!${c}${o.by}))=UPPER(TRIM('${N2}'!${c}${o.by})),"zelfde invoerder","vergeleken"),"nog niet klaar")`, "nog niet klaar"), mid);
+      put(dv, c + 6, f(`IF(${both},COUNTIF(${c}${FIRST}:${c}${o.lastNum},"?*"),"")`), mid);
+      for (const x of o.fields) put(dv, c + x.row, f(`IF(${c}$5="nog niet klaar","",IF(N('${N1}'!${c}${x.row})=N('${N2}'!${c}${x.row}),"",N('${N1}'!${c}${x.row})&" / "&N('${N2}'!${c}${x.row})))`), { border: true, align: { horizontal: "center", vertical: "middle" } });
+    });
+    cf(dv, `D${FIRST}:${o.lastCol}${o.lastNum}`, [[`LEN(D${FIRST})>0`, ...BAD]]);
+    cf(dv, `D5:${o.lastCol}6`, [['D5="zelfde invoerder"', ...BAD], ['AND(ISNUMBER(D5),D5>0)', ...BAD], ['AND(ISNUMBER(D5),D5=0)', ...OK]]);
+  }
+
+  /* telling uit Abacus */
+  title(ab, "Telling uit Abacus (510b)");
+  put(ab, "A2", "Plak hier de telling vanaf cel A3 (alleen waarden). Je krijgt hem via Vergelijken met Abacus › Telling kopiëren.", { font: { italic: true, color: { argb: "FF5B6673" } } });
+  ab.getColumn(1).width = 18; ab.getColumn(2).width = 6; ab.getColumn(3).width = 40;
+  const abW = n + 21, abLast = colL(C0 + abW - 1), aInv = 5, aList = 6, aFirst = 6 + L, aEnd = 5 + 2 * L;
+  const block = abacusBlock(cfg, abacus);
+  for (let r = 3; r <= aEnd; r++) for (let c = 1; c < C0 + abW; c++) { const v = block[r - 3]?.[c - 1]; put(ab, colL(c) + r, v === undefined || v === "" ? null : v, { open: true, font: { bold: r === 3 || c < 3 } }); }
+
+  /* vergelijking met Abacus */
+  grid(vg, "Vergelijking met Abacus", "Alleen de verschillen: links de invoer, rechts Abacus. Totalen per lijst verschijnen pas als alle stembureaus zijn ingevoerd. Bij ‘Alleen partij’" + (cfg.high ? " staat ook het te hoge nummer meegeteld; samen mogen ze" : " mag de invoer") + " niet hoger zijn dan het aantal stemmen op de eerste kandidaat.", "Status", "Aantal");
+  cfg.sbs.forEach((s, k) => {
+    const c = colL(C0 + k), mid = { fill: GREY, border: true, align: { horizontal: "center", vertical: "middle", wrapText: true }, font: { size: 9, bold: true } };
+    const m = `MATCH(${c}$3,Abacus!$D$3:$${abLast}$3,0)`, idx = r => `INDEX(Abacus!$D$${r}:$${abLast}$${r},${m})`;
+    put(vg, c + 5, f(`IF('${N1}'!${c}5<>"klaar","nog niet klaar",IF(ISNA(${m}),"geen telling","vergeleken"))`, "nog niet klaar"), mid);
+    put(vg, c + 6, f(`IF(${c}5="vergeleken",COUNTIF(${c}${FIRST}:${c}${o.lastNum},"?*"),"")`), mid);
+    for (const x of o.fields) {
+      let v = null; const me = `N('${N1}'!${c}${x.row})` + (x.kind === "party" && cfg.high ? `+N('${N1}'!${c}${o.high + x.i})` : ""), none = x.kind === "reason" || x.kind === "high";
+      if (!none) {
+        const a = idx(x.kind === "total" ? aInv : (x.kind === "list" ? aList : aFirst) + x.i);
+        const hold = x.kind === "list" ? `NOT(${done})` + (smp ? `,NOT(${drawn("$B" + x.row)})` : "") : "FALSE";
+        v = f(`IF(OR(${c}$5<>"vergeleken",${hold}),"",IF(${me}${x.kind === "party" ? "<=" : "="}${a},"",(${me})&"${x.kind === "party" ? " > " : " / "}"&${a}))`);
+      }
+      put(vg, c + x.row, v, { border: true, fill: none ? GREY : undefined, align: { horizontal: "center", vertical: "middle" } });
+    }
+  });
+  cf(vg, `D${FIRST}:${o.lastCol}${o.lastNum}`, [[`LEN(D${FIRST})>0`, ...BAD]]);
+  cf(vg, `D5:${o.lastCol}6`, [['AND(ISNUMBER(D5),D5>0)', ...BAD], ['AND(ISNUMBER(D5),D5=0)', ...OK]]);
+
+  /* verklaringen */
+  title(vk, "Toelichtingen bij ‘andere verklaring voor ongeldigheid’");
+  put(vk, "A2", "Alleen lezen. De toelichting vul je in op het tabblad van het stembureau.", { font: { italic: true, color: { argb: "FF5B6673" } } });
+  ["Stembureau", "Naam", "Aantal", "Toelichting"].forEach((h, i) => { put(vk, "ABCD"[i] + 3, h, head); vk.getColumn(i + 1).width = [13, 38, 10, 95][i]; });
+  cfg.sbs.forEach((s, k) => {
+    const r = 4 + k, st = { border: true, align: { vertical: "top", wrapText: true } };
+    put(vk, "A" + r, s.nr, { ...st, align: { horizontal: "center", vertical: "top" } }); put(vk, "B" + r, s.name, st);
+    put(vk, "C" + r, other < 0 ? null : f(`'${N1}'!${colL(C0 + k)}${o.reason + other}`, 0), { ...st, fmt: "0;-0;;@" });
+    put(vk, "D" + r, other < 0 ? null : f(`'${fm.tab(s, 0)}'!${fm.note}&""`), st);
+  });
+  vk.autoFilter = `A3:D${3 + n}`;
+
+  /* overzicht */
+  title(ov, cfg.election.name);
+  put(ov, "A2", [cfg.gemeente, cfg.election.date].filter(Boolean).join(" · "), { font: { color: { argb: "FF5B6673" } } });
+  const cols = [["Nr.", 13], ["Stembureau", 40], ["Stand", 20], [dbl ? "Invoer 1" : "Invoer", 17], ["Paraaf", 13], ["Controle", 38], ...(dbl ? [["Invoer 2", 17], ["Paraaf", 10], ["Controle", 34], ["Verschil 1 en 2", 17]] : []), ["Verklaring", 13], ["Abacus", 16]];
+  cols.forEach(([h, w], i) => { put(ov, colL(i + 1) + 9, h, head); ov.getColumn(i + 1).width = w; });
+  const V = dbl ? 11 : 7, cV = colL(V), cA = colL(V + 1), cE = "C", cI = "J";
+  cfg.sbs.forEach((s, k) => {
+    const r = oFirst + k, c = colL(C0 + k), st = { border: true, align: { vertical: "middle" } }, link = { ...st, font: { underline: true } };
+    put(ov, "A" + r, s.nr, { ...st, align: { horizontal: "center" } }); put(ov, "B" + r, s.name, st);
+    names.forEach((nm, i) => {
+      const b = 4 + i * 3;
+      put(ov, colL(b) + r, f(`HYPERLINK("#'${fm.tab(s, i)}'!C${fm.F}",'${nm}'!${c}5)`, "leeg"), link);
+      put(ov, colL(b + 1) + r, f(`'${nm}'!${c}${o.by}&""`), st);
+      put(ov, colL(b + 2) + r, f(`'${nm}'!${c}6&""`), st);
+    });
+    if (dbl) put(ov, cI + r, f(`IF(Verschillen!${c}5="nog niet klaar","",IF(Verschillen!${c}5="zelfde invoerder","zelfde invoerder",IF(Verschillen!${c}6=0,"gelijk",Verschillen!${c}6&" verschillend")))`), st);
+    put(ov, cV + r, other < 0 ? "" : f(`IF(N('${N1}'!${c}${o.reason + other})>0,IF(LEN(TRIM(Verklaringen!D${4 + k}))>0,"ingevuld","ontbreekt"),"")`), st);
+    put(ov, cA + r, f(`IF('Vergelijking Abacus'!${c}5="nog niet klaar","",IF('Vergelijking Abacus'!${c}5="geen telling","geen telling",IF('Vergelijking Abacus'!${c}6=0,"gelijk",'Vergelijking Abacus'!${c}6&" verschillend")))`), st);
+    const S1 = `'${N1}'!${c}5`, S2 = `'${N2}'!${c}5`, ready = dbl ? `AND(${S1}="klaar",${S2}="klaar")` : `${S1}="klaar"`, empty = dbl ? `AND(${S1}="leeg",${S2}="leeg")` : `${S1}="leeg"`;
+    const good = [`'${N1}'!${c}6="akkoord"`, ...(dbl ? [`'${N2}'!${c}6="akkoord"`, `${cI}${r}="gelijk"`] : []), `${cV}${r}<>"ontbreekt"`, `OR(${cA}${r}="gelijk",${cA}${r}="geen telling")`].join(",");
+    put(ov, cE + r, f(`IF(${empty},"nog invoeren",IF(${ready},IF(AND(${good}),"ingevoerd","nalopen"),${dbl ? `IF(OR(AND(${S1}="klaar",${S2}="leeg"),AND(${S1}="leeg",${S2}="klaar")),"wacht op 2e invoer","bezig")` : '"bezig"'}))`, "nog invoeren"), { ...st, font: { bold: true } });
+  });
+  const E = `${cE}${oFirst}:${cE}${oLast}`;
+  [["Ingevoerd en akkoord", ["ingevoerd"], 0], ["Nog invoeren", ["nog invoeren"], n], ["Bezig", ["bezig", "wacht op 2e invoer"], 0], ["Nalopen", ["nalopen"], 0]].forEach(([h, v, res], i) => {
+    const c = ["B", "C", "D", "F"][i];
+    put(ov, c + 3, h, { font: { color: { argb: "FF5B6673" }, size: 10 }, align: { horizontal: "left" } }); put(ov, c + 4, f(v.map(w => `COUNTIF(${E},"${w}")`).join("+"), res), { font: { bold: true, size: 16 }, align: { horizontal: "left" } });
+  });
+const strong = { style: "medium", color: { argb: INK } };
+  for (const [blk, a, inp, l1, l2] of [[0, "A", "B", "C", "D"], [1, "E", "F", "G", "I"]]) {
+    const i = dbl ? blk : 0, color = i ? "FF2F6DB5" : RED, hd = { ...head, fill: color, align: { vertical: "middle", horizontal: "left" } };
+    put(ov, a + 5, "Invoerder", hd); put(ov, inp + 5, dbl ? `${i ? "Tweede" : "Eerste"} invoer: typ het nummer + Enter` : "Typ het stembureaunummer + Enter", hd); put(ov, l1 + 5, "Klik hier om te openen", hd); ov.mergeCells(`${l1}5:${l2}5`);
+    for (const j of [0, 1, 2]) {
+      const r = 6 + j;
+      put(ov, a + r, "Invoerder " + (blk * 3 + j + 1), { font: { bold: true }, fill: GREY, border: true, open: true, align: { vertical: "middle", shrinkToFit: true } });
+      put(ov, inp + r, null, { ...seek, font: { bold: true, size: 13 } }).border = { top: strong, left: strong, bottom: strong, right: strong };
+      put(ov, l1 + r, finder(inp + r, i, ""), { border: true, font: { bold: true, underline: true, color: { argb: color } }, align: { vertical: "middle" } }); ov.mergeCells(`${l1}${r}:${l2}${r}`);
+    }
+  }
+  for (const r of [5, 6, 7, 8]) ov.getRow(r).height = 21;
+  if (!dbl) ov.getColumn(9).width = 16;
+  ov.autoFilter = `A9:${cA}${oLast}`;
+  cf(ov, `C${oFirst}:${cA}${oLast}`, [
+    [`OR(C${oFirst}="klaar",C${oFirst}="akkoord",C${oFirst}="gelijk",C${oFirst}="ingevoerd",C${oFirst}="ingevuld")`, ...OK],
+    [`OR(C${oFirst}="totaal mist",C${oFirst}="geen geldig getal",C${oFirst}="ontbreekt",C${oFirst}="nalopen",C${oFirst}="zelfde invoerder",ISNUMBER(SEARCH("verschillend",C${oFirst})),ISNUMBER(SEARCH("redenen samen",C${oFirst})),ISNUMBER(SEARCH("alleen partij",C${oFirst})),C${oFirst}="totaal gelote lijst ontbreekt")`, ...BAD],
+    [`OR(C${oFirst}="bezig",C${oFirst}="wacht op 2e invoer")`, ...MID]]);
+
+  /* totalen */
+  title(to, "Totalen (alle invoer tot nu toe" + (dbl ? ", uit invoer 1)" : ")"));
+  ["Onderdeel", "Nr.", "Omschrijving", "Aantal", "Aandeel", "Abacus", "Verschil"].forEach((h, i) => { put(to, colL(i + 1) + 3, h, head); to.getColumn(i + 1).width = [16, 6, 62, 12, 11, 12, 12][i]; });
+  const T = x => x.row - FIRST + 4, src = r => `SUM('${N1}'!D${r}:${o.lastCol}${r})`;
+  for (const x of o.fields) {
+    const r = T(x), st = { border: true, fill: SECFILL[x.kind], font: { bold: x.kind === "total" }, align: { vertical: "middle", wrapText: true } };
+    put(to, "A" + r, x.sec, st); put(to, "B" + r, x.nr, { ...st, align: { horizontal: "center" } }); put(to, "C" + r, x.label, st);
+    put(to, "D" + r, f(smp && x.kind === "list" ? `IF(${drawn("B" + r)},${src(x.row)},"")` : src(x.row), smp && x.kind === "list" ? "" : 0), { border: true, fmt: "#,##0", font: st.font });
+    const den = x.kind === "party" || x.kind === "high" ? (smp ? `MAX(N(D${4 + o.list - FIRST + x.i}),SUM(Abacus!$E$${aList + x.i}:$${abLast}$${aList + x.i}))` : `D${4 + o.list - FIRST + x.i}`) : x.kind === "list" ? `SUM(D$${4 + o.list - FIRST}:D$${4 + o.lastNum - FIRST})` : `D$${4 + o.total - FIRST}`;
+    put(to, "E" + r, f(`IF(OR(D${r}="",${den}=0),"",D${r}/${den})`), { border: true, fmt: "0.0%" });
+    if (x.kind === "total" || x.kind === "list") {
+      const a = x.kind === "total" ? aInv : aList + x.i;
+      put(to, "F" + r, f(`IF(${x.kind === "list" ? `NOT(${done})` : "FALSE"},"",IF(COUNT(Abacus!$E$${a}:$${abLast}$${a})=0,"",SUM(Abacus!$E$${a}:$${abLast}$${a})))`), { border: true, fmt: "#,##0" });
+      put(to, "G" + r, f(`IF(OR(F${r}="",D${r}=""),"",D${r}-F${r})`), { border: true, fmt: "+#,##0;-#,##0;0" });
+    } else for (const c of "FG") put(to, c + r, null, { border: true, fill: GREY });
+  }
+  put(to, "A2", "Aandeel: van alle ongeldige stembiljetten, van de stemmen op die lijst (alleen partij, te hoog nummer) of van alle stemmen op lijsten.", { font: { italic: true, size: 10, color: { argb: "FF5B6673" } } });
+
+  /* export: één rij per stembureau, zelfde opbouw als het oude tabblad Totaal */
+  ["Stembureau nummer", "Naam", ...o.fields.map(x => x.kind === "party" ? `Lijst ${x.nr} ingekleurd` : x.kind === "high" ? `Lijst ${x.nr} te hoog kandidaatnummer` : x.kind === "list" ? `Lijst ${x.nr} totaal` : x.label)].forEach((h, i) => { put(ex, colL(i + 1) + 1, h, head); ex.getColumn(i + 1).width = i === 1 ? 38 : 14; });
+  ex.getRow(1).height = 110;
+  cfg.sbs.forEach((s, k) => {
+    const c = colL(C0 + k), r = k + 2; put(ex, "A" + r, s.nr); put(ex, "B" + r, s.name);
+    for (const x of o.fields) put(ex, colL(x.row - FIRST + 3) + r, f(`IF(${smp && x.kind === "list" ? `AND('${N1}'!${c}$5="klaar",${drawn(x.nr)})` : `'${N1}'!${c}$5="klaar"`},N('${N1}'!${c}${x.row}),"")`));
+  });
+
+  /* instellingen, nodig om het bestand later terug te lezen */
+  const me = wb.addWorksheet("_gegevens", { state: "hidden" }), json = JSON.stringify({ app: "ongeldige-stemmen", v: 4, ...cfg });
+  for (let i = 0, r = 1; i < json.length; i += 30000, r++) me.getCell("A" + r).value = json.slice(i, i + 30000);
+
+  buildForms(0); if (dbl) buildForms(1);
+  for (const ws of [ov, cp, ...inv, vk, to, dv, vg, ex, ...forms].filter(Boolean)) {
+    ws.sheetProtection = { sheet: true, objects: true, scenarios: true, formatColumns: true, formatRows: true, autoFilter: true, selectLockedCells: true, selectUnlockedCells: true };
+    ws.pageSetup = { paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+  }
+  return wb;
+}
+/* blok voor het tabblad Abacus, vanaf A3 */
+function abacusBlock(cfg, a) {
+  const u = a ? [{ nr: "TOTAAL", name: "Hele gemeente", ...(a.total || { invalid: null, lists: {}, first: {} }) }, ...a.units] : [], sec = (h, get) => cfg.lists.map(l => [h, l.nr, l.name, ...u.map(x => get(x, l.nr) ?? "")]);
+  return [["Stembureau", "", "", ...u.map(x => x.nr)], ["Naam", "", "", ...u.map(x => x.name)], ["Ongeldig", "", "Ongeldige stembiljetten", ...u.map(x => x.invalid ?? "")], ...sec("Totaal stemmen", (x, l) => x.lists[l]), ...sec("Kandidaat 1", (x, l) => x.first[l])];
+}
+
+/* ===================== kern: ingevuld bestand lezen en beoordelen ===================== */
+const val = c => { let v = c.value; if (v && typeof v === "object") v = v.result ?? v.text ?? (v.richText ? v.richText.map(t => t.text).join("") : null); return v === "" || v === undefined ? null : v; };
+function readWorkbook(wb) {
+  const me = wb.getWorksheet("_gegevens"); if (!me) throw new Error("dit Excel-bestand komt niet uit deze app");
+  let json = ""; for (let r = 1; val(me.getCell("A" + r)); r++) json += val(me.getCell("A" + r));
+  const cfg = JSON.parse(json), o = layout(cfg), fm = form(cfg), notes = {};
+  if (cfg.v !== 4) throw new Error("dit bestand is met de vorige versie gemaakt; maak een nieuw invoerbestand");
+  const inv = Array.from({ length: cfg.mode }, (_, i) => cfg.sbs.map(s => {
+    const ws = wb.getWorksheet(fm.tab(s, i)); if (!ws) throw new Error(`tabblad ${fm.tab(s, i)} ontbreekt`);
+    const raw = o.fields.map(x => val(ws.getCell(fm.cell(x)))), by = val(ws.getCell(fm.by));
+    if (!i) { const t = val(ws.getCell(fm.note)); if (t !== null && String(t).trim()) notes[s.nr] = String(t); }
+    const any = raw.some(v => v !== null), bad = raw.some(v => v !== null && !(Number.isInteger(v) && v >= 0));
+    const state = !any && by === null ? "leeg" : bad ? "fout" : by === null ? "bezig" : raw[o.total - FIRST] === null ? "totaal mist" : "klaar";
+    return { state, by: by === null ? "" : String(by).trim(), v: raw.map(v => typeof v === "number" ? v : 0), raw };
+  }));
+  const cp = wb.getWorksheet("Controleprotocol"), slots = [5, 6, 7].map(q => val(cp.getCell("B" + q))).filter(v => cfg.lists.some(l => String(l.nr) === String(v))).map(String);
+  const drawn = cfg.lists.map(l => !cfg.sample || slots.includes(String(l.nr)));
+  return { cfg, inv, notes, drawn, lotOk: !cfg.sample || new Set(slots).size === 3 };
+}
+function analyse(d, ab) {
+  const { cfg, inv, notes, drawn, lotOk } = d, o = layout(cfg), out = [], idx = r => r - FIRST; let ready = 0, compared = 0; const open = [];
+  const L = cfg.lists.length, tot = idx(o.total), other = cfg.reasons.findIndex(r => r.id === "andere"), lname = i => `lijst ${cfg.lists[i].nr}`;
+  const first = (x, j) => x.v[idx(o.party) + j] + (cfg.high ? x.v[idx(o.high) + j] : 0), fname = cfg.high ? "alleen partij of te hoog nummer" : "alleen partij";
+  const sum = o.fields.map(() => 0);
+  const complete = lotOk && inv.every(a => a.every(x => x.state === "klaar" && !(cfg.sample && drawn.some((g, j) => g && x.raw[idx(o.list) + j] === null))));
+  cfg.sbs.forEach((s, k) => {
+    const a = inv.map(x => x[k]), m = [];
+    a.forEach((x, i) => {
+      const w = a.length > 1 ? `Invoer ${i + 1}: ` : "";
+      if (x.state === "fout") m.push(w + "een vakje bevat geen geldig getal"); if (x.state === "totaal mist") m.push(w + "het totaal ongeldig ontbreekt");
+      if (x.state !== "klaar") return;
+      const som = x.v.slice(0, tot).reduce((p, q) => p + q, 0);
+      if (som !== x.v[tot]) m.push(`${w}redenen samen ${som}, totaal ongeldig ${x.v[tot]}`);
+      for (let j = 0; j < L; j++) if (cfg.sample && drawn[j] && x.raw[idx(o.list) + j] === null) m.push(`${w}totaal van gelote ${lname(j)} ontbreekt`); else if (drawn[j] && first(x, j) > x.v[idx(o.list) + j]) m.push(`${w}${lname(j)}: ${first(x, j)} keer ${fname}, maar ${x.v[idx(o.list) + j]} stemmen in totaal`);
+    });
+    const done = a.every(x => x.state === "klaar");
+    if (done && a.length > 1) {
+      if (a[0].by.toUpperCase() === a[1].by.toUpperCase()) m.push(`invoer 1 en 2 hebben dezelfde paraaf (${a[0].by})`);
+      o.fields.forEach((x, j) => { if (a[0].v[j] !== a[1].v[j]) m.push(`${x.kind === "reason" ? "reden " + x.nr : x.kind === "total" ? "totaal ongeldig" : ({ party: "alleen partij ", high: "te hoog nummer ", list: "totaal " })[x.kind] + "lijst " + x.nr}: invoer 1 heeft ${a[0].v[j]}, invoer 2 heeft ${a[1].v[j]}`); });
+    }
+    if (a[0].state === "klaar") {
+      const x = a[0]; x.v.forEach((v, j) => sum[j] += v);
+      if (other >= 0 && x.v[other] > 0 && !notes[s.nr]) m.push("andere verklaring ingevuld, maar geen toelichting");
+      const u = ab?.units.find(q => String(q.nr) === String(s.nr));
+      if (ab && !u) m.push("komt niet voor in de 510b");
+      if (u) {
+        compared++;
+        if (u.invalid !== null && u.invalid !== x.v[tot]) m.push(`ongeldig: invoer ${x.v[tot]}, Abacus ${u.invalid}`);
+        cfg.lists.forEach((l, j) => {
+          const t = x.v[idx(o.list) + j], p = first(x, j);
+          if (complete && drawn[j] && l.nr in u.lists && u.lists[l.nr] !== t) m.push(`totaal ${lname(j)}: invoer ${t}, Abacus ${u.lists[l.nr]}`);
+          if (l.nr in u.first && p > u.first[l.nr]) m.push(`${fname} ${lname(j)}: ${p}, maar kandidaat 1 heeft in Abacus ${u.first[l.nr]} stemmen`);
+        });
+      }
+    }
+    if (done) ready++; else open.push([s.nr, a.every(x => x.state === "leeg") ? "leeg" : "bezig"]);
+    if (m.length) out.push({ nr: s.nr, name: s.name, m });
+  });
+  const protocol = cfg.lists.map((l, j) => ({ nr: l.nr, name: l.name, mine: sum[idx(o.list) + j], theirs: ab?.total?.lists[l.nr] ?? null })).filter((x, j) => drawn[j]);
+  return { complete, protocol, lotOk, ready, compared, open, findings: out, sum, fields: o.fields };
+}
+
+/* ===================== scherm ===================== */
+if (typeof document !== "undefined" && document.getElementById("makeBtn")) {
+const $ = id => document.getElementById(id), nl = x => Number(x).toLocaleString("nl-NL");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const S = { b110: null, b230: null, b510: null, filled: null, fname: "", mode: 1, high: true, sample: null, reasons: REASONS.map(r => ({ ...r })) };
+let result = null, downloads = null;
+(async () => { try { if (window.claude?.use) downloads = await window.claude.use("downloads"); } catch { } })();
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3500); };
+async function save(filename, data, type) {
+  const blob = new Blob([data], { type });
+  if (downloads) { try { await downloads.save({ filename, data: blob }); toast("Opgeslagen"); } catch (e) { if (e?.code !== "declined") toast("Opslaan lukte niet. Probeer het opnieuw."); } return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9000);
+}
+const KEY = "ongeldige-stemmen-v1";
+const remember = () => { try { localStorage.setItem(KEY, JSON.stringify({ mode: S.mode, high: S.high, reasons: S.reasons })); } catch { } };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.reasons?.length === REASONS.length) { S.mode = o.mode; S.high = o.high ?? true; S.reasons = o.reasons; for (const q of S.reasons) q.label = q.label.replace("licht toe op het tabblad Verklaringen", "licht hieronder toe").replace("licht onderaan toe", "licht hieronder toe"); } } catch { }
+const sample = () => S.sample ?? !["GR", ""].includes((S.b110 || S.b230)?.election.category || "");
+const cfg = () => ({ election: S.b110.election, gemeente: S.b110.authority, sbs: S.b110.sbs, lists: S.b230.lists, reasons: S.reasons.filter(r => r.on).map(({ id, label }) => ({ id, label })), mode: S.mode, high: S.high, sample: sample() && S.b230.lists.length > 3 });
+const need = (ok, opt, code, name, why, fn) => `<li><span class="st ${ok ? "ok" : opt ? "opt" : "miss"}" aria-hidden="true">${ok ? "✓" : opt ? "–" : "!"}</span><div><div class="nm"><code>${code}</code>${name}</div><div class="why">${why}</div>${ok ? `<div class="fn">${esc(fn)}</div>` : ""}</div></li>`;
+
+function drawReasons() {
+  $("reasons").innerHTML = S.reasons.map((r, i) => `<div><input type="checkbox" id="ron${i}" data-i="${i}" ${r.on ? "checked" : ""} aria-label="Reden ${i + 1} gebruiken"><input type="text" id="rt${i}" data-i="${i}" value="${esc(r.label)}" aria-label="Tekst reden ${i + 1}"></div>`).join("");
+}
+$("reasons").addEventListener("input", e => { const r = S.reasons[e.target.dataset.i]; if (!r) return; if (e.target.type === "checkbox") r.on = e.target.checked; else r.label = e.target.value; remember(); draw(); });
+document.querySelectorAll("[name=tot]").forEach(x => x.onchange = () => { S.sample = x.value === "3"; draw(); });
+$("high").onchange = e => { S.high = e.target.checked; remember(); draw(); };
+$("reasonsReset").onclick = () => { S.reasons = REASONS.map(r => ({ ...r })); remember(); drawReasons(); draw(); };
+document.querySelectorAll("[name=mode]").forEach(r => r.onchange = () => { S.mode = Number(r.value); remember(); draw(); });
+
+const mark = (id, cls, t) => { $(id).className = "status " + cls; $(id).textContent = t; };
+const list = (id, a) => $(id).innerHTML = a.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("");
+function draw() {
+  $("mode" + S.mode).checked = true; $("high").checked = S.high; $(sample() ? "tot3" : "totall").checked = true;
+  const { b110: b, b230: l } = S, e = (b || l)?.election;
+  $("needs").innerHTML = need(b, false, "110b", "Stembureaus", "Nummers en namen van de stembureaus van je gemeente.", b && `${b.fname} · ${b.sbs.length} stembureaus`) + need(l, false, "230b", "Kandidatenlijsten", "Nummers en namen van de lijsten. Bij meer kieskringen: het bestand van jouw kieskring.", l && `${l.fname} · ${l.lists.length} lijsten`) + need(S.b510, true, "510b", "Telling uit Abacus", "Optioneel. Kan later ook, via Vergelijken met Abacus.", S.b510?.fname);
+  $("fEl").textContent = e?.name || "–"; $("fSb").textContent = b ? b.sbs.length : "–"; $("fLi").textContent = l ? l.lists.length : "–";
+  $("note2027").hidden = !(e?.date >= "2027-01-01");
+  const m = [];
+  if (b && l && b.election.id !== l.election.id) m.push(["bad", `De bestanden horen bij verschillende verkiezingen: ${b.election.id} en ${l.election.id}.`]);
+  if (b && S.b510 && b.election.id !== S.b510.election.id) m.push(["bad", `De 510b hoort bij een andere verkiezing: ${S.b510.election.id}.`]);
+  if (b) { const seen = new Set(), dup = new Set(b.sbs.filter(s => seen.has(s.nr) || !seen.add(s.nr)).map(s => s.nr)); if (dup.size) m.push(["bad", "Dubbele stembureaunummers: " + [...dup].join(", ") + "."]); if (!b.sbs.length) m.push(["bad", "De 110b bevat geen stembureaus."]); }
+  if (l && !l.lists.length) m.push(["bad", "De 230b bevat geen lijsten."]);
+  if (l?.contests > 1) m.push(["warn", `De 230b bevat ${l.contests} kieskringen. Alle lijsten staan in het bestand; controleer of ze in jouw kieskring meedoen.`]);
+  if (b && b.sbs.length * S.mode > 300) m.push(["warn", `Het bestand krijgt ${b.sbs.length * S.mode} invoertabbladen. Excel kan daar traag van worden.`]);
+  if (!S.reasons.some(r => r.on)) m.push(["bad", "Zet minstens één reden aan."]);
+  list("checks1", m);
+  const bad = m.some(x => x[0] === "bad"), ok = b && l && !bad;
+  $("makeBtn").disabled = !ok;
+  if (ok) mark("status1", "ok", "Klaar om te downloaden."); else if (bad) mark("status1", "bad", "Los eerst de meldingen op."); else mark("status1", "idle", b ? "Laad nog de kandidatenlijsten (230b)." : l ? "Laad nog de stembureaus (110b)." : "Laad de stembureaus (110b) en de kandidatenlijsten (230b).");
+  $("sbBox").hidden = !(b || l);
+  $("sbList").innerHTML = [...(l ? l.lists.map(x => [`Lijst ${x.nr}`, x.name]) : []), ...(b ? b.sbs.map(x => [x.nr, x.name]) : [])].map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+  draw2();
+}
+function draw2() {
+  const d = S.filled, a = S.b510; result = null;
+  $("needs2").innerHTML = need(d, false, "xlsx", "Ingevuld invoerbestand", "Het Excel-bestand dat je met deze app hebt gemaakt.", S.fname) + need(a, false, "510b", "Telling uit Abacus", "Met de uitslag per stembureau.", a && `${a.fname} · ${a.units.length} stembureaus`);
+  const c = d?.cfg || (S.b110 && S.b230 ? cfg() : null);
+  $("copyBtn").disabled = !(a && c);
+  $("facts2").innerHTML = ""; $("findBox").hidden = $("totBox").hidden = $("cpBox").hidden = true; $("csvBtn").disabled = true; list("checks2", []);
+  if (!d) return mark("status2", "idle", a ? "Laad nog het ingevulde Excel-bestand." : "Laad het ingevulde Excel-bestand en de 510b.");
+  if (a && a.election.id !== d.cfg.election.id) { list("checks2", [["bad", `Excel: ${d.cfg.election.id}. 510b: ${a.election.id}.`]]); return mark("status2", "bad", "De bestanden horen bij verschillende verkiezingen."); }
+  const r = result = analyse(d, a), n = d.cfg.sbs.length;
+  $("facts2").innerHTML = [["Klaar", `${r.ready} van ${n}`], ["Nog open", r.open.length], ["Vergeleken", r.compared], ["Na te lopen", r.findings.length]].map(([k, v]) => `<div class="fact"><small>${k}</small><strong>${v}</strong></div>`).join("");
+  const m = [];
+  if (a) { const miss = a.units.filter(u => !d.cfg.sbs.some(s => String(s.nr) === String(u.nr))); if (miss.length) m.push(["warn", "Wel in de 510b, niet in het Excel-bestand: " + miss.map(u => u.nr).join(", ") + "."]); }
+  for (const [st, h] of [["leeg", "Nog invoeren"], ["bezig", "Nog afmaken"]]) { const x = r.open.filter(q => q[1] === st).map(q => q[0]); if (x.length) m.push(["warn", `${h}: ${x.join(", ")}.`]); }
+  list("checks2", m);
+  if (r.findings.length) mark("status2", "bad", `${r.findings.length} stembureau${r.findings.length > 1 ? "s" : ""} na te lopen.`);
+  else if (!a) mark("status2", "warn", "De invoer klopt onderling. Laad de 510b voor de vergelijking met Abacus.");
+  else if (r.open.length) mark("status2", "warn", "Geen verschillen tot nu toe."); else mark("status2", "ok", "Alles is ingevoerd en gelijk aan Abacus.");
+  $("findBox").hidden = !r.findings.length; $("csvBtn").disabled = !r.findings.length;
+  $("findList").innerHTML = r.findings.map(x => `<tr><td><strong>${esc(x.nr)}</strong><br>${esc(x.name)}</td><td><ul>${x.m.map(t => `<li>${esc(t)}</li>`).join("")}</ul></td></tr>`).join("");
+  $("totBox").hidden = $("cpBox").hidden = false;
+  $("cpNote").textContent = !r.lotOk ? "De loting is nog niet ingevuld op het tabblad Controleprotocol." : !r.complete ? "Vergelijken kan pas als alle stembureaus zijn ingevoerd." : !a ? "Laad de 510b om te vergelijken." : r.protocol.some(x => x.theirs === null) ? "De 510b bevat geen gemeentetotaal voor alle lijsten." : r.protocol.every(x => x.mine === x.theirs) ? "Geen verschillen tussen de optelling en Abacus." : "Er zijn verschillen. Controleer eerst de invoer.";
+  $("cpList").innerHTML = r.protocol.map(x => `<tr><td>${esc(x.nr)} ${esc(x.name)}</td><td class="r">${r.lotOk ? nl(x.mine) : ""}</td><td class="r">${r.complete && x.theirs !== null ? nl(x.theirs) : "–"}</td><td class="r">${r.complete && x.theirs !== null ? (x.mine === x.theirs ? "gelijk" : nl(x.mine - x.theirs)) : "–"}</td></tr>`).join("");
+  $("totList").innerHTML = r.fields.map((x, i) => x.kind === "list" && !d.drawn[x.i] ? "" : `<tr><td>${esc(x.kind === "party" ? `Alleen partij, lijst ${x.nr} ${x.label}` : x.kind === "high" ? `Te hoog nummer, lijst ${x.nr} ${x.label}` : x.kind === "list" ? `Totaal lijst ${x.nr} ${x.label}` : x.label)}</td><td class="r">${nl(r.sum[i])}</td></tr>`).join("");
+}
+async function take(files) {
+  for (const f of files) {
+    try {
+      if (/\.xls[xm]?$/i.test(f.name)) {
+        if (typeof ExcelJS === "undefined") throw new Error("de Excel-lezer is niet geladen; controleer je internetverbinding");
+        const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await f.arrayBuffer()); S.filled = readWorkbook(wb); S.fname = f.name; show("Check");
+      } else { const d = parseEml(await f.text()); d.fname = f.name; S[{ "110b": "b110", "230b": "b230", "510b": "b510" }[d.type]] = d; }
+    } catch (e) { toast(`${f.name}: ${e.message}`); }
+  }
+  draw();
+}
+for (const i of [1, 2]) {
+  $("pick" + i).onclick = () => $("file" + i).click();
+  $("file" + i).onchange = e => { const l = [...e.target.files]; e.target.value = ""; take(l); };
+  const d = $("drop" + i); d.ondragover = e => { e.preventDefault(); d.classList.add("over"); }; d.ondragleave = () => d.classList.remove("over"); d.ondrop = e => { e.preventDefault(); d.classList.remove("over"); take([...e.dataTransfer.files]); };
+}
+function show(t) { for (const x of ["Maken", "Check"]) { $("p" + x).hidden = x !== t; $("tab" + x).setAttribute("aria-selected", x === t); } }
+$("tabMaken").onclick = () => show("Maken"); $("tabCheck").onclick = () => show("Check");
+$("makeBtn").onclick = async () => {
+  if (typeof ExcelJS === "undefined") return toast("De Excel-bibliotheek is niet geladen. Controleer je internetverbinding en laad de pagina opnieuw.");
+  const b = $("makeBtn"); b.disabled = true; b.textContent = "Bezig met maken…"; await new Promise(r => setTimeout(r, 30));
+  try { const c = cfg(), buf = await buildWorkbook(c, S.b510).xlsx.writeBuffer(); await save(`Invoer_ongeldige_stemmen_${c.election.id.replace(/[^\w-]+/g, "_") || "verkiezing"}.xlsx`, buf, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); }
+  catch (e) { toast("Maken lukte niet: " + e.message); }
+  b.disabled = false; b.textContent = "Excel-bestand downloaden";
+};
+$("copyBtn").onclick = async () => {
+  const t = abacusBlock(S.filled?.cfg || cfg(), S.b510).map(r => r.map(v => String(v).replace(/[\t\r\n"]+/g, " ")).join("\t")).join("\n");
+  try { await navigator.clipboard.writeText(t); toast("Gekopieerd. Plak in Excel op het tabblad Abacus, cel A3."); $("copyBox").hidden = $("copyLab").hidden = true; }
+  catch { $("copyBox").hidden = $("copyLab").hidden = false; $("copyBox").value = t; $("copyBox").select(); }
+};
+$("csvBtn").onclick = () => { const q = s => { s = String(s); return `"${(/^[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"`; }; save("Bevindingen_ongeldige_stemmen.csv", "\ufeffStembureau;Naam;Bevinding\r\n" + result.findings.flatMap(x => x.m.map(t => [x.nr, x.name, t].map(q).join(";"))).join("\r\n"), "text/csv"); };
+$("demoBtn").onclick = () => {
+  const el = { id: "PS2027_Voorbeeld", name: "Provinciale Staten 2027 (fictief voorbeeld)", date: "2027-03-17", category: "PS" };
+  S.b110 = { type: "110b", fname: "voorbeeld", election: el, authority: "Juinen", sbs: ["Gemeentehuis", "Bibliotheek", "Sporthal Oost", "Basisschool De Linde", "Wijkcentrum West", "Mobiel stembureau", "Dorpshuis", "Station"].map((name, i) => ({ nr: 101 + i, name })) };
+  S.b230 = { type: "230b", fname: "voorbeeld", election: el, contests: 1, lists: ["Partij van de Rivier", "Lokaal Vooruit", "Juinen Samen", "Groen en Blauw", "Lijst Jansen"].map((name, i) => ({ nr: i + 1, name })) };
+  S.b510 = S.filled = null; draw();
+};
+$("resetBtn").onclick = () => { S.b110 = S.b230 = S.b510 = S.filled = null; S.fname = ""; S.sample = null; draw(); };
+const hot = window.claude?.hot, start = d => { if (d?.S) Object.assign(S, d.S); drawReasons(); draw(); if (d?.tab) show(d.tab); };
+hot?.snapshot?.(() => ({ S, tab: $("pCheck").hidden ? "Maken" : "Check" }));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -21,12 +21,13 @@ Elke app is één HTML-bestand dat helemaal in de browser draait. Er gaat niets 
 | Data-analyse CSB (HCP) | [`hcp.html`](hcp.html) | leest 510a/b/c/d/q/r/s of het zip-bestand van OSV2020-U/Abacus; maakt a.csv, b.csv, c.csv |
 | Controle zetelverdeling | [`zetelverdeling.html`](zetelverdeling.html) | leest 110a, 230b, 510b/c/d, 520 |
 | EML-validator | [`eml-validator.html`](eml-validator.html) | kijkt 110a/b, 210, 230b/c, 510a–d en 520 na met de validator van de Kiesraad (ook in zip-bestanden), en of de bestanden samen in het Uitslagenportaal passen |
+| Invoer ongeldige stemmen (**alleen experimenteergemeenten**) | [`ongeldige-stemmen.html`](ongeldige-stemmen.html) | leest 110b, 230b, 510b; maakt een Excel-bestand om met meerdere mensen in te voeren |
 
 Wat er per versie is veranderd, staat in [`CHANGELOG.md`](CHANGELOG.md). Wat er nog op de to-do-lijst staat, staat in [`WENSEN.md`](WENSEN.md).
 
 De startpagina is [`index.html`](index.html), de gebruikershandleidingen staan in [`handleidingen.html`](handleidingen.html). Technische notities en bekende beperkingen per app staan in [`docs/`](docs/).
 
-De volgorde waarin je de apps meestal gebruikt: **110a → 110b → 230b → 510 → PV / controleprotocol / data-analyse → controle zetelverdeling.** De EML-validator kun je na elke stap gebruiken.
+De volgorde waarin je de apps meestal gebruikt: **110a → 110b → 230b → 510 → PV / controleprotocol / data-analyse → controle zetelverdeling.** De EML-validator kun je na elke stap gebruiken. Invoer ongeldige stemmen staat los van deze volgorde en is alleen voor gemeenten in het experiment met het nieuwe stembiljet.
 
 ## Gebruiken
 
@@ -36,6 +37,7 @@ De volgorde waarin je de apps meestal gebruikt: **110a → 110b → 230b → 510
 Externe afhankelijkheden, geladen vanaf een CDN (daarvoor is internet nodig):
 - Google Fonts (IBM Plex)
 - [SheetJS](https://sheetjs.com/) (xlsx) voor de Stembureaus-maker
+- [ExcelJS](https://github.com/exceljs/exceljs) voor de Invoer ongeldige stemmen (van cdnjs)
 - [pdfmake](http://pdfmake.org/) en [JSZip](https://stuk.github.io/jszip/) voor de PV-generator (van jsDelivr, met unpkg en cdnjs als reserve)
 
 Sommige apps bewaren hun werk in `localStorage` van je browser. De Uitslagen-generator bewaart daar ook de testsleutels voor ondertekening. Die sleutels verlaten je browser alleen als je ze zelf exporteert. **Zet geëxporteerde sleutelbestanden (.json) nooit in deze repository.**

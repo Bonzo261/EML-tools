@@ -122,6 +122,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
   <a href="#data-analyse" data-view="data-analyse">Data-analyse</a>
   <a href="#zetelverdeling-controle" data-view="zetelverdeling-controle">Zetelverdeling</a>
   <a href="#eml-validator" data-view="eml-validator">EML-validator</a>
+  <a href="#ongeldige-stemmen" data-view="ongeldige-stemmen">Ongeldige stemmen</a>
 </nav>
 
 <!-- ============================ OVERZICHT ============================ -->
@@ -207,6 +208,15 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
         <a class="btn primary" href="#eml-validator">Handleiding lezen</a>
         <a class="btn" href="eml-validator.html">App openen ↗</a>
       </div>
+    <div class="card">
+      <span class="lvl">Alleen experimenteergemeenten</span>
+      <h2>Invoer ongeldige stemmen</h2>
+      <p>Voor gemeenten in het experiment met het nieuwe stembiljet. Maak een Excel-bestand waarin meerdere mensen tegelijk de redenen van ongeldigheid overnemen uit de processen-verbaal, en vergelijk de invoer met Abacus.</p>
+      <div class="btns">
+        <a class="btn primary" href="#ongeldige-stemmen">Handleiding lezen</a>
+        <a class="btn" href="ongeldige-stemmen.html">App openen ↗</a>
+      </div>
+    </div>
     </div>
   </div>
 
@@ -227,6 +237,9 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     </div>
     <div class="chain" style="margin-top:8px">
       <span>alle bestanden</span><i>→</i><span class="app">EML-validator</span><i>→</i><span>goed, waarschuwingen of afgekeurd</span>
+    </div>
+    <div class="chain" style="margin-top:8px">
+      <span>110b</span><span>230b</span><span>510b</span><i>→</i><span class="app">Invoer ongeldige stemmen</span><i>→</i><span>Excel-bestand (alleen experimenteergemeenten)</span>
     </div>
   </div>
 </section>
@@ -1445,6 +1458,155 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
 </div>
 </section>
 
+<!-- ============================ INVOER ONGELDIGE STEMMEN ============================ -->
+<section data-pane="ongeldige-stemmen" class="wrap" hidden>
+<div class="doc">
+  <aside class="toc">
+    <b>Inhoud</b>
+    <ol>
+      <li><a href="#os-doel">Voor wie is de app?</a></li>
+      <li><a href="#os-maken">Het Excel-bestand maken</a></li>
+      <li><a href="#os-delen">Delen en samen invoeren</a></li>
+      <li><a href="#os-zoeken">Een stembureau openen</a></li>
+      <li><a href="#os-invoeren">Een stembureau invoeren</a></li>
+      <li><a href="#os-stand">Wat is al gedaan?</a></li>
+      <li><a href="#os-twee">Twee keer invoeren</a></li>
+      <li><a href="#os-loting">Controleprotocol en loting</a></li>
+      <li><a href="#os-abacus">Vergelijken met Abacus</a></li>
+      <li><a href="#os-tabbladen">Alle tabbladen</a></li>
+      <li><a href="#os-faq">Vragen en problemen</a></li>
+      <li><a href="#os-beperkt">Bekende beperkingen</a></li>
+    </ol>
+    <div class="open"><a class="btn primary" href="ongeldige-stemmen.html">App openen ↗</a></div>
+  </aside>
+  <article>
+    <h2>Invoer ongeldige stemmen</h2>
+    <p class="lead">Neem met meerdere mensen tegelijk de redenen van ongeldigheid over uit de processen-verbaal, in een Excel-bestand dat de app voor je klaarzet.</p>
+    <div class="note"><b>Alleen voor experimenteergemeenten</b>Deze app is alleen bedoeld voor gemeenten die zijn aangewezen voor het experiment met het nieuwe stembiljet. Stem je met het gewone stembiljet, dan heb je de app niet nodig.</div>
+
+    <h3 id="os-doel">1. Voor wie is de app?</h3>
+    <p>In een experimenteergemeente vult elk stembureau een bijlage bij het proces-verbaal in. Daarin staat waarom stembiljetten ongeldig waren en hoe vaak een kiezer alleen een partij heeft ingekleurd. Abacus registreert die gegevens niet, dus neem je ze apart over.</p>
+    <p>De app maakt daarvoor een Excel-bestand met de stembureaus en lijsten van jouw verkiezing erin. Later vergelijkt de app het ingevulde bestand met de telling uit Abacus. Alles gebeurt op je eigen computer; er gaat niets naar een server.</p>
+
+    <h3 id="os-maken">2. Het Excel-bestand maken</h3>
+    <ol class="steps">
+      <li>Open het tabblad <span class="ui">Excel maken</span> en kies de EML-bestanden: de <code>110b</code> (stembureaus) en de <code>230b</code> (kandidatenlijsten). Bij Provinciale Staten met meer kieskringen neem je de 230b van je eigen kieskring.</li>
+      <li>Kies bij vraag 2 of alles <b>één keer</b> of <b>twee keer</b> wordt ingevoerd.</li>
+      <li>Loop bij vraag 3 de redenen van ongeldigheid na. Leg ze naast het model dat voor jouw verkiezing is vastgesteld. Je kunt de tekst aanpassen of een reden uitzetten.</li>
+      <li>Controleer vraag 4. De app kiest zelf: bij een gemeenteraad het totaal van <b>alle lijsten</b>, bij andere verkiezingen van <b>3 gelote lijsten</b>. Je kunt ook stemmen met een te hoog kandidaatnummer per lijst laten tellen.</li>
+      <li>Klik op <span class="ui">Excel-bestand downloaden</span>.</li>
+    </ol>
+    <p>Heb je twee verkiezingen op één dag, zoals Provinciale Staten en waterschap? Maak dan per verkiezing een eigen bestand. Eerst proberen kan met <span class="ui">Voorbeeld laden</span>.</p>
+    <div class="note"><b>Te hoog kandidaatnummer vanaf 2027</b>Volgens een voorgenomen wijziging telt zo'n stem vanaf 1 januari 2027 als stem op de eerste kandidaat van de lijst. Staat reden 4 niet meer in het nieuwe model, zet hem dan uit. Je telt die stemmen dan alleen per lijst.</div>
+
+    <h3 id="os-delen">3. Delen en samen invoeren</h3>
+    <ul>
+      <li>Zet het bestand op SharePoint, Teams of OneDrive. Dan kan iedereen er tegelijk in werken, in Excel of in de browser.</li>
+      <li>Op een gewone netwerkschijf kan meestal maar één persoon tegelijk bewerken.</li>
+      <li>Er zitten geen macro's in het bestand, dus Excel hoeft niets te blokkeren.</li>
+      <li>Spreek af wie welke stembureaus doet. Twee mensen kunnen hetzelfde tabblad openen.</li>
+    </ul>
+
+    <h3 id="os-zoeken">4. Een stembureau openen</h3>
+    <p>Bovenaan het tabblad <b>Overzicht</b> heeft elke invoerder een eigen regel: Invoerder 1, 2, 3 enzovoort. Je mag dat overtypen met een naam.</p>
+    <ol class="steps">
+      <li>Typ in jouw gele vakje het nummer van het stembureau en druk op <span class="kbd">Enter</span>.</li>
+      <li>Klik op de link ernaast, bijvoorbeeld <em>Open 101 · Gemeentehuis →</em>. Je komt direct op het juiste tabblad.</li>
+    </ol>
+    <p>Klikken op de status in de tabel werkt ook. Op elk formulier staat bovenaan <b>Ga naar nr.</b>, zodat je zonder omweg naar het volgende stembureau gaat, en er zijn links naar het vorige stembureau, het volgende en het overzicht.</p>
+
+    <h3 id="os-invoeren">5. Een stembureau invoeren</h3>
+    <p>Elk stembureau heeft een eigen tabblad. Je kunt dus niet per ongeluk in de gegevens van een ander stembureau typen. Links staan de redenen, rechts de lijsten.</p>
+    <ol class="steps">
+      <li>Controleer of het nummer en de naam bovenaan gelijk zijn aan het proces-verbaal.</li>
+      <li>Vul links per reden het aantal in en daaronder het totaal aantal ongeldige stembiljetten. Een leeg vakje telt als 0.</li>
+      <li>Vul rechts per lijst in hoe vaak alleen de partij is ingekleurd en, als dat aanstaat, hoe vaak een te hoog kandidaatnummer.</li>
+      <li>Vul het totaal aantal stemmen in: bij alle lijsten, of alleen bij de gelote lijsten (daar staat <em>tellen</em> achter).</li>
+      <li>Is er een <em>andere verklaring</em>? Schrijf de toelichting in het vak onderaan.</li>
+      <li>Kijk of bij <b>Controle</b> <em>akkoord</em> staat en zet je <b>paraaf</b>. Daarmee is het stembureau klaar.</li>
+    </ol>
+    <p>Na de paraaf weigert Excel nieuwe getallen in de vakjes. Moet je iets verbeteren, haal dan eerst de paraaf weg. De totalen van gelote lijsten kun je ook na de paraaf nog invullen.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Melding bij Controle</th><th>Wat doe je?</th></tr></thead>
+      <tbody>
+        <tr><td>redenen samen 4, totaal 5</td><td>De redenen tellen niet op tot het totaal. Kijk of je een getal hebt gemist of verkeerd overgenomen.</td></tr>
+        <tr><td>alleen partij + te hoog &gt; totaal lijst</td><td>Bij een lijst zijn die aantallen samen hoger dan alle stemmen op die lijst. Dat kan niet.</td></tr>
+        <tr><td>totaal gelote lijst ontbreekt</td><td>Vul bij de lijsten met <em>tellen</em> het totaal in. Geen stemmen? Vul 0 in.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="os-stand">6. Wat is al gedaan?</h3>
+    <p>Op het Overzicht staat naast elk stembureau de <b>Stand</b>, met bovenaan de aantallen. Filter op die kolom om alleen te zien wat nog moet.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Stand</th><th>Betekenis</th></tr></thead>
+      <tbody>
+        <tr><td>nog invoeren</td><td>Er is nog niets ingevuld.</td></tr>
+        <tr><td>bezig</td><td>Er is iets ingevuld, maar er staat nog geen paraaf.</td></tr>
+        <tr><td>wacht op 2e invoer</td><td>Eén van de twee invoerders is klaar (alleen bij twee keer invoeren).</td></tr>
+        <tr><td>ingevoerd</td><td>Klaar en alle controles zijn goed.</td></tr>
+        <tr><td>nalopen</td><td>Klaar, maar er klopt iets niet. Rechts in de rij zie je wat.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="os-twee">7. Twee keer invoeren</h3>
+    <p>Elk stembureau heeft dan ook een blauw tabblad voor de tweede invoer, bijvoorbeeld <code>101 (2)</code>. Op het Overzicht openen Invoerder 1 tot en met 3 de eerste invoer en 4 tot en met 6 de tweede. Zijn beide klaar, dan laat het tabblad <b>Verschillen</b> zien wat niet gelijk is, bijvoorbeeld <em>3 / 5</em>. Pak het proces-verbaal erbij en verbeter de foute invoer. Staat bij beide dezelfde paraaf, dan krijg je daar een melding van.</p>
+
+    <h3 id="os-loting">8. Controleprotocol en loting</h3>
+    <p>De totalen per lijst gebruik je voor het controleprotocol van het gemeentelijk stembureau. Bij 3 gelote lijsten hoeft het bestand niet te wachten op de loting:</p>
+    <ol class="steps">
+      <li>Vul na de loting op het tabblad <b>Controleprotocol</b> de drie lijstnummers in. Een onbekend of dubbel nummer wordt geweigerd.</li>
+      <li>Op alle formulieren gaan alleen die drie lijsten open voor het totaal. Bij de andere lijsten is het vakje grijs.</li>
+      <li>Stembureaus die al klaar waren, krijgen de stand <em>nalopen</em>, tot ook die drie totalen zijn ingevuld.</li>
+    </ol>
+    <p>Zijn alle stembureaus ingevoerd, dan vergelijkt het tabblad de optelling met het gemeentetotaal van Abacus. Dat totaal komt uit de 510b, of je neemt het over uit rubriek 2.3 van het proces-verbaal. Eerder vergelijken kan niet, zoals het protocol voorschrijft.</p>
+    <p>Wil je ook het verslag maken of de loting digitaal vastleggen? Gebruik dan de app <a href="#controleprotocol">Controleprotocol</a>. De twee apps wisselen geen gegevens uit.</p>
+
+    <h3 id="os-abacus">9. Vergelijken met Abacus</h3>
+    <ol class="steps">
+      <li>Open in de app het tabblad <span class="ui">Vergelijken met Abacus</span>.</li>
+      <li>Kies het ingevulde Excel-bestand en de <code>510b</code> uit Abacus.</li>
+      <li>Rechts zie je welke stembureaus je moet nalopen en waarom, welke nog open staan en de uitkomst van het controleprotocol. Met <span class="ui">Bevindingen downloaden (.csv)</span> krijg je de lijst als bestand.</li>
+    </ol>
+    <p>De app vergelijkt het totaal aantal ongeldige stemmen en de stemmen per lijst. Ook meldt hij het als ‘alleen partij’ en ‘te hoog kandidaatnummer’ samen hoger zijn dan het aantal stemmen op kandidaat 1.</p>
+    <p>Wil je de vergelijking in het gedeelde bestand zelf zien? Klik op <span class="ui">Telling kopiëren</span>, ga in Excel naar het tabblad <b>Abacus</b>, klik op cel A3 en plak alleen de waarden (<span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">V</span>). Doe dat opnieuw als de telling in Abacus verandert.</p>
+
+    <h3 id="os-tabbladen">10. Alle tabbladen</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Tabblad</th><th>Waarvoor</th></tr></thead>
+      <tbody>
+        <tr><td>Overzicht</td><td>Stembureau zoeken en zien wat nog moet.</td></tr>
+        <tr><td>Controleprotocol</td><td>Loting invullen en de optelling per lijst controleren.</td></tr>
+        <tr><td>Verzameld</td><td>Alle stembureaus naast elkaar. Alleen lezen.</td></tr>
+        <tr><td>Verklaringen</td><td>De toelichtingen bij ‘andere verklaring’. Alleen lezen.</td></tr>
+        <tr><td>Totalen</td><td>Totaal per reden en per lijst voor de hele gemeente.</td></tr>
+        <tr><td>Verschillen</td><td>Verschillen tussen de eerste en tweede invoer.</td></tr>
+        <tr><td>Vergelijking Abacus</td><td>Verschillen met de 510b per stembureau.</td></tr>
+        <tr><td>Abacus</td><td>Hier plak je de telling uit de 510b.</td></tr>
+        <tr><td>Export</td><td>Eén rij per stembureau, om verder te verwerken.</td></tr>
+        <tr><td>101, 102, …</td><td>Het invoerformulier van elk stembureau.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="os-faq">11. Vragen en problemen</h3>
+    <details><summary>Excel zegt ‘Niet aangepast’ als ik een getal typ.</summary><p>Er staat al een paraaf, het is geen heel getal, of de lijst is niet geloot. Haal de paraaf weg als je iets moet verbeteren.</p></details>
+    <details><summary>Ik zie geen aantallen en kan niets invullen.</summary><p>Excel opent gedownloade bestanden vaak in de beveiligde weergave. Klik bovenaan op <b>Bewerken inschakelen</b>.</p></details>
+    <details><summary>Er staat ‘Onbekend stembureau’.</summary><p>Het nummer staat niet in de 110b waarmee het bestand is gemaakt. Controleer het nummer.</p></details>
+    <details><summary>De app zegt dat het bestand met een vorige versie is gemaakt.</summary><p>Maak een nieuw invoerbestand met de huidige versie van de app. Een ouder bestand kan de app niet teruglezen.</p></details>
+    <details><summary>Het formulier past niet op mijn scherm.</summary><p>Zet de zoom van Excel rechtsonder op 90% of 80%.</p></details>
+    <details><summary>De knop om te downloaden doet niets.</summary><p>De app heeft internet nodig om de Excel-bibliotheek te laden. Laad de pagina opnieuw.</p></details>
+
+    <h3 id="os-beperkt">12. Bekende beperkingen</h3>
+    <ul>
+      <li>De formules zijn doorgerekend in LibreOffice. Probeer het bestand eerst uit in je eigen Excel, met meerdere mensen tegelijk.</li>
+      <li>Wissen met <span class="kbd">Delete</span> en plakken houdt Excel niet tegen, ook niet na de paraaf.</li>
+      <li>De teksten van de redenen zijn ingekort. Het vastgestelde model gaat altijd voor.</li>
+      <li>De loting van drie lijsten volgt het protocol van de raadsverkiezingen van 2026. Controleer het protocol van jouw verkiezing.</li>
+      <li>Bij meer dan 300 invoertabbladen kan Excel traag worden. De app waarschuwt daarvoor.</li>
+    </ul>
+  </article>
+</div>
+</section>
+
 <!-- ============================ UITSLAGEN-GENERATOR ============================ -->
 <section data-pane="uitslagen-generator" class="wrap" hidden>
 <div class="doc">
@@ -1599,8 +1761,8 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
 
 <script>
 "use strict";
-const views = ["overzicht", "verkiezingsdefinitie-maker", "stembureaus-maker", "kandidatenlijsten-maker", "pv-generator", "controleprotocol", "uitslagen-generator", "zetelverdeling-controle", "data-analyse", "eml-validator"];
-const prefix = { vd: "verkiezingsdefinitie-maker", sb: "stembureaus-maker", kl: "kandidatenlijsten-maker", pv: "pv-generator", cp: "controleprotocol", ug: "uitslagen-generator", zv: "zetelverdeling-controle", ha: "data-analyse", ev: "eml-validator" };
+const views = ["overzicht", "verkiezingsdefinitie-maker", "stembureaus-maker", "kandidatenlijsten-maker", "pv-generator", "controleprotocol", "uitslagen-generator", "zetelverdeling-controle", "data-analyse", "eml-validator", "ongeldige-stemmen"];
+const prefix = { vd: "verkiezingsdefinitie-maker", sb: "stembureaus-maker", kl: "kandidatenlijsten-maker", pv: "pv-generator", cp: "controleprotocol", ug: "uitslagen-generator", zv: "zetelverdeling-controle", ha: "data-analyse", ev: "eml-validator", os: "ongeldige-stemmen" };
 let current = null;
 function show(hash) {
   let h = (hash || "").replace(/^#/, "");
