@@ -39,7 +39,7 @@ De afzender-ID's komen uit `backend/src/eml/committees.rs`: `CSB`, `HSB<n>` en d
 **Rekenregels voor de 520:**
 - Zetels uit 110a `kr:NumberOfSeats`, of uit het veld in de app.
 - Zetelverdeling met de wetskern `ZVW.verdeel` uit de app Controle zetelverdeling (Kieswet P 5–P 10). Kiesdelerdrempel bij TK en EP.
-- Voorkeurdrempel uit 110a `kr:PreferenceThreshold`. Anders 50% bij GR met minder dan 19 zetels en 25% in alle andere gevallen. Zo doet Abacus het ook (`get_eml_preference_threshold`).
+- Voorkeurdrempel uit 110a `kr:PreferenceThreshold`. Anders 50% bij minder dan 19 zetels en 25% in alle andere gevallen (sinds 27-12-2026 voor elk soort orgaan, zoals Abacus met `LARGE_COUNCIL_THRESHOLD`). Zo doet Abacus het ook (`get_eml_preference_threshold`).
 - P 15: kandidaten met meer stemmen dan de drempel (strikt groter, zoals in Abacus) worden gekozen in volgorde van stemmen; bij gelijke stemmen telt de lijstvolgorde. Zijn er meer van zulke kandidaten dan zetels, dan beslist het lot.
 - P 17: de overige zetels gaan in lijstvolgorde.
 - Lotingen (restzetel, P 9, kandidaten) trekt de app met de seed. Ze worden gemeld in de controlelijst.
@@ -53,7 +53,9 @@ De afzender-ID's komen uit `backend/src/eml/committees.rs`: `CSB`, `HSB<n>` en d
 - **Getoetst (27-12-2026):** met de echte 110a en 230b's van TK2025 (lijstengroep ChristenUnie, 17 lijsten), PS2023 Noord-Brabant (zes lijstengroepen), alle 21 waterschappen 2023 en GR2026 Hilversum uitslagen gemaakt en die in Zetelwacht ingelezen: bij alle 24 verkiezingen rekent Zetelwacht dezelfde zetels en gekozenen. De 510b/c/d en 520 zijn geldig tegen het XSD.
 - Genereren voor TK2025 (346 gemeenten, 1.038 stembureaus) duurt in de browser ongeveer 4 seconden en geeft samen ruim 370 MB aan bestanden.
 
-**Beperking:** overleden kandidaten (P 19a) worden niet ondersteund. Gelijke overschotten (P 12) of gelijke stemmen op de grens (P 15) binnen een lijstengroep worden gemeld; de app beslist dan op kieskring of lijstvolgorde in plaats van door loting.
+**Overleden kandidaten (P 19a, sinds 27-12-2026):** in het veld *Overleden kandidaten* noteer je `lijst:nummer` (bijvoorbeeld `6:1`) of een ShortCode. Zo iemand krijgt wel stemmen (die tellen mee voor de lijst), maar blijft buiten beschouwing bij de toewijzing van zetels, ook binnen een lijstengroep; de volgende kandidaat schuift door. Zo ging het bij Rijnland 2023: de overleden lijsttrekker van 50PLUS kreeg 16.408 stemmen, de zetel ging naar nummer 2. Zetelwacht meldt zo'n verschil tussen de 520 en zijn eigen berekening.
+
+**Beperking:** gelijke overschotten (P 12) of gelijke stemmen op de grens (P 15) binnen een lijstengroep worden gemeld; de app beslist dan op kieskring of lijstvolgorde in plaats van door loting.
 
 ## Ondertekening (Abacus `backend/eml_signature`, compatibel met OSV2020-U)
 **Sleutel en certificaat:**
