@@ -2,6 +2,12 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 27-12-2026: Uitslagen-generator met overleden kandidaten
+
+### Uitslagen-generator (`uitslagen-generator.html`)
+- **Overleden kandidaten (P 19a):** nieuw veld bij vraag 2. Noteer `lijst:nummer` of een ShortCode; die kandidaat krijgt wel stemmen maar geen zetel, en de volgende schuift door. Werkt ook binnen een lijstengroep. Zo ging het echt bij Rijnland 2023 (50PLUS).
+- Ontbreekt de voorkeurdrempel in de 110a, dan geldt bij minder dan 19 zetels 50% voor elk soort orgaan, niet alleen bij een gemeenteraad (zoals Abacus).
+
 ## 27-12-2026: Uitslagen-generator met lijstengroepen
 
 ### Uitslagen-generator (`uitslagen-generator.html`)

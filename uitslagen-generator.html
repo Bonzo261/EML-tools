@@ -183,8 +183,9 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       <div class="field narrow"><label for="seats">Zetels (520)</label><input type="number" id="seats" min="1" placeholder="uit 110a"></div>
       <div class="field"><label for="prefPct">Voorkeurdrempel (520)</label>
         <select id="prefPct"><option value="auto">Automatisch (110a of Kieswet)</option><option value="25">25% van de kiesdeler</option><option value="50">50% van de kiesdeler</option></select></div>
+      <div class="field"><label for="overleden">Overleden kandidaten (520)</label><input type="text" id="overleden" placeholder="bijv. 6:1, 3:12 of een ShortCode"></div>
     </div>
-    <p class="hint">Gemeenten zonder 110b krijgen het opgegeven aantal fictieve stembureaus. De indeling in kieskringen komt uit de 110a. Voor de 520 komt het aantal zetels uit de 110a (<code>kr:NumberOfSeats</code>); de voorkeurdrempel uit de 110a of anders volgens de Kieswet (50% bij een gemeenteraad met minder dan 19 zetels, anders 25%). Is er een loting nodig, dan trekt de app die met de seed en meldt dat.</p>
+    <p class="hint">Gemeenten zonder 110b krijgen het opgegeven aantal fictieve stembureaus. De indeling in kieskringen komt uit de 110a. Voor de 520 komt het aantal zetels uit de 110a (<code>kr:NumberOfSeats</code>); de voorkeurdrempel uit de 110a of anders volgens de Kieswet (50% bij minder dan 19 zetels, anders 25%, zoals Abacus). Is er een loting nodig, dan trekt de app die met de seed en meldt dat. Een overleden kandidaat (artikel P 19a) noteer je als lijst:nummer, bijvoorbeeld <code>6:1</code>, of met zijn ShortCode; hij krijgt wel stemmen, maar geen zetel. Bij een lijstengroep geldt het nummer voor de eerste lijst van de groep; gebruik dan liever de ShortCode.</p>
   </div>
 
   <div class="q">
@@ -1101,7 +1102,24 @@ function prefPctFor(o, e, seats) {
   if (o.prefPct !== "auto") return +o.prefPct;
   const v = parseInt(S.d110a?.prefThreshold, 10);
   if (v > 0) return v;
-  return e.category === "GR" && seats < 19 ? 50 : 25;
+  return seats < 19 ? 50 : 25;   // P 15; zo rekent Abacus ook (LARGE_COUNCIL_THRESHOLD)
+}
+/* Overleden kandidaten (P 19a): "lijst:nummer" of ShortCode, gescheiden door komma's of spaties. Geeft een Set met
+   persoon-sleutels (pkey) en meldingen bij wat niet te vinden is. */
+function overledenSet(tekst, an) {
+  const uit = new Set(), notes = [];
+  for (const t of String(tekst || "").split(/[\s,;]+/).filter(Boolean)) {
+    const m = t.match(/^(\d+)[:.\/-](\d+)$/);
+    let gevonden = null;
+    if (m) {
+      const x = an.per.get(m[1]), k = x?.lijsten[0]?.kandidaten.find(k => k.id === m[2] || k.positie === +m[2]);
+      gevonden = k?.persoon;
+    } else {
+      gevonden = [...an.codes].find(([, code]) => code.toLowerCase() === t.toLowerCase())?.[0];
+    }
+    if (gevonden) uit.add(gevonden); else notes.push(["warn", `Overleden kandidaat "${t}" niet gevonden (gebruik lijst:nummer of een ShortCode).`]);
+  }
+  return { set: uit, notes };
 }
 function groepResultaat(model, grp, n, st, l, above, an, notes) {
   const kkNr = id => { const r = String(id).toUpperCase(); if (/^[IVXLC]+$/.test(r)) { const W = { I: 1, V: 5, X: 10, L: 50, C: 100 }; let t = 0, v = 0; for (const ch of [...r].reverse()) { const w = W[ch]; t += w < v ? -w : w; v = Math.max(v, w); } return t; } return parseInt(id, 10) || 0; };
@@ -1109,7 +1127,8 @@ function groepResultaat(model, grp, n, st, l, above, an, notes) {
     const hs = model.hsbs.filter(h => L.contests.includes(h.gemeenten[0]?.contest?.id));
     const stem = hs.reduce((a, h) => a + (h.total.aff.get(grp.id)?.total || 0), 0);
     return { sleutel: i, kieskring: Math.min(...L.contests.map(kkNr)), kieskringen: L.contests.join(", "), stemcijfer: stem,
-      kandidaten: L.kandidaten.map(k => ({ ...k, stemmen: hs.reduce((a, h) => a + (h.total.aff.get(grp.id)?.cands.get(k.id) || 0), 0) })) };
+      kandidaten: L.kandidaten.filter(k => !an.overleden?.has(k.persoon))
+        .map(k => ({ ...k, stemmen: hs.reduce((a, h) => a + (h.total.aff.get(grp.id)?.cands.get(k.id) || 0), 0) })) };
   });
   const r = verdeelGroep(n, lijsten, above, `lijst ${grp.id}`);
   r.notes.forEach(x => notes.push(x));
@@ -1131,9 +1150,16 @@ function computeResult(model, o) {
   const info = new Map();
   for (const ct of contests) for (const a of ct.affiliations) for (const c of a.candidates) { const k = a.id + "|" + c.id; if (!info.has(k)) info.set(k, c); }
   const an = model.analyse || analyseLijsten(contests);
-  const uniek = id => new Set(an.per.get(id)?.lijsten.flatMap(l => l.kandidaten.map(k => k.persoon))).size;
+  const ov = overledenSet(o.overleden, an);
+  an.overleden = ov.set; ov.notes.forEach(x => notes.push(x));
+  const persoonVan = (nr, cid) => an.per.get(nr)?.lijsten[0]?.kandidaten.find(k => k.id === cid)?.persoon;
+  const uniek = id => new Set(an.per.get(id)?.lijsten.flatMap(l => l.kandidaten.map(k => k.persoon)).filter(p => !an.overleden.has(p))).size;
   const lists = order.map(a => ({ nr: a.id, name: a.name, votes: model.total.aff.get(a.id)?.total || 0,
-    cands: an.per.get(a.id)?.groep ? uniek(a.id) : a.cands.length, candIds: a.cands }));
+    cands: an.per.get(a.id)?.groep ? uniek(a.id) : a.cands.filter(id => !an.overleden.has(persoonVan(a.id, id))).length, candIds: a.cands }));
+  for (const p of an.overleden) {
+    const code = an.codes.get(p), x = [...an.per.values()].find(x => x.lijsten.some(l => l.kandidaten.some(k => k.persoon === p)));
+    notes.push(["info", `Overleden (P 19a): ${code} van lijst ${x?.id} blijft buiten beschouwing bij de toewijzing van zetels; zijn stemmen tellen wel mee voor de lijst.`]);
+  }
   const rng = mkRng(o.seed, "loting");
   const lots = [], lotLog = [];
   let R;
@@ -1156,7 +1182,7 @@ function computeResult(model, o) {
     const grp = an.per.get(l.nr);
     if (grp?.groep) { per.push(groepResultaat(model, grp, n, st, l, above, an, notes)); continue; }
     const votes = model.total.aff.get(l.nr)?.cands || new Map();
-    const cands = l.candIds.map((id, pos) => ({ id, pos, votes: votes.get(id) || 0 }));
+    const cands = l.candIds.map((id, pos) => ({ id, pos, votes: votes.get(id) || 0 })).filter(c => !an.overleden.has(persoonVan(l.nr, c.id)));
     let pref = cands.filter(c => above(c.votes)).sort((a, b) => b.votes - a.votes || a.pos - b.pos);
     if (pref.length > n) {
       // P 15 lid 2: meer kandidaten boven de drempel dan zetels → op volgorde van stemmen; bij gelijke stemmen het lot
@@ -1369,7 +1395,7 @@ function readOpts() {
     gemMode: v("gemMode"), fakeSb: Math.max(1, Math.floor(n("fakeSb"))), spread: n("spread"), method: v("method"),
     lGSB: $("lGSB").checked, lHSB: $("lHSB").checked, lCSB: $("lCSB").checked, lRes: $("lRes").checked, ignore: $("ignoreRules").checked, fmtCsbGem: v("fmtCsbGem"), seats: Math.floor(parseFloat($("seats").value) || 0), prefPct: v("prefPct"), sign: $("sign").checked,
     uidGsb: v("uidGsb"), uidHsb: v("uidHsb"), uidCsb: v("uidCsb"),
-    fmtSb: v("fmtSb"), fmtGem: v("fmtGem"), fmtHsb: v("fmtHsb"), fmtAuthHsb: v("fmtAuthHsb"), fmtAuthCsb: v("fmtAuthCsb"), fmtCsbContest: v("fmtCsbContest") };
+    fmtSb: v("fmtSb"), fmtGem: v("fmtGem"), fmtHsb: v("fmtHsb"), fmtAuthHsb: v("fmtAuthHsb"), fmtAuthCsb: v("fmtAuthCsb"), fmtCsbContest: v("fmtCsbContest"), overleden: v("overleden") };
 }
 async function runGenerate() {
   const o0 = readOpts(), btn = $("genBtn");
