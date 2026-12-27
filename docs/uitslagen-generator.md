@@ -44,7 +44,16 @@ De afzender-ID's komen uit `backend/src/eml/committees.rs`: `CSB`, `HSB<n>` en d
 - P 17: de overige zetels gaan in lijstvolgorde.
 - Lotingen (restzetel, P 9, kandidaten) trekt de app met de seed. Ze worden gemeld in de controlelijst.
 
-**Beperking:** bij meerdere kieskringen (TK, PS met meer kieskringen) worden kandidaten per lijst samengenomen op kandidaatnummer en de volgorde van de eerste kieskring. P 17–P 19 per kieskring wordt niet nagebootst. Overleden kandidaten worden niet ondersteund.
+**Stellen en lijstengroepen (sinds 27-12-2026):**
+- Dezelfde persoon wordt herkend aan de ShortCode uit de 230b, of anders aan voorletters, tussenvoegsel en achternaam. Zonder ShortCode maakt de app er een zoals OSV2020: de achternaam zonder tussenvoegsel en leestekens, ingekort tot 14 tekens min de voorletters, plus de voorletters zonder punten (bijvoorbeeld `GooijerMedemJK`); bij een dubbele een cijfer erachter. Getest: alle 1.166 ShortCodes van TK2025 en de 759 van PS2023 Noord-Brabant zijn gelijk aan die van de Kiesraad.
+- Heeft een partij in alle kieskringen dezelfde lijst, dan is het een stel: stemmen per kandidaatnummer opgeteld, zoals voorheen.
+- Heeft ze per kieskring verschillende lijsten, dan is het een **lijstengroep**. De zetels van de groep worden verdeeld volgens P 12 (groepskiesdeler, restzetels naar de grootste overschotten), P 13, P 15 en P 16 (voorkeurstemmen op de gezamenlijke lijsten), P 17 (lijstvolgorde) en P 18 (wie op meer lijsten gekozen zou zijn, telt op de lijst met de meeste stemmen). Dezelfde regels als in Zetelwacht, waar ze zijn vergeleken met het proces-verbaal P 22 van PS2023 Noord-Brabant en TK2025.
+- **510d:** de kandidaten van een lijstengroep staan in het totaal per persoon, met alleen de ShortCode (zoals OSV2020 en de Kiesraad het doen); per hoofdstembureau met nummer en ShortCode. Andere lijsten per kandidaatnummer.
+- **520:** de gekozenen van een groep in de volgorde van verkiezing: eerst met voorkeurstemmen (op aantal stemmen), dan op lijstvolgorde (op nummer, dan kieskring), elk met ShortCode.
+- **Getoetst (27-12-2026):** met de echte 110a en 230b's van TK2025 (lijstengroep ChristenUnie, 17 lijsten), PS2023 Noord-Brabant (zes lijstengroepen), alle 21 waterschappen 2023 en GR2026 Hilversum uitslagen gemaakt en die in Zetelwacht ingelezen: bij alle 24 verkiezingen rekent Zetelwacht dezelfde zetels en gekozenen. De 510b/c/d en 520 zijn geldig tegen het XSD.
+- Genereren voor TK2025 (346 gemeenten, 1.038 stembureaus) duurt in de browser ongeveer 4 seconden en geeft samen ruim 370 MB aan bestanden.
+
+**Beperking:** overleden kandidaten (P 19a) worden niet ondersteund. Gelijke overschotten (P 12) of gelijke stemmen op de grens (P 15) binnen een lijstengroep worden gemeld; de app beslist dan op kieskring of lijstvolgorde in plaats van door loting.
 
 ## Ondertekening (Abacus `backend/eml_signature`, compatibel met OSV2020-U)
 **Sleutel en certificaat:**
