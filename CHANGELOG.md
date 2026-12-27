@@ -2,6 +2,13 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 27-12-2026: Uitslagen-generator met lijstengroepen
+
+### Uitslagen-generator (`uitslagen-generator.html`)
+- **Lijstengroepen:** levert een partij per kieskring een andere lijst in, dan verdeelt de generator de zetels binnen de groep volgens de Kieswet (P 12, P 13, P 15 – P 18). Voorheen telde hij de stemmen per kandidaatnummer op, ook als op hetzelfde nummer in verschillende kieskringen een andere persoon stond.
+- **Totaaltelling (510d):** de kandidaten van een lijstengroep staan per persoon, met hun ShortCode, zoals in de bestanden van de Kiesraad. Zonder ShortCode in de 230b maakt de generator er een zoals OSV2020; bij TK2025 en PS2023 Noord-Brabant zijn ze allemaal gelijk aan die van de Kiesraad.
+- **Getoetst:** uitslagen gemaakt bij de echte verkiezingsdefinities en kandidatenlijsten van TK2025, PS2023 Noord-Brabant, de 21 waterschappen van 2023 en GR2026 Hilversum, en ingelezen in Zetelwacht: overal dezelfde zetels en gekozenen. Alle bestanden zijn geldig tegen het XSD.
+
 ## 23-12-2026: Invoer ongeldige stemmen
 
 ### Nieuwe app: Invoer ongeldige stemmen (`ongeldige-stemmen.html`)

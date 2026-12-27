@@ -347,6 +347,7 @@ function parse230b(doc) {
         candidates: kids(a, "Candidate").map(c => {
           const x = one(c, "CandidateIdentifier"), pn = one(c, "PersonName"), qa = one(c, "QualifyingAddress");
           return { id: x ? x.getAttribute("Id") : "", shortCode: x ? x.getAttribute("ShortCode") || "" : "", name: personName(c),
+            ini: txt(c, "NameLine"), prefix: txt(c, "NamePrefix"), last: txt(c, "LastName"), first: txt(c, "FirstName"),
             nameXml: pn ? reser(pn) : "", addrXml: qa ? [...qa.children].map(reser).join("") : "", gender: txt(c, "Gender") };
         }),
       };
@@ -610,13 +611,17 @@ function generate(model, o) {
 
 /* ============================== EML 510 ============================== */
 const fmt = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
-function votesXml(c, affOrder, p, local) {
+function votesXml(c, affOrder, p, local, codeOf) {
   const L = [];
   for (const a of affOrder) {
     const x = c.aff.get(a.id); if (!x) continue;
     L.push(`${p}<Selection>`, `${p}  <AffiliationIdentifier Id="${esc(a.id)}">`, `${p}    <RegisteredName>${esc(x.name || a.name)}</RegisteredName>`, `${p}  </AffiliationIdentifier>`, `${p}  <ValidVotes>${x.total}</ValidVotes>`, `${p}</Selection>`);
-    for (const cid of a.cands) if (x.cands.has(cid))
-      L.push(`${p}<Selection>`, `${p}  <Candidate>`, `${p}    <CandidateIdentifier Id="${esc(cid)}"/>`, `${p}  </Candidate>`, `${p}  <ValidVotes>${x.cands.get(cid)}</ValidVotes>`, `${p}</Selection>`);
+    for (const cid of a.cands) if (x.cands.has(cid)) {
+      // "code:<ShortCode>" = kandidaat van een lijstengroep in het totaal: per persoon, alleen met ShortCode (zoals OSV2020 / de Kiesraad)
+      const sc = String(cid).startsWith("code:") ? null : codeOf?.(a.id, cid);
+      const ident = String(cid).startsWith("code:") ? `ShortCode="${esc(String(cid).slice(5))}"` : `Id="${esc(cid)}"${sc ? ` ShortCode="${esc(sc)}"` : ""}`;
+      L.push(`${p}<Selection>`, `${p}  <Candidate>`, `${p}    <CandidateIdentifier ${ident}/>`, `${p}  </Candidate>`, `${p}  <ValidVotes>${x.cands.get(cid)}</ValidVotes>`, `${p}</Selection>`);
+    }
   }
   L.push(`${p}<Cast>${c.kg}</Cast>`, `${p}<TotalCounted>${c.counted}</TotalCounted>`,
     `${p}<RejectedVotes ReasonCode="ongeldig">${c.ongeldig}</RejectedVotes>`, `${p}<RejectedVotes ReasonCode="blanco">${c.blanco}</RejectedVotes>`,
@@ -627,6 +632,70 @@ function votesXml(c, affOrder, p, local) {
     `${p}<UncountedVotes ReasonCode="meer getelde stembiljetten">${c.more}</UncountedVotes>`,
     `${p}<UncountedVotes ReasonCode="minder getelde stembiljetten">${c.fewer}</UncountedVotes>`);
   return L.join("\n");
+}
+/* ============================== personen, stellen en lijstengroepen ============================== */
+/* Een partij kan in de kieskringen dezelfde lijst inleveren (stel gelijkluidende lijsten) of verschillende lijsten
+   (lijstengroep, Kieswet H 11). Dezelfde persoon herkennen we aan de ShortCode uit de 230b, of anders aan
+   voorletters, tussenvoegsel en achternaam. Zonder ShortCode maakt de app er een zoals OSV2020: achternaam zonder
+   leestekens (hoogstens 12 tekens) + voorletters zonder punten, samen hoogstens 14 tekens (bij een dubbele een cijfer erachter), bijvoorbeeld "GooijerMedemJK". */
+function pkey(c) { return c.shortCode ? "sc:" + c.shortCode : ["n", c.ini, c.prefix, c.last || c.name].join("|").toLowerCase(); }
+function maakCode(c) {
+  // zoals OSV2020: achternaam (zonder tussenvoegsel en leestekens) ingekort tot 14 tekens min de voorletters; samen hoogstens 14
+  const ini = String(c.ini || "").replace(/[^\p{L}]/gu, "").slice(0, 13);
+  return [...String(c.last || c.name || "X").normalize("NFC").replace(/[^\p{L}]/gu, "")].slice(0, 14 - ini.length).join("") + ini;
+}
+function analyseLijsten(contests) {
+  const codes = new Map(), gebruikt = new Set(), per = new Map();
+  for (const ct of contests) for (const a of ct.affiliations) for (const c of a.candidates) {
+    const k = pkey(c);
+    if (codes.has(k)) continue;
+    let code = c.shortCode || maakCode(c), i = 2;
+    if (!c.shortCode) { i = 1; while (gebruikt.has(code)) code = maakCode(c) + i++; }   // OSV: "SchuurmansEETM1"
+    gebruikt.add(code); codes.set(k, code);
+  }
+  for (const ct of contests) for (const a of ct.affiliations) {
+    if (!per.has(a.id)) per.set(a.id, { id: a.id, name: a.name, lijsten: [] });
+    const x = per.get(a.id), volg = a.candidates.map(pkey).join("\n");
+    let l = x.lijsten.find(l => l.volg === volg);
+    if (!l) { l = { volg, contests: [], kandidaten: a.candidates.map((c, i) => ({ id: c.id, positie: i + 1, persoon: pkey(c), c })) }; x.lijsten.push(l); }
+    l.contests.push(ct.id);
+  }
+  for (const x of per.values()) x.groep = x.lijsten.length > 1;
+  const codeOf = (affId, cid, contestId) => {
+    const x = per.get(affId); if (!x) return "";
+    const l = (contestId && x.lijsten.find(l => l.contests.includes(contestId))) || x.lijsten[0];
+    const k = l?.kandidaten.find(k => k.id === cid);
+    return k ? codes.get(k.persoon) : "";
+  };
+  return { per, codes, codeOf, groepen: [...per.values()].filter(x => x.groep) };
+}
+/* Totaal van het centraal stembureau: bij een lijstengroep tellen de stemmen per persoon over de lijsten van de groep
+   (P 15), met alleen de ShortCode; andere lijsten per kandidaatnummer, zoals altijd. */
+function csbTotaal(model, an) {
+  const t = emptyCounts();
+  addCounts(t, model.total);
+  for (const x of an.groepen) {
+    const a = t.aff.get(x.id); if (!a) continue;
+    a.cands = new Map();
+    for (const h of model.hsbs) {
+      const ct = h.gemeenten[0]?.contest, src = h.total.aff.get(x.id);
+      if (!ct || !src) continue;
+      for (const [cid, v] of src.cands) {
+        const code = an.codeOf(x.id, cid, ct.id);
+        if (code) a.cands.set("code:" + code, (a.cands.get("code:" + code) || 0) + v);
+      }
+    }
+  }
+  return t;
+}
+function affOrderCsb(contests, an) {
+  return affOrderFrom(contests).map(o => {
+    const x = an.per.get(o.id);
+    if (!x?.groep) return o;
+    const cands = [];
+    for (const l of x.lijsten) for (const k of l.kandidaten) { const c = "code:" + an.codes.get(k.persoon); if (!cands.includes(c)) cands.push(c); }
+    return { ...o, cands };
+  });
 }
 function affOrderFrom(contests) {
   const order = [];
@@ -645,13 +714,13 @@ function electionIdXml(e) {
   eid.push(`      </ElectionIdentifier>`);
   return eid;
 }
-function emlDoc({ id, auth, e, contestId, total, units, affOrder, now, method, withRuDetails }) {
+function emlDoc({ id, auth, e, contestId, total, units, affOrder, now, method, withRuDetails, codeOf }) {
   const local = LOCAL.includes(e.category);
   const ru = units.map(u => [
     `          <ReportingUnitVotes>`,
     `            <ReportingUnitIdentifier Id="${esc(u.id)}">${esc(u.name)}</ReportingUnitIdentifier>`,
     withRuDetails ? `            <kr:ReportingUnitType>${esc(u.ruType || "FixedLocation")}</kr:ReportingUnitType>` : null,
-    votesXml(u.counts, affOrder, "            ", local),
+    votesXml(u.counts, u.affOrder || affOrder, "            ", local, u.codeOf || codeOf),
     withRuDetails ? [`            <kr:ReportingUnitInvestigations>`,
       `              <kr:Investigation ReasonCode="toegelaten kiezers opnieuw vastgesteld">false</kr:Investigation>`,
       `              <kr:Investigation ReasonCode="onderzocht vanwege andere reden">false</kr:Investigation>`,
@@ -679,7 +748,7 @@ ${eid.join("\n")}
         <Contest>
           <ContestIdentifier Id="${esc(contestId)}"/>
           <TotalVotes>
-${votesXml(total, affOrder, "            ", local)}
+${votesXml(total, affOrder, "            ", local, codeOf)}
           </TotalVotes>
 ${ru}
         </Contest>
@@ -695,6 +764,9 @@ function buildOutputs(model, o) {
   const e = model.election || { id: "ONBEKEND", name: "Onbekende verkiezing", category: "" };
   const now = new Date().toISOString().replace("Z", "").slice(0, 23);
   const out = [];
+  const alleCts = [...new Set(model.gemeenten.map(g => g.contest))];
+  const an = analyseLijsten(alleCts), meer = alleCts.length > 1;
+  model.analyse = an;
   if (o.lGSB) for (const g of model.gemeenten) {
     const units = g.stations.map(sb => ({ id: fmt(o.fmtSb, { gemeente: g.code, nr: sb.nr, hsb: g.hsb }), name: sb.name, counts: sb.counts, ruType: sb.ruType }));
     const own = !o.useHsb && model.gemeenten.length === 1 && ["GR", "BC", "GC", "KC"].includes(o.st.cat);
@@ -706,15 +778,21 @@ function buildOutputs(model, o) {
     const cts = [...new Set(h.gemeenten.map(g => g.contest))];
     out.push({ level: "HSB", eml: "510c", signer: signerFor("HSB", h, o, e), file: `Telling_${safe(e.id)}_kieskring_${safe(h.name)}.eml.xml`, total: h.total,
       xml: emlDoc({ id: "510c", auth: { id: fmt(o.fmtAuthHsb, { hsb: h.nr }), name: h.name }, e, contestId: cts.length === 1 ? cts[0].id : o.fmtCsbContest, total: h.total, units, affOrder: affOrderFrom(cts), now, method: o.method }) });
+    // (de 510c blijft per kandidaatnummer, zoals de echte bestanden van de hoofdstembureaus)
   }
   if (o.lCSB) {
-    const units = o.csbUnits === "hsb" ? model.hsbs.map(h => ({ id: fmt(o.fmtHsb, { hsb: h.nr }), name: h.name, counts: h.total }))
+    const units = o.csbUnits === "hsb" ? model.hsbs.map(h => {
+      const ct = h.gemeenten[0]?.contest;
+      return { id: fmt(o.fmtHsb, { hsb: h.nr }), name: h.name, counts: h.total, affOrder: ct ? affOrderFrom([ct]) : null,
+        codeOf: meer && ct ? (aid, cid) => an.codeOf(aid, cid, ct.id) : null };
+    })
       : o.csbUnits === "gemeente" ? model.gemeenten.map(g => ({ id: fmt(o.fmtCsbGem, { gemeente: g.code, hsb: g.hsb }), name: g.name, counts: g.total })) : [];
     const cts = [...new Set(model.gemeenten.map(g => g.contest))];
     const dom = e.domain?.name ? safe(e.domain.name) : "";
     const suffix = !o.useHsb && dom ? (o.st.cat === "PS" ? `_provincie_${dom}` : o.st.cat === "AB" ? `_waterschap_${dom}` : "") : "";
     out.push({ level: "CSB", eml: "510d", signer: signerFor("CSB", null, o, e), file: `Totaaltelling_${safe(e.id)}${suffix}.eml.xml`, total: model.total,
-      xml: emlDoc({ id: "510d", auth: { id: o.fmtAuthCsb, name: e.domain?.name || "Centraal stembureau" }, e, contestId: cts.length === 1 ? cts[0].id : o.fmtCsbContest, total: model.total, units, affOrder: affOrderFrom(cts), now, method: o.method }) });
+      xml: emlDoc({ id: "510d", auth: { id: o.fmtAuthCsb, name: e.domain?.name || "Centraal stembureau" }, e, contestId: cts.length === 1 ? cts[0].id : o.fmtCsbContest,
+        total: an.groepen.length ? csbTotaal(model, an) : model.total, units, affOrder: an.groepen.length ? affOrderCsb(cts, an) : affOrderFrom(cts), now, method: o.method }) });
   }
   S.resultNotes = [];
   if (o.lRes) {
@@ -942,11 +1020,106 @@ const ZVW = (() => {
 /* ============================== 520: zetelverdeling en gekozen kandidaten ============================== */
 /* Voorkeurdrempel (Kieswet P 15): 50% van de kiesdeler bij een gemeenteraad met minder dan 19 zetels,
    anders 25%; een waarde in de 110a (kr:PreferenceThreshold) gaat voor. */
+/* Verdeling binnen een lijstengroep: Kieswet P 12, P 13 en P 15 – P 18. Dezelfde regels als in Zetelwacht, waar ze
+   zijn vergeleken met het proces-verbaal P 22 van PS2023 Noord-Brabant en TK2025. lijsten: [{sleutel, kieskring,
+   stemcijfer, kandidaten: [{positie, persoon, stemmen, ...}]}]; boven(stemmen) = meer dan de voorkeurdrempel. */
+function verdeelGroep(G, lijsten, boven, naam) {
+  const notes = [], lab = l => `${naam}, kieskring ${l.kieskringen || l.kieskring}`;
+  lijsten = [...lijsten].sort((a, b) => a.kieskring - b.kieskring);
+  const per = new Map(lijsten.map(l => [l.sleutel, l])), som = m => [...m.values()].reduce((a, b) => a + b, 0);
+  const totaal = lijsten.reduce((a, l) => a + l.stemcijfer, 0);
+  // P 12: groepskiesdeler = totaal / G; volle zetels; restzetels naar de grootste overschotten (overschot × G als geheel getal)
+  const zetels = new Map(), volg = [], p12 = [];
+  for (const l of lijsten) {
+    const volle = totaal ? Math.floor(l.stemcijfer * G / totaal) : 0;
+    zetels.set(l.sleutel, volle); for (let i = 0; i < volle; i++) volg.push(l.sleutel);
+    p12.push({ sleutel: l.sleutel, over: l.stemcijfer * G - volle * totaal });
+  }
+  let rest = G - som(zetels);
+  const ov = [...p12].sort((a, b) => b.over - a.over || per.get(a.sleutel).kieskring - per.get(b.sleutel).kieskring);
+  if (rest > 0 && rest < ov.length && ov[rest - 1].over === ov[rest].over)
+    notes.push(["warn", `P 12: ${lab(per.get(ov[rest - 1].sleutel))} en ${lab(per.get(ov[rest].sleutel))} hebben een gelijk overschot; het lot beslist. De app gaf de restzetel aan de laagste kieskring.`]);
+  let i = 0;
+  while (rest > 0 && ov.length) { const r = ov[i % ov.length]; zetels.set(r.sleutel, zetels.get(r.sleutel) + 1); volg.push(r.sleutel); rest--; i++; }
+  // P 13: meer zetels dan kandidaten → naar een andere lijst van de groep
+  const nk = s => per.get(s).kandidaten.length;
+  for (const s of [...zetels.keys()]) while (zetels.get(s) > nk(s)) {
+    const ander = [...ov.slice(i % ov.length), ...ov].map(r => r.sleutel).find(x => x !== s && zetels.get(x) < nk(x));
+    if (ander === undefined) { notes.push(["warn", `P 13: ${lab(per.get(s))} heeft meer zetels dan kandidaten en geen andere lijst van de groep heeft nog kandidaten.`]); break; }
+    zetels.set(s, zetels.get(s) - 1); zetels.set(ander, zetels.get(ander) + 1);
+    volg.splice(volg.lastIndexOf(s), 1); volg.push(ander); i++;
+    notes.push(["info", `P 13: ${lab(per.get(s))} had meer zetels dan kandidaten; een zetel gaat naar ${lab(per.get(ander))}.`]);
+  }
+  // stemmen per persoon op de gezamenlijke lijsten
+  const T = new Map(), op = new Map();
+  for (const l of lijsten) for (const k of l.kandidaten) {
+    T.set(k.persoon, (T.get(k.persoon) || 0) + k.stemmen);
+    if (!op.has(k.persoon)) op.set(k.persoon, []); op.get(k.persoon).push([l, k]);
+  }
+  const beste = p => [...op.get(p)].sort((a, b) => b[1].stemmen - a[1].stemmen || a[0].kieskring - b[0].kieskring).map(x => x[0]);
+  const minKk = p => Math.min(...op.get(p).map(x => x[0].kieskring)), minPos = p => Math.min(...op.get(p).map(x => x[1].positie));
+  // P 15 en P 16
+  const gekozen = new Map(lijsten.map(l => [l.sleutel, []])), bezet = new Map(lijsten.map(l => [l.sleutel, 0])), vast = new Set();
+  const voorkeur = [...T.keys()].filter(p => boven(T.get(p))).sort((a, b) => T.get(b) - T.get(a) || minKk(a) - minKk(b) || minPos(a) - minPos(b));
+  if (G > 0 && G < voorkeur.length && T.get(voorkeur[G - 1]) === T.get(voorkeur[G]))
+    notes.push(["warn", `P 15 (${naam}): kandidaten hebben evenveel stemmen op de grens van de laatste zetel; het lot beslist. De app gebruikt de volgorde van de lijst.`]);
+  for (const p of voorkeur.slice(0, G)) {
+    const kl = beste(p);
+    let doel = kl.find(l => bezet.get(l.sleutel) < zetels.get(l.sleutel));
+    if (!doel) {
+      doel = kl[0];
+      const weg = [...volg].reverse().find(s => s !== doel.sleutel && bezet.get(s) < zetels.get(s));
+      if (weg === undefined) { notes.push(["warn", `P 16, tweede lid: voor een kandidaat met voorkeurstemmen op ${lab(doel)} is geen zetel van een andere lijst meer over.`]); continue; }
+      zetels.set(doel.sleutel, zetels.get(doel.sleutel) + 1); zetels.set(weg, zetels.get(weg) - 1); volg.splice(volg.lastIndexOf(weg), 1);
+      notes.push(["warn", `P 16, tweede lid: een kandidaat met voorkeurstemmen krijgt een zetel op ${lab(doel)}; daartegenover vervalt een zetel van ${lab(per.get(weg))}.`]);
+    }
+    const k = op.get(p).find(x => x[0].sleutel === doel.sleutel)[1];
+    gekozen.get(doel.sleutel).push({ k, lijst: doel, grond: "P 15" }); bezet.set(doel.sleutel, bezet.get(doel.sleutel) + 1); vast.add(p);
+  }
+  // P 17 en P 18: overige zetels in lijstvolgorde; wie op meer lijsten gekozen zou zijn, telt op de lijst met de meeste stemmen
+  const uit = new Map(lijsten.map(l => [l.sleutel, new Set()]));
+  let p17 = new Map();
+  for (let ronde = 0; ronde < 1000; ronde++) {
+    p17 = new Map();
+    for (const l of lijsten) {
+      const vrij = Math.max(zetels.get(l.sleutel) - bezet.get(l.sleutel), 0);
+      p17.set(l.sleutel, l.kandidaten.filter(k => !vast.has(k.persoon) && !uit.get(l.sleutel).has(k.persoon)).slice(0, vrij));
+    }
+    const d = new Map();
+    for (const [sl, ks] of p17) for (const k of ks) { if (!d.has(k.persoon)) d.set(k.persoon, []); d.get(k.persoon).push(sl); }
+    const dubbel = [...d].filter(([, ss]) => ss.length > 1);
+    if (!dubbel.length) break;
+    for (const [p, ss] of dubbel) { const best = beste(p).find(l => ss.includes(l.sleutel)).sleutel; for (const x of ss) if (x !== best) uit.get(x).add(p); }
+  }
+  for (const [sl, ks] of p17) {
+    for (const k of ks) gekozen.get(sl).push({ k, lijst: per.get(sl), grond: "P 17" });
+    if (zetels.get(sl) - bezet.get(sl) > ks.length) notes.push(["warn", `${lab(per.get(sl))}: niet alle zetels konden aan een kandidaat worden toegewezen.`]);
+  }
+  return { zetels, gekozen, T, notes, lijsten };
+}
 function prefPctFor(o, e, seats) {
   if (o.prefPct !== "auto") return +o.prefPct;
   const v = parseInt(S.d110a?.prefThreshold, 10);
   if (v > 0) return v;
   return e.category === "GR" && seats < 19 ? 50 : 25;
+}
+function groepResultaat(model, grp, n, st, l, above, an, notes) {
+  const kkNr = id => { const r = String(id).toUpperCase(); if (/^[IVXLC]+$/.test(r)) { const W = { I: 1, V: 5, X: 10, L: 50, C: 100 }; let t = 0, v = 0; for (const ch of [...r].reverse()) { const w = W[ch]; t += w < v ? -w : w; v = Math.max(v, w); } return t; } return parseInt(id, 10) || 0; };
+  const lijsten = grp.lijsten.map((L, i) => {
+    const hs = model.hsbs.filter(h => L.contests.includes(h.gemeenten[0]?.contest?.id));
+    const stem = hs.reduce((a, h) => a + (h.total.aff.get(grp.id)?.total || 0), 0);
+    return { sleutel: i, kieskring: Math.min(...L.contests.map(kkNr)), kieskringen: L.contests.join(", "), stemcijfer: stem,
+      kandidaten: L.kandidaten.map(k => ({ ...k, stemmen: hs.reduce((a, h) => a + (h.total.aff.get(grp.id)?.cands.get(k.id) || 0), 0) })) };
+  });
+  const r = verdeelGroep(n, lijsten, above, `lijst ${grp.id}`);
+  r.notes.forEach(x => notes.push(x));
+  const alle = [...r.gekozen.values()].flat();
+  const p15 = alle.filter(x => x.grond === "P 15").sort((a, b) => r.T.get(b.k.persoon) - r.T.get(a.k.persoon));
+  const p17 = alle.filter(x => x.grond === "P 17").sort((a, b) => a.k.positie - b.k.positie || a.lijst.kieskring - b.lijst.kieskring);
+  const elected = p15.concat(p17).map(x => ({ id: x.k.id, pos: x.k.positie - 1, votes: r.T.get(x.k.persoon), ranking: x.grond === "P 15" ? 1 : 2,
+    kieskringen: x.lijst.kieskringen, info: { ...x.k.c, shortCode: an.codes.get(x.k.persoon) } }));
+  const zetelsPer = r.lijsten.map(L => `kieskring ${L.kieskringen}: ${r.zetels.get(L.sleutel)}`).join("; ");
+  return { list: l, seats: n, full: st.full, res: st.res, elected, groep: zetelsPer };
 }
 function computeResult(model, o) {
   const e = model.election, notes = [];
@@ -957,7 +1130,10 @@ function computeResult(model, o) {
   // kandidaatgegevens: eerste contest waarin de kandidaat voorkomt
   const info = new Map();
   for (const ct of contests) for (const a of ct.affiliations) for (const c of a.candidates) { const k = a.id + "|" + c.id; if (!info.has(k)) info.set(k, c); }
-  const lists = order.map(a => ({ nr: a.id, name: a.name, votes: model.total.aff.get(a.id)?.total || 0, cands: a.cands.length, candIds: a.cands }));
+  const an = model.analyse || analyseLijsten(contests);
+  const uniek = id => new Set(an.per.get(id)?.lijsten.flatMap(l => l.kandidaten.map(k => k.persoon))).size;
+  const lists = order.map(a => ({ nr: a.id, name: a.name, votes: model.total.aff.get(a.id)?.total || 0,
+    cands: an.per.get(a.id)?.groep ? uniek(a.id) : a.cands.length, candIds: a.cands }));
   const rng = mkRng(o.seed, "loting");
   const lots = [], lotLog = [];
   let R;
@@ -977,6 +1153,8 @@ function computeResult(model, o) {
   for (const l of lists) {
     const st = R.standings.find(s => s.nr === l.nr), n = st ? st.total : 0;
     if (!n) continue;
+    const grp = an.per.get(l.nr);
+    if (grp?.groep) { per.push(groepResultaat(model, grp, n, st, l, above, an, notes)); continue; }
     const votes = model.total.aff.get(l.nr)?.cands || new Map();
     const cands = l.candIds.map((id, pos) => ({ id, pos, votes: votes.get(id) || 0 }));
     let pref = cands.filter(c => above(c.votes)).sort((a, b) => b.votes - a.votes || a.pos - b.pos);
@@ -997,7 +1175,7 @@ function computeResult(model, o) {
     const elected = pref.map(c => ({ ...c, ranking: 1 })).concat(rest.map(c => ({ ...c, ranking: 2 })));
     per.push({ list: l, seats: n, full: st.full, res: st.res, elected: elected.map(c => ({ ...c, info: info.get(l.nr + "|" + c.id) })) });
   }
-  if (contests.length > 1) notes.push(["warn", "Meerdere kieskringen: de kandidaten zijn per lijst samengenomen op kandidaatnummer en de volgorde van de eerste kieskring. Lijstvolgorde per kieskring (P 17–P 19) wordt niet nagebootst."]);
+  if (an.groepen.length) notes.push(["info", `Lijstengroep(en): ${an.groepen.map(g => `lijst ${g.id} (${g.lijsten.length} lijsten)`).join(", ")}. De zetels zijn binnen de groep verdeeld volgens P 12 – P 18; in de 510d staan de kandidaten van een groep per persoon met hun ShortCode.`]);
   lotLog.forEach(t => notes.push(["warn", t + " (loting met de seed; alleen voor test)"]));
   return { R, seats, pct, per, notes, contestId: contests.length === 1 ? contests[0].id : o.fmtCsbContest };
 }
@@ -1041,7 +1219,7 @@ ${L.filter(x => x !== null).join("\n")}
 `;
 }
 function resultDetail(res) {
-  const rows = res.per.map(p => `<tr><td>${esc(p.list.nr)}</td><td>${esc(p.list.name || "(blanco lijst)")}</td><td class="r">${nl(p.list.votes)}</td><td class="r">${p.full}</td><td class="r">${p.res}</td><td class="r"><b>${p.seats}</b></td><td>${p.elected.map(c => esc((c.info?.name || "kandidaat " + c.id)) + (c.ranking === 1 ? " <span title=\"gekozen met voorkeurstemmen\">★</span>" : "")).join(", ")}</td></tr>`).join("");
+  const rows = res.per.map(p => `<tr><td>${esc(p.list.nr)}</td><td>${esc(p.list.name || "(blanco lijst)")}</td><td class="r">${nl(p.list.votes)}</td><td class="r">${p.full}</td><td class="r">${p.res}</td><td class="r"><b>${p.seats}</b></td><td>${p.elected.map(c => esc((c.info?.name || "kandidaat " + c.id)) + (c.kieskringen ? ` <span class="nk">(kk ${esc(c.kieskringen)})</span>` : "") + (c.ranking === 1 ? " <span title=\"gekozen met voorkeurstemmen\">★</span>" : "")).join(", ")}${p.groep ? `<br><span class="nk">Lijstengroep · ${esc(p.groep)}</span>` : ""}</td></tr>`).join("");
   return `<details style="margin-top:4px"><summary style="font-size:13px">Zetels en gekozen kandidaten</summary><div style="overflow-x:auto"><table class="zt"><thead><tr><th>Lijst</th><th>Naam</th><th class="r">Stemmen</th><th class="r">Vol</th><th class="r">Rest</th><th class="r">Zetels</th><th>Gekozen (★ = voorkeurstemmen)</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
 }
 
