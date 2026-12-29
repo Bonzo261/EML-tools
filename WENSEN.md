@@ -30,7 +30,6 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 
 **Gevonden met de controle voor het Uitslagenportaal**
 - Uitslagen-generator: PS met meer kieskringen (PS2), TK en EP met de portaalcontrole testen; daarbij horen wel 510c-bestanden.
-- **Voorbeeld van de Uitslagen-generator:** de ingebouwde voorbeeldbestanden (110a, 230b, 110b van Juinen) worden door de EML-validator afgekeurd. Ze zijn niet bedoeld als volledig bestand, maar wie ze downloadt kan in de war raken.
 
 **Overig**
 - Controle tegen de XSD van EML_NL in de apps zelf.
