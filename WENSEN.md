@@ -19,7 +19,6 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - Werk bewaren in de browser.
 
 **Controle van de uitslag**
-- Controleprotocol: de Excel van de Kiesraad direct inlezen (nu kan alleen plakken).
 - Controleprotocol CSB: de controle of het protocol bij de gemeenten is uitgevoerd.
 - Data-analyse CSB: bijwerken als de Kiesraad een nieuwe versie van HCP uitbrengt (de app volgt commit `45cb5e5` van 11-02-2026), en de wijkdata vervangen als er nieuwe CBS-gegevens komen.
 
@@ -46,7 +45,7 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - **Met echte bestanden testen:** een 520 van de uitslagsoftware (en de 520 uit de Uitslagen-generator daarnaast leggen, ook in de PV-generator en de Controle zetelverdeling), en een 510d van de Tweede Kamer of het Europees Parlement met meerdere kieskringen.
 - Uitslagen-generator: loting binnen een lijstengroep (P 12, P 15).
 - **Ondertekening** van de Uitslagen-generator testen in een draaiende Abacus, en het certificaat voor HSB en CSB nalopen zodra Abacus dat vastlegt.
-- Het Excel-bestand van het Controleprotocol testen in Microsoft Excel.
+- Het Excel-bestand van het Controleprotocol testen in Microsoft Excel, en het inlezen van een eigen spreadsheet testen met het echte bestand van de Kiesraad.
 - **Invoer ongeldige stemmen** testen in Microsoft Excel (ook in de browser), met meerdere mensen tegelijk: de links, het slot na de paraaf en de loting.
 - **Data-analyse CSB** testen met een echt zip-bestand uit OSV2020-U en uit Abacus, en de uitkomst naast die van Teluitslagen of van het originele HCP leggen.
 - De Kiesraad vragen of de naam HCP zo gebruikt mag worden.
