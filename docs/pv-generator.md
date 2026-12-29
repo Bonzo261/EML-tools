@@ -63,7 +63,7 @@ De app zelf gebruikt IBM Plex; de PDF volgt de opmaak van Abacus (DM Sans en Gei
 ## Open punten
 - **Hulpmiddel:** een PV uit de app altijd controleren tegen het vastgestelde model van de Kiesraad.
 - **N 5, O 7 en P 22-1** maakt Abacus nog niet. Ze volgen (concept)modellen van de Kiesraad; bijwerken zodra Abacus of de Kiesraad ze vastlegt.
-- **Loting** (restzetel tussen gelijke lijsten, Kieswet P 9, of tussen kandidaten met gelijke stemmen) kan de app niet doen. Ze kiest de eerste lijst of kandidaat en meldt dit; de zetelverdeling moet na de loting met de hand worden aangepast.
+- **Loting** (restzetel tussen gelijke lijsten, P 9 volstrekte meerderheid, of kandidaten met gelijke stemmen): de app loot niet zelf. Sinds 29-12-2026 vult de gebruiker de uitkomst in onder "Uitkomst van de loting" (`S.opts.loting`, sleutels `ha:<zetel>`, `lr:<zetel>`, `am`, `cand:<lijst>` = kandidaatnummers met komma's). `apportion` gebruikt die keuze als de lijst of kandidaat in de gelijke groep zit; anders de eerste, met een melding. De keuze vervalt bij het inlezen van een andere 110a, 230b of 510. Getest met een 510d waarin alle vijf lijsten van Juinen 1000 stemmen hebben (drie restzetels door loting) en met losse aanroepen van `apportion`.
 - **Gekozen kandidaten** kunnen afwijken van de 520, bijvoorbeeld door overleden kandidaten of loting. De app houdt daar geen rekening mee.
 - **Onverdeelde zetels** worden alleen gemeld.
 - **P 22-2** is alleen voor gemeenteraad en waterschap; voor PS, TK en EP is er P 22-1.

@@ -330,7 +330,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       <li><span class="ui">Gebied toevoegen</span> en <span class="ui">Standaardindeling herstellen</span>.</li>
       <li><span class="ui">HSB opnemen bij het CSB, zoals de Kiesraad-bestanden doen</span>: de Kieswet kent alleen een hoofdstembureau bij de Tweede Kamer, het Europees Parlement en Provinciale Staten met meerdere kieskringen, maar de bestanden van de Kiesraad nemen er toch een op. Deze optie staat niet bij de Eerste Kamer.</li>
       <li><span class="ui">Fictieve testindeling (Juinen e.a.)</span>: bij de Tweede Kamer en het Europees Parlement, de fictieve gebieden uit de testbestanden van Abacus.</li>
-      <li><span class="ui">Gemeenten opnemen in de indeling</span>: bij Provinciale Staten, de Tweede Kamer, het Europees Parlement en elk waterschap. Nodig als je later per hoofdstembureau wilt werken.</li>
+      <li><span class="ui">Gemeenten opnemen in de indeling</span>: bij Provinciale Staten, de Tweede Kamer, het Europees Parlement en elk waterschap. Nodig als je later per hoofdstembureau wilt werken. Bij de Tweede Kamer en het Europees Parlement komen daar, zoals in de bestanden van de Kiesraad, ook bij: Bonaire, Sint Eustatius en Saba (9001–9003) in kieskring 20 Bonaire, en het briefstembureau voor kiezers buiten Nederland (NBSB, 9010) in kieskring 12 's-Gravenhage.</li>
       <li><span class="ui">Stadsdeel/gebied als DEELGEMEENTE opnemen</span>: zie <a href="#vd-bc">Stadsdelen en gebieden</a>.</li>
       <li>Onder <span class="ui">Gemeenten in één keer toevoegen</span> plak je regels als <code>0106;Assen;3</code> (code;naam;kieskringnummer).</li>
     </ul>
@@ -817,7 +817,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     <details><summary>Waar haal ik een 510b of 520 vandaan?</summary><p>Een 510b, 510c of 510d maak je met de Uitslagen-generator, of je haalt hem uit Abacus. Een 520 en 510r komen uit Abacus.</p></details>
     <details><summary>Ik krijg een melding dat de PDF-bibliotheek niet kon worden geladen.</summary><p>De app kon de bibliotheek niet ophalen bij jsDelivr, unpkg of cdnjs. Controleer je internetverbinding, of vraag na of een netwerkfilter (bijvoorbeeld op een gemeentelijk netwerk) deze adressen blokkeert. Probeer het daarna opnieuw.</p></details>
     <details><summary>Ik krijg de melding dat het opmaken te lang duurde.</summary><p>Na 90 seconden stopt de app. Probeer het opnieuw of kies een ander model. Blijft het gebeuren, controleer dan of de geladen EML-bestanden bij dezelfde verkiezing horen.</p></details>
-    <details><summary>De app meldt dat er geloot moet worden.</summary><p>De app kan niet loten. Ze kiest de eerste lijst of kandidaat en meldt dat. Pas de zetelverdeling in het PV met de hand aan na de loting.</p></details>
+    <details><summary>De app meldt dat er geloot moet worden.</summary><p>Bij gelijke stand (een restzetel tussen lijsten met hetzelfde gemiddelde of overschot, de volstrekte meerderheid van P 9, of kandidaten met evenveel stemmen) loot de app niet zelf. Onder de meldingen verschijnt <b>Uitkomst van de loting</b>: kies daar welke lijst of kandidaat de loting won. De zetelverdeling en het PV gaan daarna van die uitkomst uit. Zolang je niets kiest, neemt de app de eerste lijst of kandidaat en blijft de melding staan. Een volgende restzetel kan na je keuze opnieuw een loting nodig hebben.</p></details>
 
     <h3 id="pv-beperk">8. Bekende beperkingen</h3>
     <ul>

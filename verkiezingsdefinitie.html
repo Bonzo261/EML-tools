@@ -457,7 +457,14 @@ function buildTree(){
   if(S.fict){
     FICT_GEM.forEach(g=>out.push(region("GEMEENTE",rn(g[0]),g[1],kks[g[4]-1].id,[])));
     out.push(region("GEMEENTE","9010","NBSB",kks[0].id,[]));
-  } else if(S.includeGem) GEMEENTEN.map(g=>[g,PROV_BY_NAME[g[3]].kk[g[4]-1].tk]).sort((x,y)=>x[1]-y[1] || x[0][0].localeCompare(y[0][0])).forEach(([g,tk])=>out.push(region("GEMEENTE",rn(g[0]),g[1],kks[tk-1].id,[])));
+  } else if(S.includeGem){
+    /* zoals de 110a van TK2025 en EP2024 van de Kiesraad: de gemeenten per kieskring, NBSB (9010, het briefstembureau
+       voor kiezers buiten Nederland) bij kieskring 12 's-Gravenhage, en de openbare lichamen Bonaire, Sint Eustatius en
+       Saba (9001-9003) bij kieskring 20 Bonaire */
+    const lijst=GEMEENTEN.map(g=>[g[0],g[1],PROV_BY_NAME[g[3]].kk[g[4]-1].tk])
+      .concat([["9010","NBSB",12],["9001","Bonaire",20],["9002","Sint Eustatius",20],["9003","Saba",20]]);
+    lijst.sort((x,y)=>x[2]-y[2] || x[0].localeCompare(y[0])).forEach(([c,n,tk])=>out.push(region("GEMEENTE",rn(c),n,kks[tk-1].id,[])));
+  }
   return out;
 }
 
