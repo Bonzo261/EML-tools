@@ -322,6 +322,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
         <li>Download het Excel. Het bevat de <span data-units>stembureaus</span> en de gelote lijsten op volgorde van lijstnummer, de controlecode en alle gegevens om later verder te gaan.</li>
         <li>Vul op de invoercomputer per <span data-unit>stembureau</span> het aantal stemmen per lijst in (de gele vakken) en sla het bestand op.</li>
         <li>Lees het ingevulde Excel hier in. Dat kan ook later of op een andere computer: sleep het dan bij stap 1 in de app, de sessie wordt uit het Excel hersteld.</li>
+        <li>Werk je met een eigen spreadsheet, zoals die van de Kiesraad (rijen per <span data-unit>stembureau</span>, kolommen “Lijst 3”, “Lijst 7” enzovoort, onderaan Totaal)? Lees die ook hier in. De app neemt de aantallen van de gelote lijsten over en vult alleen lege vakken.</li>
       </ol>
       <div class="drop" id="xlDrop" style="padding:12px">
         <div class="btns"><button type="button" class="primary" id="xlDown">Excel downloaden</button><input type="file" id="xlFile" accept=".xlsx" hidden><button type="button" id="xlUp">Ingevuld Excel inlezen</button></div>
@@ -1009,7 +1010,7 @@ function entryText() {
   const ed = Object.keys(S.edits || {});
   const label = k => { const [uk, id] = k.split("|"); const u = M.units.find(x => x.key === uk); return `${M.L.unit} ${u ? u.nr : uk} lijst ${id}`; };
   if (!S.imported) return `Online ingevoerd in de app, vanaf ${esc(M.L.pv)}.`;
-  return `Offline ingevoerd in Excel, vanaf ${esc(M.L.pv)}. Ingelezen uit ${esc(S.imported.file)} op ${esc(S.imported.at)} (${S.imported.filled} van ${S.imported.total} vakken gevuld).` +
+  return `Offline ingevoerd in ${S.imported.foreign ? "een eigen spreadsheet" : "Excel"}, vanaf ${esc(M.L.pv)}. Ingelezen uit ${esc(S.imported.file)} op ${esc(S.imported.at)} (${S.imported.filled} van ${S.imported.total} vakken gevuld).` +
     (ed.length ? ` Na het inlezen ${ed.length === 1 ? "is 1 vak" : `zijn ${ed.length} vakken`} in de app gewijzigd: ${esc(ed.slice(0, 20).map(label).join("; "))}${ed.length > 20 ? " …" : ""}.` : " Na het inlezen is niets in de app gewijzigd.");
 }
 function reportFile() {
@@ -1213,13 +1214,107 @@ async function readExcel(file) {
   }));
   return { st, code, vals, bad, filled, total: st.units.length * st.cols.length, name: file.name };
 }
+/* Een eigen spreadsheet, zoals die van de Kiesraad (rijen “GSB 1, GSB 2, …”, kolommen “Lijst A, B, C” met de gelote
+   lijstnummers, onderaan Totaal). Zoekt in elk zichtbaar tabblad een kopregel met “Lijst <nummer>” en leest de rijen
+   eronder tot “Totaal”. Geeft per rij het nummer en de naam uit de eerste kolommen, en per lijst het getal. */
+const cellRef = (c, r) => colL(c) + r;
+const colIdx = ref => { const m = /^([A-Z]+)/.exec(ref); let n = 0; for (const ch of m[1]) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+async function readForeignExcel(file) {
+  const wb = await readWorkbook(await unzip(await file.arrayBuffer()));
+  for (const sh of wb.sheets.filter(x => !/hidden/i.test(x.state))) {
+    const cells = await wb.read(sh.path);
+    let maxR = 0, maxC = 0;
+    for (const ref of cells.keys()) { const r = +ref.replace(/^[A-Z]+/, ""); maxR = Math.max(maxR, r); maxC = Math.max(maxC, colIdx(ref)); }
+    const get = (c, r) => String(cells.get(cellRef(c, r)) ?? "").trim();
+    for (let r = 1; r <= Math.min(maxR, 40); r++) {
+      const cols = [];
+      for (let c = 0; c <= maxC; c++) { const m = /^lijst\s*(\d+)\b/i.exec(get(c, r)); if (m) cols.push({ c, id: String(+m[1]) }); }
+      if (!cols.length) continue;
+      const first = cols[0].c, rows = [], bad = [];
+      let totaal = null;
+      for (let rr = r + 1; rr <= maxR; rr++) {
+        const label = [...Array(first).keys()].map(c => get(c, rr)).filter(Boolean);
+        if (!label.length && cols.every(k => get(k.c, rr) === "")) continue;
+        if (/^totaal/i.test(label[0] || "")) { totaal = Object.fromEntries(cols.map(k => [k.id, get(k.c, rr)])); break; }
+        // nummer: het eerste getal in de eerste kolom (“GSB 3”, “Stembureau 12”, “0124::SB3”, “3”); naam: de rest
+        const m = /(\d+)\s*$/.exec((label[0] || "").split("::").pop()) || /(\d+)/.exec(label[0] || "");
+        const nr = m ? m[1] : "", name = label.slice(1).join(" ") || (label[0] || "").replace(/^\s*(GSB|HSB|SB|stembureau)?\s*\d+\s*[:.-]?\s*/i, "");
+        const vals = {};
+        for (const k of cols) {
+          const raw = get(k.c, rr);
+          if (raw === "") { vals[k.id] = ""; continue; }
+          const n = Number(raw.replace(",", "."));
+          if (Number.isInteger(n) && n >= 0) vals[k.id] = String(n); else bad.push(`${cellRef(k.c, rr)} (${label.join(" ")}, lijst ${k.id}): “${raw}”`);
+        }
+        rows.push({ nr, name, label: label.join(" "), vals, row: rr });
+      }
+      if (rows.length) return { sheet: sh.name, lists: cols.map(k => k.id), rows, bad, totaal, name: file.name };
+    }
+  }
+  throw new Error("er staat geen tabblad in met een kopregel “Lijst <nummer>” en daaronder de " + M.L.units);
+}
+const normNaam = s => String(s || "").toLowerCase().replace(/\(postcode:[^)]*\)/, "").replace(/[^a-z0-9]+/g, " ").trim();
+function applyForeign(r) {
+  const drawn = S.draw.done, cols = drawn ? checkedLists().map(l => l.id) : [];
+  const byKey = new Map(M.units.map(u => [u.key, u])), byName = new Map(M.units.map(u => [normNaam(u.name), u]));
+  const unknown = [], conflict = [], usedLists = r.lists.filter(id => cols.includes(id)), extra = r.lists.filter(id => !cols.includes(id));
+  let filled = 0;
+  if (!drawn) {
+    // vóór de loting: alleen de stembureaus overnemen als die er nog niet zijn
+    if (!M.units.length) {
+      S.manualUnits = r.rows.filter(x => x.nr).map(x => ({ key: canonKey(S.level, x.nr), nr: x.nr, name: x.name || x.label }));
+      xlNote = { cls: "ok", html: `${esc(r.name)}: ${S.manualUnits.length} ${esc(M.L.units)} overgenomen uit tabblad “${esc(r.sheet)}”.<small>Leg eerst de loting vast en lees het bestand daarna opnieuw in bij stap 3 om de aantallen over te nemen.</small>` };
+    } else xlNote = { cls: "warn", html: `${esc(r.name)}: leg eerst de loting vast. Daarna kun je het bestand hier inlezen en worden de aantallen van de gelote lijsten overgenomen.` };
+    renderAll(); showStep(S.draw.done ? 3 : 1); save(); return;
+  }
+  for (const x of r.rows) {
+    const u = (x.nr && byKey.get(canonKey(S.level, x.nr))) || byName.get(normNaam(x.name)) || byName.get(normNaam(x.label));
+    if (!u) { unknown.push(x.label || "rij " + x.row); continue; }
+    for (const id of usedLists) {
+      const v = x.vals[id]; if (v === "" || v === undefined) continue;
+      const cur = S.entries[u.key]?.[id];
+      if (cur !== undefined && cur !== "" && cur !== v) { conflict.push(`${u.name}, lijst ${id}: in de app ${cur}, in het bestand ${v}`); continue; }
+      (S.entries[u.key] ||= {})[id] = v; filled++;
+    }
+  }
+  // Totaal-regel van de spreadsheet naast de som leggen
+  const totDiff = [];
+  if (r.totaal) for (const id of usedLists) {
+    const t = r.totaal[id]; if (!t || !/^\d+$/.test(t)) continue;
+    const som = r.rows.reduce((a, x) => a + (+x.vals[id] || 0), 0);
+    if (som !== +t) totDiff.push(`lijst ${id}: Totaal ${t}, de rijen samen ${som}`);
+  }
+  const missing = cols.filter(id => !r.lists.includes(id));
+  S.imported = { file: r.name, at: nowTxt(), code: "", filled, total: M.units.length * cols.length, foreign: true }; S.edits = {};
+  S.entryMode = "offline"; pendingXl = null;
+  const notes = [];
+  if (missing.length) notes.push(`Niet in het bestand: lijst ${missing.join(", ")}. Vul die in de app in.`);
+  if (extra.length) notes.push(`Niet geloot en dus niet overgenomen: lijst ${extra.join(", ")}.`);
+  if (unknown.length) notes.push(`Niet gevonden in deze sessie: ${unknown.slice(0, 8).map(esc).join(", ")}${unknown.length > 8 ? " …" : ""}.`);
+  if (conflict.length) notes.push(`Niet overschreven, want al anders ingevuld: ${conflict.slice(0, 8).map(esc).join("; ")}${conflict.length > 8 ? " …" : ""}.`);
+  if (totDiff.length) notes.push(`De regel Totaal in het bestand klopt niet met de rijen erboven: ${totDiff.map(esc).join("; ")}. De app rekent zelf met de rijen.`);
+  xlNote = { cls: notes.length ? "warn" : "ok", html: `${esc(r.name)} (tabblad “${esc(r.sheet)}”): ${filled} vakken overgenomen voor lijst ${usedLists.join(", ") || "–"}.` + notes.map(n => `<small>${n}</small>`).join("") + `<small>Controleer de aantallen hieronder tegen het proces-verbaal.</small>` };
+  renderAll(); showStep(3); save();
+  toast(`${filled} vakken overgenomen`);
+}
 let pendingXl = null, xlNote = null;
 const nowTxt = () => new Date().toLocaleString("nl-NL", { dateStyle: "long", timeStyle: "short" });
 async function handleExcel(file) {
   pendingXl = null; xlNote = null; S.entryMode = "offline";
   let r;
   try { r = await readExcel(file); }
-  catch (e) { xlNote = { cls: "bad", html: `${esc(file.name)} kan niet worden ingelezen: ${esc(e.message)}.` }; renderAll(); showStep(3); return; }
+  catch (e) {
+    if (/niet door deze app gemaakt/.test(e.message)) {
+      // geen Excel van deze app: probeer het als eigen spreadsheet (zoals die van de Kiesraad)
+      if (locked()) { xlNote = { cls: "bad", html: `${esc(file.name)}: de uitslag is al ingelezen. Haal die eerst weg bij stap 4.` }; renderAll(); showStep(3); return; }
+      try {
+        const f = await readForeignExcel(file);
+        if (f.bad.length) { xlNote = { cls: "bad", html: `${esc(file.name)} is niet ingelezen: ${f.bad.length} ${f.bad.length === 1 ? "vak bevat" : "vakken bevatten"} geen heel getal.<small>${f.bad.slice(0, 12).map(esc).join("<br>")}${f.bad.length > 12 ? "<br>…" : ""}</small>` }; renderAll(); showStep(3); return; }
+        applyForeign(f); return;
+      } catch (e2) { xlNote = { cls: "bad", html: `${esc(file.name)} kan niet worden ingelezen: ${esc(e2.message)}.` }; renderAll(); showStep(3); return; }
+    }
+    xlNote = { cls: "bad", html: `${esc(file.name)} kan niet worden ingelezen: ${esc(e.message)}.` }; renderAll(); showStep(3); return;
+  }
   if (r.bad.length) { xlNote = { cls: "bad", html: `${esc(file.name)} is niet ingelezen: ${r.bad.length} ${r.bad.length === 1 ? "vak bevat" : "vakken bevatten"} geen heel getal.<small>${r.bad.slice(0, 12).map(esc).join("<br>")}${r.bad.length > 12 ? "<br>…" : ""}</small><small>Verbeter dit in het Excel en lees het opnieuw in.</small>` }; renderAll(); showStep(3); return; }
   if (S.draw.done && S.draw.code === r.code) { applyExcel(r); return; }
   if (locked()) { xlNote = { cls: "bad", html: `${esc(file.name)} hoort bij een andere loting (code ${esc(r.code)}), en de uitslag is al ingelezen. Haal eerst de uitslag weg bij stap 4.` }; renderAll(); showStep(3); return; }

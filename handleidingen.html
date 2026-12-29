@@ -968,6 +968,15 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       <li>Is de uitslag al ingelezen, dan wordt een Excel met een andere loting geweigerd.</li>
       <li>Wijzig je na het inlezen nog getallen in de app, dan komen die wijzigingen in het verslag.</li>
     </ul>
+    <h4>Een eigen spreadsheet, zoals die van de Kiesraad</h4>
+    <p>Werk je met de spreadsheet van de Kiesraad of met een eigen spreadsheet, lees die dan op dezelfde plek in. De app zoekt in elk zichtbaar tabblad een kopregel met <b>“Lijst 3”</b>, <b>“Lijst 7”</b> enzovoort, en leest de rijen eronder tot de regel <b>Totaal</b>.</p>
+    <ul>
+      <li>De eenheid in de eerste kolom herkent de app aan het nummer (“GSB 3”, “Stembureau 12”, “3”) of aan de naam.</li>
+      <li>Alleen de aantallen van de gelote lijsten worden overgenomen, en alleen in lege vakken. Staat er in de app al een ander getal, dan blijft dat staan en meldt de app het verschil.</li>
+      <li>Klopt de regel Totaal in de spreadsheet niet met de rijen erboven, dan meldt de app dat; ze rekent zelf met de rijen.</li>
+      <li>Leg eerst de loting vast. Lees je de spreadsheet vóór de loting in bij stap 1, dan neemt de app alleen de eenheden over als er nog geen 110b is ingelezen.</li>
+      <li>In het verslag staat dat de invoer uit een eigen spreadsheet komt.</li>
+    </ul>
 
     <h3 id="cp-s4">9. Stap 4 · Uitslag inlezen en vergelijken</h3>
     <div class="step"><span class="n">1</span><div>

@@ -2,6 +2,12 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 29-12-2026: Controleprotocol leest een eigen spreadsheet
+
+### Controleprotocol (`controleprotocol.html`)
+- **Eigen spreadsheet inlezen:** naast het Excel van de app leest de app nu ook een spreadsheet zoals die van de Kiesraad, met rijen per stembureau of gemeente, kolommen “Lijst 3”, “Lijst 7” enzovoort en onderaan Totaal. Na de loting neemt ze de aantallen van de gelote lijsten over, alleen in lege vakken. Verschillen met wat al is ingevuld en een Totaal dat niet klopt, worden gemeld.
+- Vóór de loting neemt ze uit zo'n spreadsheet de stembureaus over, als er nog geen 110b is ingelezen. Plakken kan nog steeds.
+
 ## 29-12-2026: EML-validator controleert de samenhang
 
 ### EML-validator (`eml-validator.html`)

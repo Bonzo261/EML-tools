@@ -63,6 +63,13 @@ Vier stappen als tabbladen.
      - altijd met de kenmerken (hash, datum, tijd) van het gecontroleerde document.
    - Export als .xlsx (eigen writer) en CSV.
 
+## Eigen spreadsheet (29-12-2026)
+- `readForeignExcel` / `applyForeign`: een .xlsx zonder tabblad `_sessie` wordt gelezen als eigen spreadsheet, zoals die van de Kiesraad (rijen per eenheid, kolommen "Lijst A/B/C" met het lijstnummer, onderaan Totaal; zie de protocollen 2023/2024).
+- Zoekt in de zichtbare tabbladen de eerste regel (binnen 40 rijen) met cellen `Lijst <nummer>`; leest daaronder tot een regel die met "Totaal" begint. Eenheid: nummer uit de eerste kolom (`canonKey`), anders de naam (zonder "(postcode: …)").
+- Na de loting: alleen gelote lijsten, alleen lege vakken; verschillen met wat al in de app staat worden gemeld, niet overschreven. De Totaal-regel wordt naast de som gelegd. `S.imported.foreign` zet "eigen spreadsheet" in het verslag.
+- Vóór de loting: neemt alleen de eenheden over als er nog geen zijn.
+- Getest in headless Chrome met een spreadsheet gemaakt met openpyxl (Juinen-voorbeeld, 3 gelote lijsten plus een niet-gelote, een fout in Totaal, een al ingevuld vak): daarna "De totalen komen overeen". Nog niet getest met het echte bestand van de Kiesraad.
+
 ## Offline invoer (Excel)
 - Na de loting maakt de app een .xlsx, zonder externe bibliotheek: eigen OOXML-writer met een zip zonder compressie.
   - Tabblad **Invoer**:
