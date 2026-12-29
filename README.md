@@ -20,7 +20,7 @@ Elke app is één HTML-bestand dat helemaal in de browser draait. Er gaat niets 
 | Controleprotocol (GR26) | [`controleprotocol.html`](controleprotocol.html) | leest 110a/b, 230b, 510b/c/d; offline invoer via Excel |
 | Data-analyse CSB (HCP) | [`hcp.html`](hcp.html) | leest 510a/b/c/d/q/r/s of het zip-bestand van OSV2020-U/Abacus; maakt a.csv, b.csv, c.csv |
 | Controle zetelverdeling | [`zetelverdeling.html`](zetelverdeling.html) | leest 110a, 230b, 510b/c/d, 520 |
-| EML-validator | [`eml-validator.html`](eml-validator.html) | kijkt 110a/b, 210, 230b/c, 510a–d en 520 na met de validator van de Kiesraad (ook in zip-bestanden), en of de bestanden samen in het Uitslagenportaal passen |
+| EML-validator | [`eml-validator.html`](eml-validator.html) | kijkt 110a/b, 210, 230b/c, 510a–d en 520 na met de validator van de Kiesraad (ook in zip-bestanden), of de bestanden samen in het Uitslagenportaal passen, en of ze onderling kloppen |
 | Invoer ongeldige stemmen (**alleen experimenteergemeenten**) | [`ongeldige-stemmen.html`](ongeldige-stemmen.html) | leest 110b, 230b, 510b; maakt een Excel-bestand om met meerdere mensen in te voeren |
 
 Wat er per versie is veranderd, staat in [`CHANGELOG.md`](CHANGELOG.md). Wat er nog op de to-do-lijst staat, staat in [`WENSEN.md`](WENSEN.md).
