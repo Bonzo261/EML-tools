@@ -810,7 +810,18 @@ function renderOut(){
 }
 function fileName(){ return "Verkiezingsdefinitie_"+(slug(S.electionId)||"verkiezing")+".eml.xml"; }
 
-function update(full){ applyAuto(); renderForm(); if(full) renderTree(); renderOut(); }
+function update(full){ applyAuto(); renderForm(); if(full) renderTree(); renderOut(); bewaar(); }
+/* Werk bewaren in deze browser (localStorage), zodat je na herladen verder kunt. Alleen op deze computer; niets gaat naar een server. */
+const BEWAAR_SLEUTEL="emltools-verkiezingsdefinitie-v1";
+function bewaar(){ try{ localStorage.setItem(BEWAAR_SLEUTEL, JSON.stringify({S, edited, op:new Date().toISOString()})); }catch(e){} }
+function herstel(){
+  try{
+    const x=JSON.parse(localStorage.getItem(BEWAAR_SLEUTEL)||"null");
+    if(!x||!x.S||!TYPES[x.S.type]) return false;
+    freshState(); S=Object.assign(S, x.S); edited=x.edited||{};
+    return x.op||true;
+  }catch(e){ return false; }
+}
 
 /* ---------- events ---------- */
 $("types").addEventListener("change",e=>{
@@ -995,7 +1006,7 @@ $("importFile").addEventListener("change",async e=>{
   }catch(err){ toast(err.message||"Inlezen mislukt."); }
   e.target.value="";
 });
-$("resetBtn").addEventListener("click",()=>{ freshState(); renderTypes(); update(true); toast("Opnieuw begonnen"); });
+$("resetBtn").addEventListener("click",()=>{ try{ localStorage.removeItem(BEWAAR_SLEUTEL); }catch(e){} freshState(); renderTypes(); update(true); toast("Opnieuw begonnen"); });
 
 /* ---------- copy / download ---------- */
 function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2600); }
@@ -1127,7 +1138,7 @@ $("dlBtn").addEventListener("click",async()=>{
 });
 
 /* ---------- start ---------- */
-freshState(); renderTypes(); update(true);
+{ const h=herstel(); if(!h) freshState(); renderTypes(); update(true); if(h) toast("Je vorige werk is teruggezet (bewaard in deze browser). Opnieuw beginnen wist het."); }
 })();
 </script>
 </body>

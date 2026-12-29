@@ -1002,6 +1002,7 @@ async function renderOut(){
   if(!D){ $("status").className="status idle"; $("status").textContent="Laad eerst een verkiezingsdefinitie"; $("checks").innerHTML=""; $("files").hidden=true; $("dlBtn").disabled=true; $("copyBtn").disabled=true; ["fKK","fLists","fCand","fFiles"].forEach(i=>$(i).textContent="–"); renderView(); return; }
   try{ G=generate(); }catch(e){ G=null; toast(e.message); }
   if(!G) return;
+  bewaar();
   FILES=buildFiles();
   const res=validate(), nb=res.filter(r=>r[0]==="bad").length, nw=res.filter(r=>r[0]==="warn").length;
   const st=$("status"); st.className="status "+(nb?"bad":nw?"warn":"ok");
@@ -1021,15 +1022,31 @@ async function renderOut(){
 }
 let tmr=null;
 function update(){ clearTimeout(tmr); tmr=setTimeout(renderOut,180); }
+/* Werk bewaren in deze browser (localStorage): de ingelezen definitie en alle instellingen. De lijsten zelf volgen uit de
+   seed en de instellingen en worden opnieuw gemaakt. Alleen op deze computer; niets gaat naar een server. */
+const BEWAAR_SLEUTEL="emltools-kandidatenlijsten-v1";
+let defBron=null; // {text,label} van de ingelezen 110a
+function bewaar(){ if(!D||!defBron) return; try{ localStorage.setItem(BEWAAR_SLEUTEL, JSON.stringify({def:defBron, S, op:new Date().toISOString()})); }catch(e){} }
+function herstel(){
+  try{
+    const x=JSON.parse(localStorage.getItem(BEWAAR_SLEUTEL)||"null");
+    if(!x||!x.def||!x.S) return false;
+    D=parse110a(x.def.text); defBron=x.def;
+    freshSettings(); S=Object.assign(S, x.S);
+    syncInputs(); renderDef(); renderParties(); view={tab:view.tab,kk:D.single?0:-1}; renderOut();
+    toast("Je vorige werk is teruggezet ("+D.name+", bewaard in deze browser). Opnieuw beginnen wist het.");
+    return true;
+  }catch(e){ D=null; return false; }
+}
 
 /* ---------- definitie laden ---------- */
 function loadDef(text,label){
   try{
-    D=parse110a(text);
+    D=parse110a(text); defBron={text,label:label||""};
     freshSettingsKeep();
     const [aid,an]=defaultAuthority(); S.authId=aid; S.authName=an;
     resizeParties(Math.max(D.parties.length,D.single?6:8));
-    syncInputs(); renderDef(); renderParties(); view={tab:view.tab,kk:D.single?0:-1}; renderOut();
+    syncInputs(); renderDef(); renderParties(); view={tab:view.tab,kk:D.single?0:-1}; renderOut(); bewaar();
     toast("Definitie ingeladen: "+D.name+(label?" ("+label+")":""));
   }catch(e){ toast(e.message||"Inlezen mislukt."); }
 }
@@ -1055,7 +1072,7 @@ drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
 drop.addEventListener("drop",async e=>{ e.preventDefault(); drop.classList.remove("over"); const f=e.dataTransfer.files[0]; if(f) loadDef(await f.text(),f.name); });
 $("demoGR").addEventListener("click",async()=>loadDef(await demo110a("GR"),"voorbeeld"));
 $("demoTK").addEventListener("click",async()=>loadDef(await demo110a("TK"),"voorbeeld"));
-$("resetBtn").addEventListener("click",()=>{ D=null; G=null; FILES=[]; freshSettings(); syncInputs(); renderDef(); document.querySelector("#partyTable tbody").innerHTML=""; $("defHint").textContent="Gebruik het bestand uit de Verkiezingsdefinitie-maker of uit de uitslagsoftware. De voorbeelden zijn alleen om de app te proberen."; renderOut(); toast("Opnieuw begonnen"); });
+$("resetBtn").addEventListener("click",()=>{ try{ localStorage.removeItem(BEWAAR_SLEUTEL); }catch(e){} defBron=null; D=null; G=null; FILES=[]; freshSettings(); syncInputs(); renderDef(); document.querySelector("#partyTable tbody").innerHTML=""; $("defHint").textContent="Gebruik het bestand uit de Verkiezingsdefinitie-maker of uit de uitslagsoftware. De voorbeelden zijn alleen om de app te proberen."; renderOut(); toast("Opnieuw begonnen"); });
 
 $("nParties").addEventListener("input",e=>{ if(!D) return; const v=parseInt(e.target.value,10); if(!Number.isFinite(v)) return; resizeParties(v); renderParties(); update(); });
 const tb=document.querySelector("#partyTable tbody");
@@ -1152,7 +1169,7 @@ $("dlBtn").addEventListener("click",async()=>{
 });
 
 /* ---------- start ---------- */
-freshSettings(); syncInputs(); renderDef(); renderOut();
+if(!herstel()){ freshSettings(); syncInputs(); renderDef(); renderOut(); }
 })();
 </script>
 </body>
