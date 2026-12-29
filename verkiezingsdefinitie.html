@@ -529,14 +529,14 @@ function autoThreshold(){
   const t=S.type, n=+S.seats||0;
   if(t==="EP") return 10;
   if(t==="EK") return 100; /* Kieswet sinds Stb. 2010, 790: 100% van de kiesdeler (zoals e-KS 110a-ek27) */
-  return n<19?50:25;
+  return n<19?50:25; /* Kieswet P 15, tweede lid: minder dan 19 te verdelen zetels, voor elk orgaan */
 }
 function autoContest(){ return (S.type==="TK"||S.type==="EP"||S.type==="EK"||(S.type==="PS"&&S.tree.filter(r=>r.cat==="KIESKRING").length>1))?"alle":"geen"; }
 function year(){ return (S.electionDate||"").slice(0,4)||"JJJJ"; }
 function autoName(){ const T=TYPES[S.type]; if(S.type==="EK") return "Verkiezing van de Eerste Kamer der Staten-Generaal "+year();
   if(S.type==="KC"){ const K=KC_BY[S.pick]; return "Verkiezing van de leden van het kiescollege "+(K&&K.sub==="KCNI"?"niet-ingezetenen":(K?K.name:"Bonaire"))+" "+year(); }
   if(S.type==="PS") return "Verkiezing van de provinciale staten van "+S.domainName+" "+year(); if(S.type==="AB") return "Verkiezing van het algemeen bestuur van het waterschap "+S.domainName+" "+year(); if(S.type==="KC") return (S.subcat==="KCNI"?"Kiescollege niet-ingezetenen":"Kiescollege Caribisch Nederland")+" "+year(); if(T.local) return (S.body||T.label)+" "+year(); return T.domain? T.prefix+" "+S.domainName+" "+year() : T.prefix+" "+year(); }
-function autoId(){ const T=TYPES[S.type]; if(S.type==="KC"){ const K=KC_BY[S.pick]||KC_LIST[0]; return K.sub==="KCNI"? "KCNI"+year() : "KCCN"+year()+"_"+slug(K.name); } if(T.local) return T.cat+year()+"_"+slug(S.domainName)+"_"+slug(String(S.body||"").replace(/^(Stadsdeelcommissie|Bestuurscommissie|Bestuursraad|Commissie van ingezetenen|Wijkraad|Dorpsraad|Gebiedscommissie)\s+/i,"")); return T.domain? S.type+year()+"_"+slug(S.domainName) : S.type+year(); }
+function autoId(){ const T=TYPES[S.type]; if(S.type==="KC"){ const K=KC_BY[S.pick]||KC_LIST[0]; return "KC"+year()+"_"+slug(K.sub==="KCNI"?"Niet-ingezetenen":K.name); } /* categorie + jaar + _gebied, zoals e-KS en rust-eml-nl */ if(T.local) return T.cat+year()+"_"+slug(S.domainName)+"_"+slug(String(S.body||"").replace(/^(Stadsdeelcommissie|Bestuurscommissie|Bestuursraad|Commissie van ingezetenen|Wijkraad|Dorpsraad|Gebiedscommissie)\s+/i,"")); return T.domain? S.type+year()+"_"+slug(S.domainName) : S.type+year(); }
 
 function applyAuto(){
   if(!edited.nominationDate && S.electionDate) S.nominationDate=addDays(S.electionDate,S.type==="EK"?-34:-44);
@@ -641,6 +641,8 @@ function validate(){
   if(S.type==="GR" && n>=1 && (n<9||n>45||n%2===0)) warn("Een gemeenteraad heeft een oneven aantal zetels tussen 9 en 45.");
   if(S.subcat!==autoSubcat()) warn("Subcategorie "+S.subcat+" past niet bij de antwoorden; verwacht is "+autoSubcat()+".");
   if(+S.threshold!==autoThreshold()) warn("De voorkeurdrempel wijkt af van de Kieswet-standaard ("+autoThreshold()+"%).");
+  if(S.type==="KC" && +S.threshold!==50) info("Let op: de EML-validator van de Kiesraad (rust-eml-nl) verwacht bij een kiescollege altijd 50% (hij verwijst naar artikel Ya 29a Kieswet). Artikel P 15 geeft bij 19 zetels of meer 25%. Nagaan wat de Kiesraad bedoelt.");
+  if(T.local && +S.threshold===50) info("Let op: de EML-validator van de Kiesraad (rust-eml-nl) en Abacus verwachten bij "+T.cat+" altijd 25%. Artikel P 15, tweede lid, Kieswet geeft 50% bij minder dan 19 zetels. Nagaan wat de Kiesraad bedoelt.");
   if(!S.electionId.trim()) bad("Het verkiezings-Id is leeg.");
   else if(/\s/.test(S.electionId)) bad("Het verkiezings-Id mag geen spaties bevatten.");
   if(!S.tree.length) bad("De indeling moet minstens één gebied hebben.");
@@ -795,6 +797,8 @@ function renderOut(){
   st.textContent= nb? nb+(nb===1?" fout":" fouten")+" om op te lossen" : nw? "Bruikbaar, met "+nw+(nw===1?" aandachtspunt":" aandachtspunten") : "Klaar om te downloaden";
   $("checks").innerHTML=res.map(([k,m])=>'<li class="'+k+'">'+esc(m)+'</li>').join("");
   $("fname").textContent=fileName();
+  const geenZetels=!(Number.isInteger(+S.seats)&&+S.seats>=1);
+  ["dlBtn","copyBtn"].forEach(id=>{ $(id).disabled=geenZetels; $(id).title=geenZetels?"Vul eerst bij vraag 4 het aantal zetels in":""; });
   showHash();
 }
 function fileName(){ return "Verkiezingsdefinitie_"+(slug(S.electionId)||"verkiezing")+".eml.xml"; }

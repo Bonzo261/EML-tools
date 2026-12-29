@@ -2,6 +2,13 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 29-12-2026: Verkiezingsdefinitie-maker: kiescolleges en stadsdelen
+
+### Verkiezingsdefinitie-maker (`verkiezingsdefinitie.html`)
+- **Kiescolleges:** het verkiezings-Id is nu `KC<jaar>_<eiland>` (bijv. `KC2027_Bonaire`) of `KC<jaar>_Niet_ingezetenen`, zoals e-KS het opbouwt. Het oude `KCCN2027_Bonaire` werd door de EML-validator afgekeurd.
+- **Stadsdelen, bestuurs- en gebiedscommissies (BC, GC, BR):** zolang het aantal zetels leeg is, staan downloaden en kopiëren uit. Eerder kon een bestand met een lege `kr:NumberOfSeats` worden gedownload.
+- **Voorkeurdrempel:** de app blijft artikel P 15 Kieswet volgen (50% bij minder dan 19 zetels). Een info-melding legt uit dat de EML-validator en Abacus bij BC/GC 25% verwachten, en de EML-validator bij een kiescollege 50%.
+
 ## 27-12-2026: Uitslagen-generator met overleden kandidaten
 
 ### Uitslagen-generator (`uitslagen-generator.html`)

@@ -64,7 +64,7 @@ Bij elke push naar `main` die iets in `eml-validator/` verandert, bouwt dezelfde
   - alles samen 70 bestanden.
 - Meldingen in die test:
   - **110a BC, GC en BR** (stadsdelen): `kr:NumberOfSeats` is leeg als je geen zetels invult. Daarnaast verwacht de validator voorkeurdrempel 25, terwijl de app 50 invult.
-  - **110a KC:** de Id `KCCN2027_Bonaire` wordt afgekeurd. De Kiesraad verwacht dat de Id begint met `KC` en direct daarna het jaar (`^(EP|EK|TK|GR|BC|GC|ER|PS|AB|NR|PR|LR|IR|KC)2\d\d\d…`).
+  - **110a KC:** de Id `KCCN2027_Bonaire` wordt afgekeurd. De Kiesraad verwacht dat de Id begint met `KC` en direct daarna het jaar (`^(EP|EK|TK|GR|BC|GC|ER|PS|AB|NR|PR|LR|IR|KC)2\d\d\d…`). Opgelost op 29-12-2026: de Verkiezingsdefinitie-maker schrijft nu `KC2027_Bonaire`.
   - **110a KC in 1.2.2:** de validator meldt dat KC pas vanaf 1.3 bestaat. De app waarschuwt daar zelf ook al voor.
   - Alle andere bestanden waren goed, ook in de strikte stand.
 - Op een smal scherm (390 px) loopt de pagina niet buiten beeld.

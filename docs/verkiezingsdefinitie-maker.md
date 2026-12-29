@@ -53,13 +53,15 @@ Opbouw zoals het e-KS-voorbeeld `110a-ek27.eml.xml`:
 ## Kiescolleges (KC)
 - Vier aparte kiescolleges, elk met een eigen CSB en definitie: KIESCOLLEGE 13 Bonaire, 14 Sint Eustatius, 15 Saba (KCCN) en 16 "Kiescollege niet-ingezetenen" (KCNI), nummers uit MasterElectionTree van e-KS.
 - Zetels: KCCN = leden eilandsraad vanaf 2027 (Verhogingswet BES): Bonaire 11, Sint Eustatius 7, Saba 7. KCNI: 25 (aantal 2023), met waarschuwing; het hangt af van het aantal registraties (art. 5 Wet kiescollege niet-ingezetenen).
-- Naam "Verkiezing van de leden van het kiescollege <Bonaire|Sint Eustatius|Saba|niet-ingezetenen> <jaar>"; Id `KCCN<jaar>_<eiland>` of `KCNI<jaar>`. Stemming 17-03-2027, kandidaatstelling 01-02-2027.
+- Naam "Verkiezing van de leden van het kiescollege <Bonaire|Sint Eustatius|Saba|niet-ingezetenen> <jaar>"; Id `KC<jaar>_<eiland>` (bijv. `KC2027_Bonaire`) of `KC<jaar>_Niet_ingezetenen`: categorie + jaar + `_gebied`, zoals e-KS (`ElectionId` in `src/models/eml/mod.rs`) en de regel van rust-eml-nl. Tot 29-12-2026 schreef de app `KCCN…`/`KCNI…`, wat de EML-validator afkeurde. Stemming 17-03-2027, kandidaatstelling 01-02-2027.
 - e-KS heeft geen voorbeeld-110a voor een kiescollege: proef inlezen.
 
 ## Stadsdelen en gebieden (BC/GC)
 - MasterElectionTree van e-KS kent DEELGEMEENTE onder de GEMEENTE, met zelf het CSB en HSB: Amsterdam 101 Centrum t/m 107 Nieuw-West (BC); Rotterdam 201 Centrum t/m 214 Rozenburg (GC). De keuzelijst koppelt "Stadsdeelcommissie …" en "Gebied …" aan dat nummer. Bestuurscommissie Weesp en de bestuursraden van 's-Hertogenbosch hebben geen nummer.
 - Optie bij vraag 6, standaard uit: aan = GEMEENTE (zonder stembureau) > DEELGEMEENTE <nr> <e-KS-naam> met CSB en HSB; uit = één GEMEENTE met CSB en HSB. ElectionDomain blijft de gemeentecode.
 - Inlezen herkent DEELGEMEENTE en zet de optie aan met het nummer.
+- Zetels: geen standaard (staat in de verordening). Zolang het aantal zetels leeg is, staan downloaden en kopiëren uit.
+- Voorkeurdrempel: 50% bij minder dan 19 zetels (P 15, tweede lid, Kieswet). De EML-validator (rust-eml-nl) en Abacus verwachten bij BC/GC altijd 25%; de app meldt dat (info) en laat de keuze aan de gebruiker.
 
 ## Waterschappen (AB)
 Opbouw zoals het e-KS-voorbeeld `110a-ws27.eml.xml`:
@@ -96,6 +98,7 @@ Opbouw zoals het e-KS-voorbeeld `110a-ws27.eml.xml`:
 - **Zetelgegevens verouderen:** raadszetels komen uit GR2026, statenzetels uit 2023, EP-zetels (31) uit 2024.
 - **Landelijk register is een momentopname** (37 aanduidingen, stand 27-08-2026).
 - **Waterschapszetels:** momentopname van de reglementen; voor vier waterschappen nog uit een ontwerpbesluit. Controleren bij de bekendmaking van de kandidaatstelling.
+- **Voorkeurdrempel BC/GC en KCNI:** de app volgt P 15 (50% onder 19 zetels, anders 25%). rust-eml-nl verwacht 25% bij BC/GC en 50% bij beide kiescolleges (verwijst naar Ya 29a). Voorleggen aan de Kiesraad.
 - **Kiescollege:** geen e-KS-voorbeeld; KCNI-leden (25) en eilandsraadleden (11/7/7) controleren bij de bekendmaking.
 - **Eerste Kamer:** stemwaarden horen niet in dit bestand; de app doet daar niets mee.
 - **BC/GC/bestuursraad:** niet bevestigd of de uitslagsoftware DEELGEMEENTE accepteert; daarom staat de optie standaard uit. Bestuursraad als categorie BC is een aanname.
