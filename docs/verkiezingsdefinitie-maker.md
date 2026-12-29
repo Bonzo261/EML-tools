@@ -31,7 +31,7 @@ Opbouw zoals de e-KS-voorbeelden `110a-ps27-1.eml.xml` (Groningen) en `110a-ps27
 - Noord-Holland volgens e-KS: 1 Amsterdam, 2 Den Helder, 3 Haarlem (CSB bij 3).
 - kr:ElectionDomain bevat alleen de naam, zonder Id. ContestIdentifier "geen" bij één kieskring, "alle" bij meer.
 - Naam: "Verkiezing van de provinciale staten van <provincie> <jaar>"; Id `PS<jaar>_<naam zonder accenten>`.
-- NBSB (9010) wordt bij PS niet opgenomen.
+- NBSB (9010) wordt bij PS niet opgenomen. Bij TK en EP met "Gemeenten opnemen" wel: 9010 NBSB in kieskring 12, en 9001 Bonaire, 9002 Sint Eustatius, 9003 Saba in kieskring 20, zoals de 110a van TK2025 en EP2024 (sinds 29-12-2026; vergeleken met die bestanden, het enige verschil is Wijdemeren, dat per 1-1-2027 opgaat in Hilversum).
 - Getest (23-11-2026): Groningen (43 zetels) en Limburg (47 zetels) op 17-03-2027 zijn gelijk aan de e-KS-voorbeelden, inclusief volgorde en alle attributen (12 en 34 gebieden). Alle provincies samen: 341 gemeenten, geen zonder naam.
 
 ## Fries toegestaan (FrysianExportAllowed)

@@ -2,6 +2,17 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 29-12-2026: Bonaire in de TK-definitie en loting in de PV-generator
+
+### Verkiezingsdefinitie-maker (`verkiezingsdefinitie.html`)
+- **Tweede Kamer en Europees Parlement:** met *Gemeenten opnemen in de indeling* staan nu ook Bonaire, Sint Eustatius en Saba (9001–9003) in kieskring 20 Bonaire, en het briefstembureau NBSB (9010) in kieskring 12 's-Gravenhage, zoals in de definities van TK2025 en EP2024 van de Kiesraad.
+
+### PV-generator (`pv-generator.html`)
+- **Loting bij gelijke stand:** vul onder *Uitkomst van de loting* in welke lijst een restzetel kreeg, van welke lijst de zetel afgaat bij een volstrekte meerderheid (P 9), of welke kandidaten met evenveel stemmen gekozen zijn. De zetelverdeling en het PV gaan daarvan uit. Eerder koos de app altijd de eerste.
+- **Lijstuitputting (P 10) verbeterd:** bij het herverdelen van de zetels van een uitgeputte lijst telde de app niet mee dat een andere lijst daarbij zelf ook uitgeput raakte; zo kon een lijst meer zetels krijgen dan kandidaten. Gevonden met het voorbeeld PS2027 Oost-Holland; nu gelijk aan de 520.
+- Een lijst zonder zetel met een kandidaat boven de voorkeurdrempel liet het opmaken vastlopen (gevonden met de echte bestanden van GR2026 Hilversum). Opgelost.
+- Getoetst met de echte bestanden van PS2023 Noord-Brabant, TK2025 en GR2026 Hilversum: de zetelverdeling is gelijk aan de 520.
+
 ## 29-12-2026: Controleprotocol leest een eigen spreadsheet
 
 ### Controleprotocol (`controleprotocol.html`)

@@ -14,7 +14,6 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - Instellingen bewaren, zodat je na herladen verder kunt.
 
 **Verkiezingsdefinities**
-- **TK-kieskring Bonaire** met de eilandsgemeenten Bonaire, Sint Eustatius en Saba (9001–9003).
 - **Referenda en eilandsverkiezingen.** e-KS kent ook de categorieën NR, PR, LR, ER en IR (vermoedelijk nationaal, provinciaal en lokaal referendum, eilandsraad en eilandsreferendum). Nog niet bevestigd.
 - Werk bewaren in de browser.
 
@@ -30,7 +29,6 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 **Overig**
 - Controle tegen de XSD van EML_NL in de apps zelf.
 - Stembureaus-maker: de extra velden uit een ingelezen 110b (BAG-id, wijk en buurt, tellocatie en dergelijke) volwaardig ondersteunen.
-- PV-generator: loting bij gelijke stand (nu kiest de app de eerste lijst en meldt dat).
 
 ## Testen en controleren
 
