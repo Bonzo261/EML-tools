@@ -1,6 +1,6 @@
 # Wensen en to-do
 
-Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 23-12-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
+Wat er nog op de lijst staat, per onderwerp. Bijgewerkt op 29-12-2026. Wat al klaar is, staat in [`CHANGELOG.md`](CHANGELOG.md); de bekende beperkingen per app staan in [`docs/`](docs/).
 
 Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo261/EML-tools/issues) aan.
 
@@ -24,8 +24,7 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - Data-analyse CSB: bijwerken als de Kiesraad een nieuwe versie van HCP uitbrengt (de app volgt commit `45cb5e5` van 11-02-2026), en de wijkdata vervangen als er nieuwe CBS-gegevens komen.
 
 **Gevonden met de EML-validator**
-- **Stadsdelen (BC, GC, BR) in de Verkiezingsdefinitie-maker:** de app schrijft een leeg `kr:NumberOfSeats` als je geen zetels invult; beter is een verplicht veld of geen download. Ook vult de app voorkeurdrempel 50 in, terwijl de validator 25 verwacht. Uitzoeken wat klopt voor bestuurscommissies en gebiedscommissies.
-- **Kiescolleges in de Verkiezingsdefinitie-maker:** de Id `KCCN2027_Bonaire` wordt afgekeurd. Volgens rust-eml-nl moet hij met `KC` en het jaar beginnen (bijvoorbeeld `KC2027_Bonaire`). Nagaan in e-KS en Abacus.
+- **Voorkeurdrempel bij stadsdelen (BC, GC) en het kiescollege niet-ingezetenen:** de Verkiezingsdefinitie-maker volgt artikel P 15 Kieswet (50% bij minder dan 19 zetels, anders 25%). De EML-validator (rust-eml-nl) verwacht 25% bij BC/GC en 50% bij beide kiescolleges, Abacus ook 25% bij BC/GC. Voorleggen aan de Kiesraad.
 - EML-validator: bijwerken als de Kiesraad een nieuwe versie van rust-eml-nl uitbrengt (Actions → "EML-validator bouwen", met de commit), en de vertaling van nieuwe meldingen aanvullen.
 - EML-validator: meer controles tussen bestanden, naast die voor het Uitslagenportaal (stap 3), bijvoorbeeld of de 510b-stembureaus in de 110b staan.
 
