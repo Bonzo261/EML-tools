@@ -1,0 +1,1332 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<EML xmlns="urn:oasis:names:tc:evs:schema:eml" xmlns:kr="http://www.kiesraad.nl/extensions" xmlns:xal="urn:oasis:names:tc:ciq:xsdschema:xAL:2.0" xmlns:xnl="urn:oasis:names:tc:ciq:xsdschema:xNL:2.0" Id="230c" SchemaVersion="5">
+    <TransactionId>1</TransactionId>
+    <ManagingAuthority>
+        <AuthorityIdentifier Id="CSB">Centraal stembureau Oost-Holland</AuthorityIdentifier>
+        <AuthorityAddress/>
+    </ManagingAuthority>
+    <IssueDate>2026-12-29</IssueDate>
+    <kr:Schema Version="1.3.1"/>
+    <kr:CreationDateTime>2026-12-29T20:24:55.591+01:00</kr:CreationDateTime>
+    <CandidateList>
+        <Election>
+            <ElectionIdentifier Id="PS2027_Oost_Holland">
+                <ElectionName>Verkiezing van de provinciale staten van Oost-Holland 2027</ElectionName>
+                <ElectionCategory>PS</ElectionCategory>
+                <kr:ElectionSubcategory>PS1</kr:ElectionSubcategory>
+                <kr:ElectionDomain>Oost-Holland</kr:ElectionDomain>
+                <kr:ElectionDate>2027-03-17</kr:ElectionDate>
+                <kr:NominationDate>2027-02-01</kr:NominationDate>
+            </ElectionIdentifier>
+            <Contest>
+                <ContestIdentifier Id="geen"/>
+                <Affiliation>
+                    <AffiliationIdentifier Id="1">
+                        <RegisteredName>Partijdige Partij</RegisteredName>
+                    </AffiliationIdentifier>
+                    <Type>op zichzelf staande lijst</Type>
+                    <kr:ListData PublishGender="true" PublicationLanguage="nl"/>
+                    <Candidate>
+                        <CandidateIdentifier Id="1" ShortCode="SandersT"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">T.</xnl:NameLine>
+                                <xnl:FirstName>Tessa</xnl:FirstName>
+                                <xnl:LastName>Sanders</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1992-02-26</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Rozenstraat 34C</xal:AddressLine>
+                                    <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>7205ZL</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="2" ShortCode="BeekmanGF"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">G.F.</xnl:NameLine>
+                                <xnl:FirstName>Gijs</xnl:FirstName>
+                                <xnl:LastName>Beekman</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1996-07-06</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Waalwijk</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Julianastraat 52</xal:AddressLine>
+                                    <xal:LocalityName>Waalwijk</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>4668EM</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="3" ShortCode="HeuvelGS"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">G.S.</xnl:NameLine>
+                                <xnl:FirstName>Gerda</xnl:FirstName>
+                                <xnl:NamePrefix>van den</xnl:NamePrefix>
+                                <xnl:LastName>Heuvel</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1984-09-27</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Eikenlaan 127</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>3857RW</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="4" ShortCode="AsseltK"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">K.</xnl:NameLine>
+                                <xnl:FirstName>Kees</xnl:FirstName>
+                                <xnl:NamePrefix>van</xnl:NamePrefix>
+                                <xnl:LastName>Asselt</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1966-04-01</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Oranjestraat 42</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>2592GJ</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="5" ShortCode="ArtsM"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.</xnl:NameLine>
+                                <xnl:FirstName>Mirjam</xnl:FirstName>
+                                <xnl:LastName>Arts</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1960-11-09</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Havenstraat 84</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>8490XM</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="6" ShortCode="WoltersJE"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">J.E.</xnl:NameLine>
+                                <xnl:FirstName>Jolien</xnl:FirstName>
+                                <xnl:LastName>Wolters</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>2006-03-09</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Marktplein 179</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>2708HR</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="7" ShortCode="HofmanPBN"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">P.B.N.</xnl:NameLine>
+                                <xnl:FirstName>Priya</xnl:FirstName>
+                                <xnl:LastName>Hofman</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1989-06-17</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Boterdijk 64</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>4632TE</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="8" ShortCode="HuismanE"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">E.</xnl:NameLine>
+                                <xnl:FirstName>Emma</xnl:FirstName>
+                                <xnl:LastName>Huisman</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>2003-04-30</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Esdoornhof 167</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>1643HA</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="9" ShortCode="VisscherRJ"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">R.J.</xnl:NameLine>
+                                <xnl:FirstName>Ruben</xnl:FirstName>
+                                <xnl:LastName>Visscher</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1974-11-15</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Nieuwstraat 24</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>3651RL</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="10" ShortCode="VisscherI"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">I.</xnl:NameLine>
+                                <xnl:FirstName>Iris</xnl:FirstName>
+                                <xnl:LastName>Visscher</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1990-04-20</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Veldweg 93</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>9737XP</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="11" ShortCode="KosterHP"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">H.P.</xnl:NameLine>
+                                <xnl:FirstName>Hendrik</xnl:FirstName>
+                                <xnl:LastName>Koster</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1986-10-21</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Den Burg</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Esdoornhof 22</xal:AddressLine>
+                                    <xal:LocalityName>Den Burg</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>9406KM</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="12" ShortCode="HermansT"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">T.</xnl:NameLine>
+                                <xnl:FirstName>Tamara</xnl:FirstName>
+                                <xnl:LastName>Hermans</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1964-01-10</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Rozenstraat 31</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>7401RB</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                </Affiliation>
+                <Affiliation>
+                    <AffiliationIdentifier Id="2">
+                        <RegisteredName>Partij voor de Stemmer</RegisteredName>
+                    </AffiliationIdentifier>
+                    <Type>op zichzelf staande lijst</Type>
+                    <kr:ListData PublishGender="true" PublicationLanguage="nl"/>
+                    <Candidate>
+                        <CandidateIdentifier Id="1" ShortCode="BosmanY"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">Y.</xnl:NameLine>
+                                <xnl:FirstName>Youssef</xnl:FirstName>
+                                <xnl:LastName>Bosman</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1958-03-03</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Molenweg 143</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>6809BR</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="2" ShortCode="LindströmÅL"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">Å.L.</xnl:NameLine>
+                                <xnl:FirstName>Åsa</xnl:FirstName>
+                                <xnl:LastName>Lindström</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1956-01-31</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Parallelweg 20</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>6386ZG</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="3" ShortCode="PrinsFHM"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">F.H.M.</xnl:NameLine>
+                                <xnl:FirstName>Ferry</xnl:FirstName>
+                                <xnl:LastName>Prins</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1992-05-16</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Dorpsstraat 54</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>8281WL</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="4" ShortCode="GoossensM"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.</xnl:NameLine>
+                                <xnl:FirstName>Michiel</xnl:FirstName>
+                                <xnl:LastName>Goossens</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1984-10-03</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Oranjestraat 81</xal:AddressLine>
+                                    <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>9588EN</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="5" ShortCode="VisserLLE"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">L.L.E.</xnl:NameLine>
+                                <xnl:FirstName>Lisa</xnl:FirstName>
+                                <xnl:LastName>Visser</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>2005-08-26</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Zandweg 18</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>5595BJ</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="6" ShortCode="YilmazT"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">T.</xnl:NameLine>
+                                <xnl:FirstName>Tessa</xnl:FirstName>
+                                <xnl:LastName>Yilmaz</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1969-04-06</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Industrieweg 62</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>1494BE</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="7" ShortCode="BouzidMA"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.A.</xnl:NameLine>
+                                <xnl:FirstName>Monique</xnl:FirstName>
+                                <xnl:LastName>Bouzid</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1951-12-01</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Sportlaan 81</xal:AddressLine>
+                                    <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>3625BN</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="8" ShortCode="BoersmaD"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">D.</xnl:NameLine>
+                                <xnl:FirstName>Dennis</xnl:FirstName>
+                                <xnl:LastName>Boersma</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1989-07-15</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Prins Bernhardlaan 134</xal:AddressLine>
+                                    <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>7614JN</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="9" ShortCode="KokS"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">S.</xnl:NameLine>
+                                <xnl:FirstName>Stefan</xnl:FirstName>
+                                <xnl:LastName>Kok</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>2007-01-24</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Zuiderweg 135</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>9756HW</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="10" ShortCode="EssenMS"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.S.</xnl:NameLine>
+                                <xnl:FirstName>Marit</xnl:FirstName>
+                                <xnl:NamePrefix>van</xnl:NamePrefix>
+                                <xnl:LastName>Essen</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1957-10-05</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Burgemeester Smitlaan 6</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>5972BV</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                </Affiliation>
+                <Affiliation>
+                    <AffiliationIdentifier Id="3">
+                        <RegisteredName>Stemmmers 22</RegisteredName>
+                    </AffiliationIdentifier>
+                    <Type>op zichzelf staande lijst</Type>
+                    <kr:ListData PublishGender="true" PublicationLanguage="nl"/>
+                    <Candidate>
+                        <CandidateIdentifier Id="1" ShortCode="HuismanB"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">B.</xnl:NameLine>
+                                <xnl:FirstName>Bram</xnl:FirstName>
+                                <xnl:LastName>Huisman</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1952-12-04</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Rozenstraat 5</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>5239ZL</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="2" ShortCode="BeekLJL"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">L.J.L.</xnl:NameLine>
+                                <xnl:FirstName>Luuk</xnl:FirstName>
+                                <xnl:NamePrefix>van</xnl:NamePrefix>
+                                <xnl:LastName>Beek</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1994-11-19</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Lindenlaan 122</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>3894CZ</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="3" ShortCode="PeetersRLP"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">R.L.P.</xnl:NameLine>
+                                <xnl:FirstName>Romy</xnl:FirstName>
+                                <xnl:LastName>Peeters</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1968-02-18</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Berkenlaan 20</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>7058PJ</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="4" ShortCode="VeenBGJ"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">B.G.J.</xnl:NameLine>
+                                <xnl:FirstName>Bas</xnl:FirstName>
+                                <xnl:NamePrefix>van der</xnl:NamePrefix>
+                                <xnl:LastName>Veen</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1962-05-03</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Parallelweg 168</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>8620XC</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="5" ShortCode="KovačevićM"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.</xnl:NameLine>
+                                <xnl:FirstName>Mirjana</xnl:FirstName>
+                                <xnl:LastName>Kovačević</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1954-07-15</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Burgemeester Smitlaan 52</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>9056WM</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="6" ShortCode="HermansI"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">I.</xnl:NameLine>
+                                <xnl:FirstName>Ilse</xnl:FirstName>
+                                <xnl:LastName>Hermans</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1997-03-28</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Industrieweg 102C</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>8234PM</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="7" ShortCode="HartogL"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">L.</xnl:NameLine>
+                                <xnl:FirstName>Lieke</xnl:FirstName>
+                                <xnl:NamePrefix>den</xnl:NamePrefix>
+                                <xnl:LastName>Hartog</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1959-07-09</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Burgemeester Smitlaan 112</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>7512WV</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="8" ShortCode="AsseltRB"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">R.B.</xnl:NameLine>
+                                <xnl:FirstName>Ronald</xnl:FirstName>
+                                <xnl:NamePrefix>van</xnl:NamePrefix>
+                                <xnl:LastName>Asselt</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1984-10-13</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Tulpstraat 30</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>1125HG</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="9" ShortCode="ClaassenMI"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.I.</xnl:NameLine>
+                                <xnl:FirstName>Maria</xnl:FirstName>
+                                <xnl:LastName>Claassen</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1985-05-30</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Wilhelminastraat 114</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>2982PC</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                </Affiliation>
+                <Affiliation>
+                    <AffiliationIdentifier Id="4">
+                        <RegisteredName>STEM</RegisteredName>
+                    </AffiliationIdentifier>
+                    <Type>op zichzelf staande lijst</Type>
+                    <kr:ListData PublishGender="true" PublicationLanguage="nl"/>
+                    <Candidate>
+                        <CandidateIdentifier Id="1" ShortCode="HofmanH"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">H.</xnl:NameLine>
+                                <xnl:FirstName>Hilde</xnl:FirstName>
+                                <xnl:LastName>Hofman</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1992-02-10</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Marktplein 20</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>4115BN</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="2" ShortCode="BérardC"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">C.</xnl:NameLine>
+                                <xnl:FirstName>Céline</xnl:FirstName>
+                                <xnl:LastName>Bérard</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1994-07-23</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Esdoornhof 50</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>1358JZ</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="3" ShortCode="SchipperMW"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.W.</xnl:NameLine>
+                                <xnl:FirstName>Mehmet</xnl:FirstName>
+                                <xnl:LastName>Schipper</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1948-03-17</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Kanaalweg 79</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>4868XB</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="4" ShortCode="DijkR"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">R.</xnl:NameLine>
+                                <xnl:FirstName>Raphaël</xnl:FirstName>
+                                <xnl:NamePrefix>van</xnl:NamePrefix>
+                                <xnl:LastName>Dijk</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1971-04-13</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Veldweg 119</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>3681AV</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="5" ShortCode="GoossensM2"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">M.</xnl:NameLine>
+                                <xnl:FirstName>Merel</xnl:FirstName>
+                                <xnl:LastName>Goossens</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1956-01-08</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Juinen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Noorderstraat 89</xal:AddressLine>
+                                    <xal:LocalityName>Juinen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>7952GK</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="6" ShortCode="SteenbergenI"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">I.</xnl:NameLine>
+                                <xnl:FirstName>Iris</xnl:FirstName>
+                                <xnl:LastName>Steenbergen</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1950-08-23</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Tulpstraat 11</xal:AddressLine>
+                                    <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>3146BT</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="7" ShortCode="VeldmanJG"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">J.G.</xnl:NameLine>
+                                <xnl:FirstName>Jesse</xnl:FirstName>
+                                <xnl:LastName>Veldman</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1946-04-09</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Molenweg 62</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>9832JT</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="8" ShortCode="VisserRSI"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">R.S.I.</xnl:NameLine>
+                                <xnl:FirstName>Remco</xnl:FirstName>
+                                <xnl:LastName>Visser</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1949-09-09</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Vlietweg 8</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>7886LW</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                </Affiliation>
+                <Affiliation>
+                    <AffiliationIdentifier Id="5">
+                        <RegisteredName>De Stemunie</RegisteredName>
+                    </AffiliationIdentifier>
+                    <Type>op zichzelf staande lijst</Type>
+                    <kr:ListData PublishGender="true" PublicationLanguage="nl"/>
+                    <Candidate>
+                        <CandidateIdentifier Id="1" ShortCode="WitST"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">S.T.</xnl:NameLine>
+                                <xnl:FirstName>Sophie</xnl:FirstName>
+                                <xnl:NamePrefix>de</xnl:NamePrefix>
+                                <xnl:LastName>Wit</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1975-10-05</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Utrecht</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Brinklaan 30A</xal:AddressLine>
+                                    <xal:LocalityName>Utrecht</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>9882HN</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="2" ShortCode="HartogKBE"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">K.B.E.</xnl:NameLine>
+                                <xnl:FirstName>Kevin</xnl:FirstName>
+                                <xnl:NamePrefix>den</xnl:NamePrefix>
+                                <xnl:LastName>Hartog</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1946-09-18</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Eikenlaan 27</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>5747PV</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="3" ShortCode="KramerSDR"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">S.D.R.</xnl:NameLine>
+                                <xnl:FirstName>Stefan</xnl:FirstName>
+                                <xnl:LastName>Kramer</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1952-07-18</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Kanaalweg 97</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>2161KW</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="4" ShortCode="ClaassenBL"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">B.L.</xnl:NameLine>
+                                <xnl:FirstName>Bram</xnl:FirstName>
+                                <xnl:LastName>Claassen</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1953-07-15</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Dorpsstraat 69</xal:AddressLine>
+                                    <xal:LocalityName>Heemdamseburg</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>8248RV</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="5" ShortCode="MeijerS"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">S.</xnl:NameLine>
+                                <xnl:FirstName>Samira</xnl:FirstName>
+                                <xnl:LastName>Meijer</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1962-09-10</DateOfBirth>
+                        <Gender>female</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>Middelgein</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Prins Bernhardlaan 9</xal:AddressLine>
+                                    <xal:LocalityName>Middelgein</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>4756ZA</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                    <Candidate>
+                        <CandidateIdentifier Id="6" ShortCode="MeerS"/>
+                        <CandidateFullName>
+                            <xnl:PersonName>
+                                <xnl:NameLine NameType="Initials">S.</xnl:NameLine>
+                                <xnl:FirstName>Sem</xnl:FirstName>
+                                <xnl:NamePrefix>van der</xnl:NamePrefix>
+                                <xnl:LastName>Meer</xnl:LastName>
+                            </xnl:PersonName>
+                        </CandidateFullName>
+                        <DateOfBirth>1985-11-23</DateOfBirth>
+                        <Gender>male</Gender>
+                        <QualifyingAddress>
+                            <xal:Locality>
+                                <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                            </xal:Locality>
+                        </QualifyingAddress>
+                        <Contact>
+                            <MailingAddress>
+                                <xal:Locality>
+                                    <xal:AddressLine>Vlietweg 74</xal:AddressLine>
+                                    <xal:LocalityName>'s-Gravenveen</xal:LocalityName>
+                                    <xal:PostalCode>
+                                        <xal:PostalCodeNumber>4298RE</xal:PostalCodeNumber>
+                                    </xal:PostalCode>
+                                </xal:Locality>
+                            </MailingAddress>
+                        </Contact>
+                    </Candidate>
+                </Affiliation>
+            </Contest>
+        </Election>
+    </CandidateList>
+</EML>

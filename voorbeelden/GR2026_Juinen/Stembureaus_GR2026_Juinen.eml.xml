@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<EML xmlns="urn:oasis:names:tc:evs:schema:eml" xmlns:kr="http://www.kiesraad.nl/extensions" xmlns:sb="http://www.kiesraad.nl/sb-extensions" xmlns:xal="urn:oasis:names:tc:ciq:xsdschema:xAL:2.0" xmlns:xnl="urn:oasis:names:tc:ciq:xsdschema:xNL:2.0" Id="110b" SchemaVersion="5">
+    <TransactionId>1</TransactionId>
+    <ManagingAuthority>
+        <AuthorityIdentifier Id="0124">Juinen</AuthorityIdentifier>
+        <AuthorityAddress/>
+    </ManagingAuthority>
+    <IssueDate>2026-12-29</IssueDate>
+    <kr:Schema Version="1.3.1"/>
+    <kr:CreationDateTime>2026-12-29T20:23:56.591</kr:CreationDateTime>
+    <ElectionEvent>
+        <EventIdentifier/>
+        <Election>
+            <ElectionIdentifier Id="GR2026_Juinen">
+                <ElectionName>Gemeenteraad Juinen 2026</ElectionName>
+                <ElectionCategory>GR</ElectionCategory>
+                <kr:ElectionSubcategory>GR2</kr:ElectionSubcategory>
+                <kr:ElectionDomain Id="0124">Juinen</kr:ElectionDomain>
+                <kr:ElectionDate>2026-03-18</kr:ElectionDate>
+            </ElectionIdentifier>
+            <Contest>
+                <ContestIdentifier Id="geen"/>
+                <ReportingUnit>
+                    <ReportingUnitIdentifier Id="0124">Juinen</ReportingUnitIdentifier>
+                </ReportingUnit>
+                <VotingMethod>SPV</VotingMethod>
+                <MaxVotes></MaxVotes>
+                <PollingPlace Channel="polling">
+                    <PhysicalLocation>
+                        <Address>
+                            <Locality>
+                                <xal:LocalityName>Stadhuis</xal:LocalityName>
+                                <xal:PostalCode>
+                                    <xal:PostalCodeNumber>9101 AA</xal:PostalCodeNumber>
+                                </xal:PostalCode>
+                            </Locality>
+                            <sb:Location>
+                                <sb:StreetName>Grote Markt</sb:StreetName>
+                                <sb:Number>1</sb:Number>
+                                <sb:PostalCode>9101 AA</sb:PostalCode>
+                                <sb:City>Juinen</sb:City>
+                            </sb:Location>
+                        </Address>
+                        <PollingStation Id="1">2100</PollingStation>
+                        <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+                    </PhysicalLocation>
+                </PollingPlace>
+                <PollingPlace Channel="polling">
+                    <PhysicalLocation>
+                        <Address>
+                            <Locality>
+                                <xal:LocalityName>Sporthal De Linde</xal:LocalityName>
+                                <xal:PostalCode>
+                                    <xal:PostalCodeNumber>9102 BC</xal:PostalCodeNumber>
+                                </xal:PostalCode>
+                            </Locality>
+                            <sb:Location>
+                                <sb:StreetName>Lindelaan</sb:StreetName>
+                                <sb:Number>12</sb:Number>
+                                <sb:PostalCode>9102 BC</sb:PostalCode>
+                                <sb:City>Juinen</sb:City>
+                            </sb:Location>
+                        </Address>
+                        <PollingStation Id="2">1850</PollingStation>
+                        <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+                    </PhysicalLocation>
+                </PollingPlace>
+                <PollingPlace Channel="polling">
+                    <PhysicalLocation>
+                        <Address>
+                            <Locality>
+                                <xal:LocalityName>Basisschool Het Anker</xal:LocalityName>
+                                <xal:PostalCode>
+                                    <xal:PostalCodeNumber>9103 CD</xal:PostalCodeNumber>
+                                </xal:PostalCode>
+                            </Locality>
+                            <sb:Location>
+                                <sb:StreetName>Ankerstraat</sb:StreetName>
+                                <sb:Number>4</sb:Number>
+                                <sb:PostalCode>9103 CD</sb:PostalCode>
+                                <sb:City>Juinen</sb:City>
+                            </sb:Location>
+                        </Address>
+                        <PollingStation Id="3">2400</PollingStation>
+                        <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+                    </PhysicalLocation>
+                </PollingPlace>
+                <PollingPlace Channel="polling">
+                    <PhysicalLocation>
+                        <Address>
+                            <Locality>
+                                <xal:LocalityName>Wijkcentrum Oost</xal:LocalityName>
+                                <xal:PostalCode>
+                                    <xal:PostalCodeNumber>9104 DE</xal:PostalCodeNumber>
+                                </xal:PostalCode>
+                            </Locality>
+                            <sb:Location>
+                                <sb:StreetName>Oostsingel</sb:StreetName>
+                                <sb:Number>30</sb:Number>
+                                <sb:PostalCode>9104 DE</sb:PostalCode>
+                                <sb:City>Juinen</sb:City>
+                            </sb:Location>
+                        </Address>
+                        <PollingStation Id="4">1600</PollingStation>
+                        <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+                    </PhysicalLocation>
+                </PollingPlace>
+                <PollingPlace Channel="polling">
+                    <PhysicalLocation>
+                        <Address>
+                            <Locality>
+                                <xal:LocalityName>Bibliotheek</xal:LocalityName>
+                                <xal:PostalCode>
+                                    <xal:PostalCodeNumber>9101 AB</xal:PostalCodeNumber>
+                                </xal:PostalCode>
+                            </Locality>
+                            <sb:Location>
+                                <sb:StreetName>Kerkplein</sb:StreetName>
+                                <sb:Number>2</sb:Number>
+                                <sb:PostalCode>9101 AB</sb:PostalCode>
+                                <sb:City>Juinen</sb:City>
+                            </sb:Location>
+                        </Address>
+                        <PollingStation Id="5">1350</PollingStation>
+                        <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+                    </PhysicalLocation>
+                </PollingPlace>
+                <PollingPlace Channel="polling">
+                    <PhysicalLocation>
+                        <Address>
+                            <Locality>
+                                <xal:LocalityName>Dorpshuis Westerveld</xal:LocalityName>
+                                <xal:PostalCode>
+                                    <xal:PostalCodeNumber>9105 EF</xal:PostalCodeNumber>
+                                </xal:PostalCode>
+                            </Locality>
+                            <sb:Location>
+                                <sb:StreetName>Dorpsstraat</sb:StreetName>
+                                <sb:Number>8</sb:Number>
+                                <sb:PostalCode>9105 EF</sb:PostalCode>
+                                <sb:City>Westerveld</sb:City>
+                            </sb:Location>
+                        </Address>
+                        <PollingStation Id="6">900</PollingStation>
+                        <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+                    </PhysicalLocation>
+                </PollingPlace>
+            </Contest>
+        </Election>
+    </ElectionEvent>
+</EML>

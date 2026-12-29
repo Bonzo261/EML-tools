@@ -2,6 +2,14 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 29-12-2026: Geldige voorbeeldbestanden
+
+### Alle apps met een voorbeeldknop
+- **Eén voorbeeldset:** de Uitslagen-generator, het Controleprotocol, de PV-generator en de Kandidatenlijsten-maker gebruiken nu dezelfde fictieve bestanden: gemeenteraad Juinen 2026, Provinciale Staten Oost-Holland 2027 en een verkiezingsdefinitie voor de Tweede Kamer 2029. De oude ingebouwde voorbeelden werden door de EML-validator afgekeurd.
+- **Downloaden:** de bestanden staan ook los in de map [`voorbeelden/`](voorbeelden/), om zelf in te lezen of te vergelijken. Ze zijn gemaakt met de apps zelf en geldig volgens de EML-validator, ook in de strikte stand.
+- **Controleprotocol:** de knop *Testwaarden invullen* neemt de stemmen over uit de voorbeeld-510b, zodat de controle daarna klopt.
+- **PV-generator:** het voorbeeld Provinciale Staten heeft nu vier gemeenten in plaats van twee.
+
 ## 29-12-2026: Verkiezingsdefinitie-maker: kiescolleges en stadsdelen
 
 ### Verkiezingsdefinitie-maker (`verkiezingsdefinitie.html`)

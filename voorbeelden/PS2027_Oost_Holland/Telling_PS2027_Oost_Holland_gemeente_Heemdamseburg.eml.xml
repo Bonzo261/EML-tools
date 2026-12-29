@@ -1,0 +1,1299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EML xmlns="urn:oasis:names:tc:evs:schema:eml" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:kr="http://www.kiesraad.nl/extensions" xmlns:xal="urn:oasis:names:tc:ciq:xsdschema:xAL:2.0" xmlns:xnl="urn:oasis:names:tc:ciq:xsdschema:xNL:2.0" Id="510b" SchemaVersion="5">
+  <TransactionId>1</TransactionId>
+  <ManagingAuthority>
+    <AuthorityIdentifier Id="0123">Heemdamseburg</AuthorityIdentifier>
+    <AuthorityAddress/>
+  </ManagingAuthority>
+  <kr:Schema Version="1.3.1"/>
+  <kr:CreationDateTime>2026-12-29T19:25:01.008</kr:CreationDateTime>
+  <ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments"/>
+  <Count>
+    <kr:CountingMethod MethodCode="decentrale stemopneming"/>
+    <EventIdentifier/>
+    <kr:Phase PhaseCode="eerste zitting"/>
+    <Election>
+      <ElectionIdentifier Id="PS2027_Oost_Holland">
+        <ElectionName>Verkiezing van de provinciale staten van Oost-Holland 2027</ElectionName>
+        <ElectionCategory>PS</ElectionCategory>
+        <kr:ElectionSubcategory>PS1</kr:ElectionSubcategory>
+        <kr:ElectionDomain>Oost-Holland</kr:ElectionDomain>
+        <kr:ElectionDate>2027-03-17</kr:ElectionDate>
+      </ElectionIdentifier>
+      <Contests>
+        <Contest>
+          <ContestIdentifier Id="geen"/>
+          <TotalVotes>
+            <Selection>
+              <AffiliationIdentifier Id="1">
+                <RegisteredName>Partijdige Partij</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>960</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>661</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>136</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>64</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>17</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>12</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>18</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>11</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>16</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>9</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="11"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="12"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="2">
+                <RegisteredName>Partij voor de Stemmer</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>365</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>250</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>47</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>29</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>15</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>9</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>4</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="3">
+                <RegisteredName>Stemmmers 22</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>1369</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>1064</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>145</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>20</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>48</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>21</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>8</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>34</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>20</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>9</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="4">
+                <RegisteredName>STEM</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>1172</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>447</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>436</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>104</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>75</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>23</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>42</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>28</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>17</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="5">
+                <RegisteredName>De Stemunie</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>336</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>221</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>65</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>17</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>17</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>11</ValidVotes>
+            </Selection>
+            <Cast>6443</Cast>
+            <TotalCounted>4202</TotalCounted>
+            <RejectedVotes ReasonCode="ongeldig">10</RejectedVotes>
+            <RejectedVotes ReasonCode="blanco">17</RejectedVotes>
+            <UncountedVotes ReasonCode="geldige stempassen">3878</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige volmachtbewijzen">289</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige kiezerspassen">62</UncountedVotes>
+            <UncountedVotes ReasonCode="toegelaten kiezers">4229</UncountedVotes>
+            <UncountedVotes ReasonCode="meer getelde stembiljetten">0</UncountedVotes>
+            <UncountedVotes ReasonCode="minder getelde stembiljetten">0</UncountedVotes>
+          </TotalVotes>
+          <ReportingUnitVotes>
+            <ReportingUnitIdentifier Id="0123::SB1">Stembureau 1 (fictief)</ReportingUnitIdentifier>
+            <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+            <Selection>
+              <AffiliationIdentifier Id="1">
+                <RegisteredName>Partijdige Partij</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>198</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>135</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>34</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>11</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="11"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="12"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="2">
+                <RegisteredName>Partij voor de Stemmer</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>83</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>60</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>9</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>0</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="3">
+                <RegisteredName>Stemmmers 22</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>379</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>285</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>47</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>14</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>11</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="4">
+                <RegisteredName>STEM</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>333</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>127</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>132</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>21</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>22</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>12</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>8</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>4</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="5">
+                <RegisteredName>De Stemunie</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>98</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>63</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>19</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Cast>1695</Cast>
+            <TotalCounted>1091</TotalCounted>
+            <RejectedVotes ReasonCode="ongeldig">3</RejectedVotes>
+            <RejectedVotes ReasonCode="blanco">6</RejectedVotes>
+            <UncountedVotes ReasonCode="geldige stempassen">1024</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige volmachtbewijzen">56</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige kiezerspassen">20</UncountedVotes>
+            <UncountedVotes ReasonCode="toegelaten kiezers">1100</UncountedVotes>
+            <UncountedVotes ReasonCode="meer getelde stembiljetten">0</UncountedVotes>
+            <UncountedVotes ReasonCode="minder getelde stembiljetten">0</UncountedVotes>
+            <kr:ReportingUnitInvestigations>
+              <kr:Investigation ReasonCode="toegelaten kiezers opnieuw vastgesteld">false</kr:Investigation>
+              <kr:Investigation ReasonCode="onderzocht vanwege andere reden">false</kr:Investigation>
+              <kr:Investigation ReasonCode="stembiljetten deels herteld">false</kr:Investigation>
+            </kr:ReportingUnitInvestigations>
+          </ReportingUnitVotes>
+          <ReportingUnitVotes>
+            <ReportingUnitIdentifier Id="0123::SB2">Stembureau 2 (fictief)</ReportingUnitIdentifier>
+            <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+            <Selection>
+              <AffiliationIdentifier Id="1">
+                <RegisteredName>Partijdige Partij</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>457</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>304</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>65</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>36</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>10</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>10</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="11"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="12"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="2">
+                <RegisteredName>Partij voor de Stemmer</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>142</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>95</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>17</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>15</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>4</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="3">
+                <RegisteredName>Stemmmers 22</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>475</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>364</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>54</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>18</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>9</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>12</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="4">
+                <RegisteredName>STEM</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>408</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>157</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>146</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>42</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>26</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>8</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>15</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>9</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="5">
+                <RegisteredName>De Stemunie</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>115</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>77</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>25</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>4</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Cast>2413</Cast>
+            <TotalCounted>1597</TotalCounted>
+            <RejectedVotes ReasonCode="ongeldig">4</RejectedVotes>
+            <RejectedVotes ReasonCode="blanco">7</RejectedVotes>
+            <UncountedVotes ReasonCode="geldige stempassen">1446</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige volmachtbewijzen">128</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige kiezerspassen">34</UncountedVotes>
+            <UncountedVotes ReasonCode="toegelaten kiezers">1608</UncountedVotes>
+            <UncountedVotes ReasonCode="meer getelde stembiljetten">0</UncountedVotes>
+            <UncountedVotes ReasonCode="minder getelde stembiljetten">0</UncountedVotes>
+            <kr:ReportingUnitInvestigations>
+              <kr:Investigation ReasonCode="toegelaten kiezers opnieuw vastgesteld">false</kr:Investigation>
+              <kr:Investigation ReasonCode="onderzocht vanwege andere reden">false</kr:Investigation>
+              <kr:Investigation ReasonCode="stembiljetten deels herteld">false</kr:Investigation>
+            </kr:ReportingUnitInvestigations>
+          </ReportingUnitVotes>
+          <ReportingUnitVotes>
+            <ReportingUnitIdentifier Id="0123::SB3">Stembureau 3 (fictief)</ReportingUnitIdentifier>
+            <kr:ReportingUnitType>FixedLocation</kr:ReportingUnitType>
+            <Selection>
+              <AffiliationIdentifier Id="1">
+                <RegisteredName>Partijdige Partij</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>305</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>222</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>37</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>17</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>4</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="11"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="12"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="2">
+                <RegisteredName>Partij voor de Stemmer</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>140</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>95</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>21</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>9</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>6</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="10"/>
+              </Candidate>
+              <ValidVotes>1</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="3">
+                <RegisteredName>Stemmmers 22</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>515</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>415</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>44</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>16</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>11</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>10</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="9"/>
+              </Candidate>
+              <ValidVotes>3</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="4">
+                <RegisteredName>STEM</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>431</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>163</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>158</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>41</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>27</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>8</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>15</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="7"/>
+              </Candidate>
+              <ValidVotes>11</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="8"/>
+              </Candidate>
+              <ValidVotes>8</ValidVotes>
+            </Selection>
+            <Selection>
+              <AffiliationIdentifier Id="5">
+                <RegisteredName>De Stemunie</RegisteredName>
+              </AffiliationIdentifier>
+              <ValidVotes>123</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="1"/>
+              </Candidate>
+              <ValidVotes>81</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="2"/>
+              </Candidate>
+              <ValidVotes>21</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="3"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="4"/>
+              </Candidate>
+              <ValidVotes>7</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="5"/>
+              </Candidate>
+              <ValidVotes>2</ValidVotes>
+            </Selection>
+            <Selection>
+              <Candidate>
+                <CandidateIdentifier Id="6"/>
+              </Candidate>
+              <ValidVotes>5</ValidVotes>
+            </Selection>
+            <Cast>2335</Cast>
+            <TotalCounted>1514</TotalCounted>
+            <RejectedVotes ReasonCode="ongeldig">3</RejectedVotes>
+            <RejectedVotes ReasonCode="blanco">4</RejectedVotes>
+            <UncountedVotes ReasonCode="geldige stempassen">1408</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige volmachtbewijzen">105</UncountedVotes>
+            <UncountedVotes ReasonCode="geldige kiezerspassen">8</UncountedVotes>
+            <UncountedVotes ReasonCode="toegelaten kiezers">1521</UncountedVotes>
+            <UncountedVotes ReasonCode="meer getelde stembiljetten">0</UncountedVotes>
+            <UncountedVotes ReasonCode="minder getelde stembiljetten">0</UncountedVotes>
+            <kr:ReportingUnitInvestigations>
+              <kr:Investigation ReasonCode="toegelaten kiezers opnieuw vastgesteld">false</kr:Investigation>
+              <kr:Investigation ReasonCode="onderzocht vanwege andere reden">false</kr:Investigation>
+              <kr:Investigation ReasonCode="stembiljetten deels herteld">false</kr:Investigation>
+            </kr:ReportingUnitInvestigations>
+          </ReportingUnitVotes>
+        </Contest>
+      </Contests>
+    </Election>
+  </Count>
+</EML>
