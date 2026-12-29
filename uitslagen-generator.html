@@ -790,7 +790,9 @@ function buildOutputs(model, o) {
     const units = h.gemeenten.map(g => ({ id: fmt(o.fmtGem, { gemeente: g.code, hsb: h.nr }), name: g.name, counts: g.total }));
     const cts = [...new Set(h.gemeenten.map(g => g.contest))];
     out.push({ level: "HSB", eml: "510c", signer: signerFor("HSB", h, o, e), file: `Telling_${safe(e.id)}_kieskring_${safe(h.name)}.eml.xml`, total: h.total,
-      xml: emlDoc({ id: "510c", auth: { id: fmt(o.fmtAuthHsb, { hsb: h.nr }), name: h.name }, e, contestId: cts.length === 1 ? cts[0].id : o.fmtCsbContest, total: h.total, units, affOrder: affOrderFrom(cts), now, method: o.method }) });
+      // Bij PS (met een ElectionDomain) noemt de 510c de kieskring als domein, zonder Id, zoals de bestanden van de
+      // Kiesraad (PS2023 Noord-Brabant) en zoals het Uitslagenportaal de kieskring zoekt. TK en EP hebben geen domein.
+      xml: emlDoc({ id: "510c", auth: { id: fmt(o.fmtAuthHsb, { hsb: h.nr }), name: h.name }, e: e.domain ? { ...e, domain: { name: h.name } } : e, contestId: cts.length === 1 ? cts[0].id : o.fmtCsbContest, total: h.total, units, affOrder: affOrderFrom(cts), now, method: o.method }) });
     // (de 510c blijft per kandidaatnummer, zoals de echte bestanden van de hoofdstembureaus)
   }
   if (o.lCSB) {

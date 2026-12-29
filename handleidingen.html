@@ -1353,6 +1353,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
       <li><a href="#ev-stand">Standaard of strikt</a></li>
       <li><a href="#ev-s2">Stap 2 · Uitkomst</a></li>
       <li><a href="#ev-portaal">Stap 3 · Past het in het Uitslagenportaal?</a></li>
+      <li><a href="#ev-samen">Stap 4 · Klopt het onderling?</a></li>
       <li><a href="#ev-meldingen">Veelvoorkomende meldingen</a></li>
       <li><a href="#ev-wat">Wat wordt niet gecontroleerd?</a></li>
       <li><a href="#ev-origineel">Verschil met het origineel</a></li>
@@ -1414,7 +1415,17 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     </ul>
     <p>Elke bevinding heeft een niveau: <b>fout</b> (het portaal weigert het bestand of het inlezen breekt af), <b>let op</b> (het bestand komt binnen, maar iets gaat verloren of telt verkeerd) of <b>info</b>. Hetzelfde bestand twee keer, bijvoorbeeld los en in een Abacus-importzip, telt één keer. De bevindingen staan ook in het rapport.</p>
 
-    <h3 id="ev-meldingen">6. Veelvoorkomende meldingen</h3>
+    <h3 id="ev-samen">6. Stap 4 · Klopt het onderling?</h3>
+    <p>Daarna legt de app de bestanden van één verkiezing naast elkaar. Ook dit is een eigen controle van EML-tools. Ze gaat over de inhoud, niet over het portaal:</p>
+    <ul>
+      <li><b>Elke telling telt op</b> (510b, 510c, 510d): de stemmen op een lijst zijn de som van de stemmen op de kandidaten, <code>TotalCounted</code> is de som van de lijsten, en het totaal is de som van de stembureaus of deeltellingen. Ook de ongeldige en blanco stemmen.</li>
+      <li><b>Stembureaus</b>: de stembureaus in een 510b staan in de 110b van dezelfde gemeente, en omgekeerd. Dat is een <b>let op</b>: een stembureau kan bijvoorbeeld zijn samengevoegd.</li>
+      <li><b>Totaaltelling</b>: een deeltelling in een 510c of 510d is gelijk aan de telling van die gemeente (510b) of kieskring (510c), als die erbij is ingelezen. Bij een gemeenteraad is de 510d gelijk aan de 510b.</li>
+      <li><b>Resultaat (520)</b>: er zijn evenveel kandidaten gekozen als de 110a zetels noemt, en elke gekozene staat in de 230b.</li>
+    </ul>
+    <p>Wat ontbreekt, wordt overgeslagen: zonder 110b geen controle van de stembureaus. Getoetst met de echte bestanden van TK2025 (met de 20 kieskringtellingen), PS2023 Noord-Brabant en GR2026 Hilversum: daar klopt alles. De testbestanden in de broncode van het Uitslagenportaal zijn ingekort (één stembureau, een deel van de kandidaten); daar meldt deze stap terecht dat de optellingen niet kloppen.</p>
+
+    <h3 id="ev-meldingen">7. Veelvoorkomende meldingen</h3>
     <div class="tablewrap"><table>
       <thead><tr><th>Melding</th><th>Wat betekent het</th></tr></thead>
       <tbody>
@@ -1430,29 +1441,30 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     </table></div>
     <p>Bij een melding zonder positie (<em>geen positie bekend</em>) gaat het om een controle op het hele bestand, zoals de voorkeurdrempel.</p>
 
-    <h3 id="ev-wat">7. Wat wordt niet gecontroleerd?</h3>
+    <h3 id="ev-wat">8. Wat wordt niet gecontroleerd?</h3>
     <ul>
-      <li>Door de validator: of bestanden onderling kloppen, bijvoorbeeld of een 510 bij de 230b en de 110a hoort. Een deel daarvan doet de app zelf, in stap 3 (zie <a href="#ev-portaal">Past het in het Uitslagenportaal?</a>).</li>
-      <li>De rekenkundige uitkomst: of de optellingen en de zetelverdeling kloppen. Daarvoor zijn het <a href="#controleprotocol">Controleprotocol</a> en de <a href="#zetelverdeling-controle">Controle zetelverdeling</a>.</li>
+      <li>Door de validator: of bestanden onderling kloppen, bijvoorbeeld of een 510 bij de 230b en de 110a hoort. Een deel daarvan doet de app zelf, in stap 3 en 4 (zie <a href="#ev-portaal">Past het in het Uitslagenportaal?</a> en <a href="#ev-samen">Klopt het onderling?</a>).</li>
+      <li>De zetelverdeling zelf (stap 4 telt alleen na). Daarvoor zijn het <a href="#controleprotocol">Controleprotocol</a> en de <a href="#zetelverdeling-controle">Controle zetelverdeling</a>.</li>
       <li>De digitale handtekening van een ondertekend bestand.</li>
       <li>Een volledige controle tegen het XML-schema (XSD). De validator controleert wat hij moet weten om het bestand te kunnen lezen.</li>
     </ul>
 
-    <h3 id="ev-origineel">8. Verschil met het origineel</h3>
+    <h3 id="ev-origineel">9. Verschil met het origineel</h3>
     <ul>
       <li>De controles zijn de Rust-code van de Kiesraad (rust-eml-nl, commit <code>6299681</code>), ongewijzigd gecompileerd naar WebAssembly. Een kleine schil geeft de uitkomst door aan de pagina. Getest op de 72 testbestanden van rust-eml-nl, in beide standen: de uitkomst was gelijk aan die van de gewone build.</li>
       <li>Een gebruikersscherm in plaats van de commandoregel, meldingen in het Nederlands, en zip-bestanden worden uitgepakt.</li>
       <li>Bij een afgekeurd bestand toont de app ook de waarschuwingen die aan de fout voorafgingen. De commandoregelversie meldt die samen in één regel.</li>
       <li>De opties <code>--debug</code> en <code>--print</code> van het origineel zitten er niet in.</li>
-      <li>Stap 3, de controle voor het Uitslagenportaal, komt niet uit rust-eml-nl. Die is door EML-tools zelf geschreven, op basis van de broncode van het portaal.</li>
+      <li>Stap 3, de controle voor het Uitslagenportaal, en stap 4, de onderlinge samenhang, komen niet uit rust-eml-nl. Die zijn door EML-tools zelf geschreven.</li>
       <li>Brengt de Kiesraad een nieuwe versie uit, dan wordt de app opnieuw gebouwd (zie <code>docs/eml-validator.md</code> in de broncode). De bewerking valt net als het origineel onder de EUPL-1.2.</li>
     </ul>
 
-    <h3 id="ev-faq">9. Vragen en problemen</h3>
+    <h3 id="ev-faq">10. Vragen en problemen</h3>
     <details><summary>De validator kon niet worden geladen.</summary><p>De app heeft een browser nodig die WebAssembly en <code>DecompressionStream</code> kent: een recente versie van Chrome, Edge, Firefox of Safari.</p></details>
     <details><summary>Een bestand uit een andere EML-tool krijgt een waarschuwing.</summary><p>Dat is precies waar de app voor is. Kijk of je in de app die het bestand maakte iets leeg hebt gelaten, zoals het aantal zetels. Blijft de melding, dan zit er mogelijk een fout in die app: meld het met het rapport.</p></details>
     <details><summary>Dit is geen EML-bestand: het hoofdelement moet EML heten.</summary><p>Het bestand is wel XML, maar geen EML_NL-document. Bijvoorbeeld een PV of een ander exportbestand.</p></details>
     <details><summary>De validator liep vast.</summary><p>Dat hoort niet te gebeuren. Het bestand wordt dan afgekeurd en de app gaat door met de volgende. Meld het, met het bestand.</p></details>
+    <details><summary>Een 510d met lijstengroepen wordt afgekeurd: “Missing required attribute: Id”.</summary><p>Bij een lijstengroep (bijvoorbeeld bij de Tweede Kamer of Provinciale Staten met meer kieskringen) staan de kandidaten in de 510d per persoon, alleen met hun afkorting (<code>CandidateIdentifier ShortCode</code>, zonder <code>Id</code>). Zo maakt de Kiesraad die bestanden ook. De validator van de Kiesraad verlangt een <code>Id</code> en keurt ook de echte 510d van TK2025 en PS2023 Noord-Brabant af. Stap 3 en 4 kijken die bestanden wel goed na.</p></details>
     <details><summary>Downloaden lukt niet.</summary><p>In een voorbeeldweergave mag de pagina soms niet downloaden. Open de app in een gewone browser.</p></details>
   </article>
 </div>

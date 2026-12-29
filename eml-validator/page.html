@@ -115,7 +115,7 @@ details.en code{display:block;margin-top:4px;white-space:pre-wrap}
 .pitems li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 10px}
 .pitems li .pf{grid-column:2;font:500 11.5px/1.35 var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
 .pill.info{background:var(--panel)}
-#portalout{display:grid;gap:12px}
+#portalout,#samenout{display:grid;gap:12px}
 footer{padding:18px 24px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:grid;gap:6px;max-width:1500px}
 footer p{margin:0;max-width:110ch}
 code,.fact strong.mono{overflow-wrap:anywhere}
@@ -192,6 +192,12 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     <h2 id="h-portal">3. Past het in het Uitslagenportaal?</h2>
     <p class="hint">Een eigen controle van EML-tools, geen onderdeel van de validator van de Kiesraad. Ze volgt hoe het <a href="https://github.com/kiesraad/uitslagenportaal">Uitslagenportaal</a> (branch <code>dev</code>, december 2026) de bestanden aan elkaar koppelt: de verkiezing via de code vóór de <code>_</code> in <code>ElectionIdentifier</code>, de gemeente via nummer én naam, de kieskring via <code>ElectionDomain</code> of <code>HSB…</code>, de lijsten via het lijstnummer en de kandidaten via het kandidaatnummer of de afkorting.</p>
     <div id="portalout"></div>
+  </section>
+
+  <section class="q" id="samen" hidden aria-labelledby="h-samen">
+    <h2 id="h-samen">4. Klopt het onderling?</h2>
+    <p class="hint">Ook een eigen controle van EML-tools. Ze legt de bestanden van één verkiezing naast elkaar: tellen de stemmen in elke telling op, staan de stembureaus uit de telling ook in de 110b, komt de totaaltelling overeen met de tellingen van de gemeenten, en zijn er in de 520 evenveel gekozenen als zetels.</p>
+    <div id="samenout"></div>
   </section>
 </main>
 
@@ -460,6 +466,7 @@ const VLABEL = { ok: "goed", warn: "waarschuwingen", bad: "afgekeurd" };
 // ---------- tonen
 function render() {
   renderPortal();
+  renderSamen();
   $("#results").hidden = !S.files.length;
   if (!S.files.length) return;
   const n = { ok: 0, warn: 0, bad: 0 };
@@ -802,6 +809,203 @@ function renderPortal() {
   }).join("");
 }
 
+// ---------- samenhang tussen de bestanden (stap 4)
+function samenRead(it) {
+  if (!it.data || it.samen !== undefined) return it.samen;
+  it.samen = null;
+  let doc;
+  try { doc = new DOMParser().parseFromString(new TextDecoder().decode(it.data), "application/xml"); } catch (e) { return null; }
+  if (doc.getElementsByTagName("parsererror").length || doc.documentElement.localName !== "EML") return null;
+  const root = doc.documentElement;
+  const one = (el, n) => el ? el.getElementsByTagNameNS("*", n)[0] || null : null;
+  const all = (el, n) => el ? [...el.getElementsByTagNameNS("*", n)] : [];
+  const kids = (el, n) => el ? [...el.children].filter(c => c.localName === n) : [];
+  const num = (el) => el ? parseInt(el.textContent, 10) : null;
+  const eid = one(root, "ElectionIdentifier");
+  const auth = one(one(root, "ManagingAuthority"), "AuthorityIdentifier");
+  const f = { it, type: root.getAttribute("Id") || "", code: (eid?.getAttribute("Id") || "").split("_")[0],
+    auth: auth ? { id: auth.getAttribute("Id") || "", name: (auth.textContent || "").trim() } : null };
+  // Stemmen in een TotalVotes of ReportingUnitVotes: per lijst het lijsttotaal en de som van de kandidaten
+  const tel = (blok) => {
+    const lijsten = new Map(); let cur = null;
+    for (const sel of kids(blok, "Selection")) {
+      const a = kids(sel, "AffiliationIdentifier")[0], k = kids(sel, "Candidate")[0], v = num(kids(sel, "ValidVotes")[0]);
+      if (a) { cur = String(parseInt(a.getAttribute("Id"), 10)); lijsten.set(cur, { lijst: v, kand: 0, nk: 0, namen: (one(a, "RegisteredName")?.textContent || "").trim() }); }
+      else if (k && cur != null && v != null) { const l = lijsten.get(cur); l.kand += v; l.nk++; }
+    }
+    const rej = {}; for (const r of kids(blok, "RejectedVotes")) rej[r.getAttribute("ReasonCode")] = num(r);
+    return { lijsten, geteld: num(kids(blok, "TotalCounted")[0]), rej };
+  };
+  if (/^510[a-d]$/.test(f.type)) {
+    f.contests = all(root, "Contest").map(c => ({
+      id: kids(c, "ContestIdentifier")[0]?.getAttribute("Id") ?? "",
+      totaal: tel(kids(c, "TotalVotes")[0]),
+      units: kids(c, "ReportingUnitVotes").map(u => {
+        const ri = kids(u, "ReportingUnitIdentifier")[0];
+        return { id: ri?.getAttribute("Id") || "", text: (ri?.textContent || "").trim(), ...tel(u) };
+      }),
+    }));
+  } else if (f.type === "110b") {
+    f.sbs = all(root, "PollingStation").map(p => p.getAttribute("Id")).filter(Boolean).map(x => String(parseInt(x, 10)));
+  } else if (f.type === "110a") {
+    f.zetels = num(one(root, "NumberOfSeats"));
+  } else if (f.type === "520") {
+    f.gekozen = 0; let cur = null; f.gekozenLijst = [];
+    for (const sel of all(root, "Selection")) {
+      const a = kids(sel, "AffiliationIdentifier")[0], k = kids(sel, "Candidate")[0];
+      if (a) cur = String(parseInt(a.getAttribute("Id"), 10));
+      const e = (kids(sel, "Elected")[0]?.textContent || "").trim().toLowerCase();
+      if (k && (e === "yes" || e === "true")) {
+        f.gekozen++;
+        f.gekozenLijst.push({ lijst: cur, id: String(parseInt(kids(k, "CandidateIdentifier")[0]?.getAttribute("Id"), 10)) });
+      }
+    }
+  } else if (f.type === "230b") {
+    f.kand = new Map();
+    for (const a of all(root, "Affiliation")) {
+      const id = String(parseInt(kids(a, "AffiliationIdentifier")[0]?.getAttribute("Id"), 10));
+      const set = f.kand.get(id) || new Set();
+      for (const k of kids(a, "Candidate")) set.add(String(parseInt(kids(k, "CandidateIdentifier")[0]?.getAttribute("Id"), 10)));
+      f.kand.set(id, set);
+    }
+  }
+  return (it.samen = f);
+}
+
+const sbNr = (id) => { const m = /(\d+)\s*$/.exec(String(id).split("::").pop()); return m ? String(parseInt(m[1], 10)) : String(id); };
+const gemNr = (id) => /^\s*\d+\s*$/.test(id || "") ? String(parseInt(id, 10)) : null;
+
+function samenCheck() {
+  const groups = new Map(), shas = new Set();
+  for (const it of S.files) {
+    if (it.sha) { if (shas.has(it.sha)) continue; shas.add(it.sha); }
+    const f = samenRead(it);
+    if (!f || !f.code) continue;
+    if (!groups.has(f.code)) groups.set(f.code, []);
+    groups.get(f.code).push(f);
+  }
+  return [...groups.entries()].map(([code, files]) => samenGroup(code, files)).filter(g => g.checks);
+}
+
+function samenGroup(code, files) {
+  const out = [];
+  let checks = 0;
+  const add = (lvl, f, msg) => out.push({ lvl, file: f ? f.it.name : "", msg });
+  const of = (t) => files.filter(f => f.type === t);
+  const MAX = 6;
+
+  // 1. Elke telling telt op: lijst = som van de kandidaten, TotalCounted = som van de lijsten, totaal = som van de stembureaus
+  const binnen = (f, t, waar) => {
+    let n = 0;
+    for (const [nr, l] of t.lijsten) {
+      if (l.nk && l.lijst != null && l.lijst !== l.kand && n++ < MAX) add("fout", f, `${waar}: lijst ${esc(nr)} heeft ${nl(l.lijst)} stemmen, maar de kandidaten samen ${nl(l.kand)}.`);
+    }
+    const som = [...t.lijsten.values()].reduce((a, l) => a + (l.lijst || 0), 0);
+    if (t.geteld != null && t.lijsten.size && t.geteld !== som) add("fout", f, `${waar}: <code>TotalCounted</code> is ${nl(t.geteld)}, de lijsten samen ${nl(som)}.`);
+  };
+  for (const f of files.filter(x => /^510[a-d]$/.test(x.type))) {
+    checks++;
+    for (const c of f.contests) {
+      binnen(f, c.totaal, "Totaal");
+      c.units.slice(0, 2000).forEach(u => binnen(f, u, (f.type === "510b" ? "Stembureau " : "Deeltelling ") + esc(u.text || u.id)));
+      if (!c.units.length) continue;
+      const somL = new Map(); let somG = 0, n = 0; const somR = {};
+      for (const u of c.units) {
+        for (const [nr, l] of u.lijsten) somL.set(nr, (somL.get(nr) || 0) + (l.lijst || 0));
+        somG += u.geteld || 0;
+        for (const [r, v] of Object.entries(u.rej)) somR[r] = (somR[r] || 0) + (v || 0);
+      }
+      for (const [nr, l] of c.totaal.lijsten) if (somL.has(nr) && somL.get(nr) !== l.lijst && n++ < MAX)
+        add("fout", f, `Lijst ${esc(nr)}: het totaal is ${nl(l.lijst)}, de ${f.type === "510b" ? "stembureaus" : "deeltellingen"} samen ${nl(somL.get(nr))}.`);
+      if (c.totaal.geteld != null && c.units.every(u => u.geteld != null) && somG !== c.totaal.geteld)
+        add("fout", f, `<code>TotalCounted</code> in het totaal is ${nl(c.totaal.geteld)}, de ${f.type === "510b" ? "stembureaus" : "deeltellingen"} samen ${nl(somG)}.`);
+      for (const [r, v] of Object.entries(c.totaal.rej)) if (r in somR && somR[r] !== v)
+        add("fout", f, `${esc(r)}: het totaal is ${nl(v)}, de ${f.type === "510b" ? "stembureaus" : "deeltellingen"} samen ${nl(somR[r])}.`);
+    }
+  }
+
+  // 2. Stembureaus: 510b tegen de 110b van dezelfde gemeente
+  for (const f of of("510b")) {
+    const b = of("110b").find(x => gemNr(x.auth?.id) && gemNr(x.auth.id) === gemNr(f.auth?.id));
+    if (!b) continue;
+    checks++;
+    const in110 = new Set(b.sbs), in510 = new Set(f.contests.flatMap(c => c.units.map(u => sbNr(u.id))));
+    const mist = [...in510].filter(x => !in110.has(x)), extra = [...in110].filter(x => !in510.has(x));
+    if (mist.length) add("let op", f, `Stembureau${mist.length === 1 ? "" : "s"} ${mist.slice(0, 10).map(esc).join(", ")}${mist.length > 10 ? " …" : ""} ${mist.length === 1 ? "staat" : "staan"} in de telling, maar niet in de 110b (${esc(b.it.name)}).`);
+    if (extra.length) add("let op", f, `Stembureau${extra.length === 1 ? "" : "s"} ${extra.slice(0, 10).map(esc).join(", ")}${extra.length > 10 ? " …" : ""} uit de 110b ${extra.length === 1 ? "ontbreekt" : "ontbreken"} in de telling.`);
+  }
+
+  // 3. Totaaltelling (510c, 510d) tegen de tellingen van de gemeenten (510b)
+  const vergelijk = (f, waar, t, b) => {
+    let n = 0;
+    for (const [nr, l] of b.lijsten) {
+      const x = t.lijsten.get(nr);
+      if (!x) { if (n++ < MAX) add("fout", f, `${waar}: lijst ${esc(nr)} ontbreekt, in de telling van ${b.soort === "510c" ? "de kieskring" : "de gemeente"} heeft hij ${nl(l.lijst)} stemmen.`); continue; }
+      if (x.lijst !== l.lijst && n++ < MAX) add("fout", f, `${waar}: lijst ${esc(nr)} heeft hier ${nl(x.lijst)} stemmen, in ${esc(b.bron)} ${nl(l.lijst)}.`);
+    }
+    if (t.geteld != null && b.geteld != null && t.geteld !== b.geteld) add("fout", f, `${waar}: <code>TotalCounted</code> is ${nl(t.geteld)}, in ${esc(b.bron)} ${nl(b.geteld)}.`);
+  };
+  // gebied van een telling: gemeente (nummer) of kieskring (HSB<nummer>)
+  const gebied = (id) => {
+    const x = String(id || "").split("::").pop().trim();
+    const h = /^HSB(\d+)$/i.exec(x);
+    return h ? "HSB" + parseInt(h[1], 10) : gemNr(x);
+  };
+  const lager = new Map(); // gebied → totaal van de telling van dat gebied (510b of 510c)
+  for (const f of of("510b").concat(of("510c"))) {
+    const k = gebied(f.auth?.id);
+    if (k && f.contests[0]) lager.set(k, { ...f.contests[0].totaal, bron: f.it.name, soort: f.type });
+  }
+  for (const f of of("510c").concat(of("510d"))) {
+    for (const c of f.contests) {
+      if (c.units.length) {
+        for (const u of c.units) {
+          const b = lager.get(gebied(u.id));
+          if (b && b.bron !== f.it.name) { checks++; vergelijk(f, "Deeltelling " + esc(u.text || u.id), u, b); }
+        }
+      } else if (f.type === "510d" && lager.size === 1) {
+        checks++; vergelijk(f, "Totaal", c.totaal, [...lager.values()][0]);
+      }
+    }
+  }
+
+  // 4. Resultaat (520): evenveel gekozenen als zetels, en gekozenen uit de kandidatenlijsten
+  const def = of("110a").find(x => x.zetels != null), k230 = of("230b");
+  for (const f of of("520")) {
+    if (def) {
+      checks++;
+      if (f.gekozen !== def.zetels) add("fout", f, `Er ${f.gekozen === 1 ? "is" : "zijn"} ${nl(f.gekozen)} kandida${f.gekozen === 1 ? "at" : "ten"} gekozen, maar de 110a noemt ${nl(def.zetels)} zetels.`);
+    }
+    if (k230.length) {
+      checks++;
+      const kent = (l, id) => k230.some(b => b.kand.get(l)?.has(id));
+      const vreemd = f.gekozenLijst.filter(g => !kent(g.lijst, g.id));
+      if (vreemd.length) add("fout", f, `Gekozen, maar niet in de 230b: ${vreemd.slice(0, 8).map(g => `lijst ${esc(g.lijst)} kandidaat ${esc(g.id)}`).join(", ")}${vreemd.length > 8 ? " …" : ""}.`);
+    }
+  }
+
+  const lvl = out.some(x => x.lvl === "fout") ? "bad" : out.some(x => x.lvl === "let op") ? "warn" : "ok";
+  const order = { fout: 0, "let op": 1, info: 2 };
+  out.sort((a, b) => order[a.lvl] - order[b.lvl]);
+  return { code, files, items: out, lvl, checks };
+}
+
+const SHEAD = { ok: "Klopt", warn: "Klopt, met opmerkingen", bad: "Klopt niet" };
+function renderSamen() {
+  const gs = S.files.length ? samenCheck() : [];
+  S.samen = gs;
+  $("#samen").hidden = !gs.length;
+  $("#samenout").innerHTML = gs.map(g => {
+    const types = [...new Set(g.files.map(f => f.type))].sort().join(", ");
+    return `<div class="pgroup">
+      <h3>${esc(g.code)}<span class="pill ${g.lvl}">${SHEAD[g.lvl]}</span></h3>
+      <p class="pfiles">${g.files.length} bestand${g.files.length === 1 ? "" : "en"}: EML ${esc(types)}</p>
+      ${g.items.length ? `<ul class="pitems">${g.items.map(x => `<li><span class="pill ${PLVL[x.lvl]}">${x.lvl}</span><span>${x.msg}</span>${x.file ? `<span class="pf">${esc(x.file)}</span>` : ""}</li>`).join("")}</ul>`
+        : `<p class="hint">De tellingen tellen op en de bestanden passen bij elkaar.</p>`}
+    </div>`;
+  }).join("");
+}
+
 // ---------- rapport
 function reportText() {
   const L = [`EML-validator (rust-eml-nl ${$("#commit").textContent}) · ${new Date().toLocaleString("nl-NL")}`, `Stand: ${mode() ? "strikt" : "standaard"}`, ""];
@@ -822,6 +1026,15 @@ function reportText() {
     for (const g of S.portal) {
       L.push(`${g.code}${g.name ? " (" + g.name + ")" : ""}: ${PHEAD[g.lvl].toUpperCase()}`);
       if (!g.items.length) L.push("  Alle koppelingen kloppen.");
+      for (const x of g.items) L.push(`  ${x.lvl}: ${plain(x.msg)}${x.file ? `\n      [${x.file}]` : ""}`);
+      L.push("");
+    }
+  }
+  if (S.samen && S.samen.length) {
+    L.push("ONDERLINGE SAMENHANG (eigen controle van EML-tools, niet van de Kiesraad)", "");
+    for (const g of S.samen) {
+      L.push(`${g.code}: ${SHEAD[g.lvl].toUpperCase()}`);
+      if (!g.items.length) L.push("  De tellingen tellen op en de bestanden passen bij elkaar.");
       for (const x of g.items) L.push(`  ${x.lvl}: ${plain(x.msg)}${x.file ? `\n      [${x.file}]` : ""}`);
       L.push("");
     }
@@ -849,7 +1062,7 @@ const drop = $("#drop");
 ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", (e) => { if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
-window.__ev = { addFiles, S, reportText, portalCheck }; // voor tests
+window.__ev = { addFiles, S, reportText, portalCheck, samenCheck }; // voor tests
 }
 </script>
 </body>

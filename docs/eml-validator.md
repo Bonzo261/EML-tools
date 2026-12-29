@@ -92,5 +92,16 @@ Stap 3 op de pagina, eigen JavaScript in `page.html` (zoek op `// ---------- Uit
 - bewust kapotte varianten: andere gemeentenaam, lijst 99, onbekende kandidaat, verkeerde deeltellingnaam, dubbel stembureau, buitenlandse postcode, geen CreationDateTime, ontbrekende 110a, kapotte XML: alle gemeld;
 - het voorbeeld van de Uitslagen-generator (GR2026 Juinen): de oude versie maakte bij GR een 510c en een deeltelling in de 510d, die het portaal weigert. Opgelost in de Uitslagen-generator van 03-12-2026 (artifact `1796296993-ae83`); daarna kwamen het voorbeeld en de 110a/230b van GR2026 Westerwolde, PS2023 Drenthe en AB2023 Scheldestromen zonder fouten door de controle.
 
+## Onderlinge samenhang (29-12-2026)
+Stap 4 op de pagina, eigen JavaScript in `page.html` (zoek op `// ---------- samenhang`). Geen onderdeel van rust-eml-nl. Groepeert op dezelfde code als stap 3 en slaat over wat ontbreekt.
+
+- Optellingen in 510b/c/d, per totaal en per stembureau of deeltelling: lijst = som kandidaten, `TotalCounted` = som lijsten, totaal = som deeltellingen (ook `RejectedVotes` per ReasonCode). Fout.
+- 510b tegen de 110b met hetzelfde gemeentenummer: `PollingStation Id` tegen het nummer na `SB` in `ReportingUnitIdentifier Id`. Let op, beide richtingen.
+- Deeltellingen in 510c/510d tegen de 510b (gemeentenummer, ook `HSB3::0106`) of 510c (`HSB<n>`) van dat gebied; bij GR de 510d zonder deeltellingen tegen de enige 510b. Fout.
+- 520: aantal kandidaten met `Elected` yes = `NumberOfSeats` uit de 110a; gekozenen staan in een 230b. Fout.
+- Test-hook: `__ev.samenCheck()`.
+
+**Getest (29-12-2026)** in headless Chrome: TK2025 (110a, 18 × 230b, 20 kieskringtellingen, 510d, 520; 43 controles), PS2023 Noord-Brabant, GR2026 Hilversum en de voorbeeldsets in `voorbeelden/`: alles klopt. Bewust kapotte varianten (kandidaat +3 in een stembureau, ander stembureaunummer in de 110b, een gekozene minder, kieskringtotaal +10): alle gemeld. De ingekorte testbestanden van het Uitslagenportaal geven terecht fouten in de optellingen.
+
 ## Open punten
 - Nagaan of het artifact WebAssembly mag starten. De site doet dat wel.
