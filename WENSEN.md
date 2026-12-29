@@ -11,11 +11,9 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 - **210 voor de Eerste Kamer per provincie.** De 210 kan nu alleen een lijst voor alle provincies samen maken; een lijst voor één of enkele provincies (zoals het e-KS-voorbeeld voor Utrecht) nog niet.
 - Een gemachtigde ook bij kandidaten die in Nederland wonen (in de 230c).
 - Afwijkende lijstnummers per kieskring.
-- Instellingen bewaren, zodat je na herladen verder kunt.
 
 **Verkiezingsdefinities**
 - **Referenda en eilandsverkiezingen.** e-KS kent ook de categorieën NR, PR, LR, ER en IR (vermoedelijk nationaal, provinciaal en lokaal referendum, eilandsraad en eilandsreferendum). Nog niet bevestigd.
-- Werk bewaren in de browser.
 
 **Controle van de uitslag**
 - Controleprotocol CSB: de controle of het protocol bij de gemeenten is uitgevoerd.

@@ -2,6 +2,12 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 29-12-2026: Werk bewaren in de browser
+
+### Kandidatenlijsten-maker en Verkiezingsdefinitie-maker
+- **Na herladen verder:** beide apps bewaren je werk in deze browser (localStorage). De Kandidatenlijsten-maker onthoudt de ingelezen definitie en alle instellingen, met het startgetal, en maakt dezelfde lijsten opnieuw; de Verkiezingsdefinitie-maker onthoudt alle antwoorden en de indeling.
+- Het blijft op je eigen computer; er gaat niets naar een server. *Opnieuw beginnen* wist het bewaarde werk.
+
 ## 29-12-2026: Bonaire in de TK-definitie en loting in de PV-generator
 
 ### Verkiezingsdefinitie-maker (`verkiezingsdefinitie.html`)
