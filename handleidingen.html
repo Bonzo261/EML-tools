@@ -1464,6 +1464,7 @@ header.top .back{display:inline-block;font:500 13px/1 var(--font-mono,monospace)
     <details><summary>Een bestand uit een andere EML-tool krijgt een waarschuwing.</summary><p>Dat is precies waar de app voor is. Kijk of je in de app die het bestand maakte iets leeg hebt gelaten, zoals het aantal zetels. Blijft de melding, dan zit er mogelijk een fout in die app: meld het met het rapport.</p></details>
     <details><summary>Dit is geen EML-bestand: het hoofdelement moet EML heten.</summary><p>Het bestand is wel XML, maar geen EML_NL-document. Bijvoorbeeld een PV of een ander exportbestand.</p></details>
     <details><summary>De validator liep vast.</summary><p>Dat hoort niet te gebeuren. Het bestand wordt dan afgekeurd en de app gaat door met de volgende. Meld het, met het bestand.</p></details>
+    <details><summary>Een 510d met lijstengroepen wordt afgekeurd: “Missing required attribute: Id”.</summary><p>Bij een lijstengroep (bijvoorbeeld bij de Tweede Kamer of Provinciale Staten met meer kieskringen) staan de kandidaten in de 510d per persoon, alleen met hun afkorting (<code>CandidateIdentifier ShortCode</code>, zonder <code>Id</code>). Zo maakt de Kiesraad die bestanden ook. De validator van de Kiesraad verlangt een <code>Id</code> en keurt ook de echte 510d van TK2025 en PS2023 Noord-Brabant af. Stap 3 en 4 kijken die bestanden wel goed na.</p></details>
     <details><summary>Downloaden lukt niet.</summary><p>In een voorbeeldweergave mag de pagina soms niet downloaden. Open de app in een gewone browser.</p></details>
   </article>
 </div>

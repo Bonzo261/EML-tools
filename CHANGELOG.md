@@ -6,7 +6,11 @@ Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per b
 
 ### EML-validator (`eml-validator.html`)
 - **Nieuwe stap 4, Klopt het onderling?** De app legt de bestanden van één verkiezing naast elkaar: tellen de stemmen op (lijst en kandidaten, totaal en stembureaus), staan de stembureaus uit de telling in de 110b, is de totaaltelling gelijk aan de tellingen van de gemeenten of kieskringen, en zijn er in de 520 evenveel gekozenen als zetels.
-- Getoetst met de echte bestanden van TK2025, PS2023 Noord-Brabant en GR2026 Hilversum: daar klopt alles. De bevindingen staan ook in het rapport.
+- Getoetst met de echte bestanden van TK2025, EP2024 (alle 346 gemeentetellingen), PS2023 Noord-Brabant en GR2026 Hilversum: daar klopt alles. De bevindingen staan ook in het rapport.
+
+### Uitslagen-generator (`uitslagen-generator.html`)
+- **Provinciale Staten met meer kieskringen:** de 510c noemt nu de kieskring als domein, niet de provincie, zoals de bestanden van de Kiesraad. Het Uitslagenportaal vond de kieskring anders niet.
+- Getoetst: uitslagen bij de echte definities en kandidatenlijsten van PS2023 Noord-Brabant, EP2024 en TK2025, met alle tellingen, komen zonder fouten door de controle voor het Uitslagenportaal en de controle van de samenhang.
 
 ## 29-12-2026: Geldige voorbeeldbestanden
 

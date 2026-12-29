@@ -25,10 +25,8 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 
 **Gevonden met de EML-validator**
 - **Voorkeurdrempel bij stadsdelen (BC, GC) en het kiescollege niet-ingezetenen:** de Verkiezingsdefinitie-maker volgt artikel P 15 Kieswet (50% bij minder dan 19 zetels, anders 25%). De EML-validator (rust-eml-nl) verwacht 25% bij BC/GC en 50% bij beide kiescolleges, Abacus ook 25% bij BC/GC. Voorleggen aan de Kiesraad.
+- **EML-validator en lijstengroepen:** rust-eml-nl keurt een 510d af waarin kandidaten alleen een `ShortCode` hebben, ook de echte 510d van TK2025 en PS2023 Noord-Brabant. Voorleggen aan de Kiesraad (rust-eml-nl).
 - EML-validator: bijwerken als de Kiesraad een nieuwe versie van rust-eml-nl uitbrengt (Actions → "EML-validator bouwen", met de commit), en de vertaling van nieuwe meldingen aanvullen.
-
-**Gevonden met de controle voor het Uitslagenportaal**
-- Uitslagen-generator: PS met meer kieskringen (PS2), TK en EP met de portaalcontrole testen; daarbij horen wel 510c-bestanden.
 
 **Overig**
 - Controle tegen de XSD van EML_NL in de apps zelf.

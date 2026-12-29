@@ -87,6 +87,12 @@ De afzender-ID's komen uit `backend/src/eml/committees.rs`: `CSB`, `HSB<n>` en d
 - Export en import als .json.
 - Alle .crt-bestanden zijn als zip te downloaden.
 
+## Getoetst met de portaalcontrole en de samenhang (29-12-2026)
+Gegenereerd bij de echte 110a en 230b van PS2023 Noord-Brabant (PS2, 2 kieskringen, lijstengroepen), EP2024 en TK2025 (20 kieskringen, lijstengroep van 17 lijsten), met alle bestanden (510b per gemeente, 510c per kieskring, 510d, 520). In de EML-validator: stap 3 (Uitslagenportaal) en stap 4 (samenhang) zonder fouten.
+
+- Gevonden en opgelost: bij PS met meer kieskringen noemde de 510c de provincie als `kr:ElectionDomain`; nu de kieskring, zonder Id, zoals de bestanden van de Kiesraad (PS2023 Noord-Brabant). Het portaal vond de kieskring anders niet.
+- rust-eml-nl keurt de 510d met lijstengroepen af (`CandidateIdentifier` met alleen `ShortCode`), net als de echte 510d van TK2025 en PS2023 Noord-Brabant. De generator volgt de Kiesraad.
+
 ## Open punten
 - Het certificaatformaat voor HSB en CSB nalopen zodra Abacus het vastlegt.
 - ReportingUnit-ID's voor 510c/510d (`HSB{n}::{gemeente}`, `HSB{n}`) en CSB-contest `alle` zijn nog niet tegen een echt bestand gecontroleerd.
