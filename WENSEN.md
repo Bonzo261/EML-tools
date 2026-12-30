@@ -9,8 +9,6 @@ Heb je een idee of vind je een fout? Maak een [issue](https://github.com/Bonzo26
 **Kandidatenlijsten**
 - **Eerste Kamer per provincie.** Bij de Eerste Kamer is elke provincie en elk eiland een kieskring voor de kandidaatstelling. De app maakt nu nog één set lijsten. Eerst uitzoeken hoe de 230b eruitziet, te beginnen met het e-KS-voorbeeld 230b-ek27.
 - **210 voor de Eerste Kamer per provincie.** De 210 kan nu alleen een lijst voor alle provincies samen maken; een lijst voor één of enkele provincies (zoals het e-KS-voorbeeld voor Utrecht) nog niet.
-- Een gemachtigde ook bij kandidaten die in Nederland wonen (in de 230c).
-- Afwijkende lijstnummers per kieskring.
 
 **Verkiezingsdefinities**
 - **Referenda en eilandsverkiezingen.** e-KS kent ook de categorieën NR, PR, LR, ER en IR (vermoedelijk nationaal, provinciaal en lokaal referendum, eilandsraad en eilandsreferendum). Nog niet bevestigd.

@@ -2,6 +2,15 @@
 
 Wat er per update is veranderd, nieuwste bovenaan. De precieze verschillen per bestand staan in de [commitgeschiedenis](https://github.com/Bonzo261/EML-tools/commits/main).
 
+## 30-12-2026: Blanco lijsten die per kieskring verschillen
+
+### Kandidatenlijsten-maker (`kandidatenlijsten.html`)
+- **Blanco lijst per kieskring:** een blanco lijst (zonder aanduiding) die per kieskring of per groep kieskringen verschilt, werd een lijstengroep. Een lijstengroep vraagt dezelfde aanduiding, dus dat kan niet. Nu wordt elke versie een eigen lijst met een eigen nummer, achter de partijen (artikel I 13 en I 14 Kieswet). Het totaaloverzicht toont die nummers en zegt van welke lijst ze een andere versie zijn.
+- Een partij die niet overal meedoet, houdt in elke kieskring hetzelfde nummer; daar veranderde niets aan.
+
+### Wensenlijst
+- Twee wensen geschrapt. Een gemachtigde hoort alleen bij een kandidaat die buiten Nederland woont (artikel H 10), en dat doet de maker al. Een partij heeft in alle kieskringen hetzelfde lijstnummer (artikel I 12 en I 13); alleen losse lijsten zonder aanduiding kunnen per kieskring een ander nummer hebben, en dat is hierboven opgelost.
+
 ## 29-12-2026: Werk bewaren in de browser
 
 ### Kandidatenlijsten-maker en Verkiezingsdefinitie-maker
